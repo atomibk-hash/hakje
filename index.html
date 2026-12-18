@@ -3,6 +3,8 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#152234;font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}header{background:white;border-bottom:1px solid #dde4eb}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,button,.badge{display:flex;align-items:center;gap:10px}nav{height:76px;gap:34px}button,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;font-weight:650}nav button{height:100%;color:#5a677a;border-bottom:3px solid transparent;padding-top:3px}nav button.active{color:#007d71;border-color:#00ad97}button:hover{color:#008876}svg{display:block}#logo{font-size:24px;letter-spacing:-.07em;margin-right:24px;color:#102339;font-weight:900;gap:7px}.right{margin-left:auto}main{padding:38px 0}h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-.055em}h2{font-size:22px}p,small,footer{color:#607085}p{margin:5px 0 24px}small,footer{font-size:14px}footer{padding:0 0 36px}a,.green{color:#007c70}.lab,.card,.panel{border-radius:21px;background:white;box-shadow:0 4px 18px #16284306;border:1px solid #e1e6ec}.lab{overflow:hidden;display:grid;grid-template-columns:1.84fr 1fr}.stage{position:relative;background-color:#101e32;background-image:radial-gradient(#42516a88 1px,transparent 1.2px);background-size:19px 19px;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px}.badge{font:600 12px monospace;letter-spacing:1px;color:#62eed4}.badge:before{content:'';width:7px;height:7px;background:currentColor;box-shadow:0 0 10px currentColor;border-radius:50%}.stage button{color:white;font-size:14px}.stage button:hover{color:#61efda}.circuit{width:100%;height:auto}.stage .row:last-child{color:#bbc9db;font-size:13px}.controls,.panel{padding:28px}.controls .row{justify-content:space-between}label{display:block;margin-top:22px;font-weight:bold}output{font:700 18px monospace;color:#007f73;background:#e6f8f4;padding:4px 10px;border-radius:7px}input{width:100%;margin:16px 0 3px;accent-color:#009d8a;cursor:pointer}input[type=range]{appearance:none;height:6px;border-radius:8px;background:linear-gradient(to right,#00aa94 var(--x),#e5eaf0 var(--x))}input::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:white;border:5px solid #00a890;box-shadow:0 2px 5px #0002}.result{margin-top:22px;background:#eef8f7;padding:15px 19px;border-radius:13px;color:#12665f}.result strong{font-size:28px}.result div+div{border-top:1px solid #cfe6e4;padding-top:9px;margin-top:8px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}.card{padding:23px;text-align:left;gap:16px}.card:hover{border-color:#00ad97;transform:translateY(-2px)}.card small{display:block;font-weight:400;margin-top:4px}.icon{background:#dff8f2;color:#008f7c;border-radius:14px;padding:13px}.card:nth-child(3n+2) .icon{background:#e9eeff;color:#4969db}.card:nth-child(3n) .icon{background:#fff0de;color:#d27812}.section{margin-top:31px}.btn,select{background:#edf1f6;padding:10px 16px;border-radius:10px;font-size:15px}.primary{background:#007f72;color:white}.primary:hover{background:#00665b;color:white}.wrap{flex-wrap:wrap}.panel{max-width:820px;margin:20px auto}.panel h2{margin:18px 0}.panel p{line-height:1.9;color:#384959}.option,textarea{width:100%;padding:15px;border-radius:12px;border:1px solid #dbe2ec;margin:10px 0;text-align:left}.ok,.tip{background:#e6f9f4;color:#056a60}.bad{background:#ffebe8;color:#ac3522}.tip{padding:18px;border-radius:12px;margin:16px 0}textarea{cursor:text;font-weight:400;resize:vertical}summary{cursor:pointer;font-weight:700}details{margin:18px 0}button:disabled{cursor:default;color:inherit}.flow{animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}
 @media(max-width:900px){nav{gap:16px;font-size:14px}#logo{margin:0}.lab{grid-template-columns:1.45fr 1fr}.card{padding:15px;gap:9px}.icon{padding:8px}.controls,.stage{padding:20px}}
 @media(max-width:740px){nav{height:auto;flex-wrap:wrap;justify-content:space-between;gap:0}nav button{height:46px}#logo{height:58px;width:60%;font-size:21px}nav .right{order:-1}#logo{order:-2}.lab,.cards{grid-template-columns:1fr}.stage{padding:16px 12px}.cards{gap:10px}h1{font-size:27px}main{padding:22px 0}p{font-size:15px;margin-bottom:16px}.stage .row:last-child{font-size:11px}.panel{padding:18px}.controls{padding:18px 21px}label{margin-top:12px}.result{margin-top:12px}.section{margin-top:23px}.stage button{font-size:13px}.btn{padding:9px 11px}.circuit{margin:12px 0}}
+.modes{margin:0 0 18px}.controls .row{flex-wrap:wrap;margin-bottom:6px}.controls .result .row{margin-bottom:0}hr{border:0;border-top:1px solid #dee6ec;margin:20px 0}.stage svg{width:100%}.stage .row svg{width:auto}
+@media(max-width:740px){#logo{width:48%}.modes{gap:5px}.modes button{font-size:13px;padding:9px 8px}nav{font-size:13px}.controls select{max-width:100%}}
 </style>
 <header><nav></nav></header><main></main><footer>학습용 시뮬레이션입니다. 실제 전기 작업은 자격을 갖춘 전문가의 지도와 현장 안전 절차가 필요합니다.<br>학습 기록은 이 브라우저에 저장됩니다.　<a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780" target="_blank" rel="noopener">Q-Net 전기기능사 안내 ↗</a></footer>
 <script>
@@ -12,16 +14,16 @@ function icon(i,w=20){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 
 let state={read:{},answers:{},notes:{},done:{}},timer
 try{Object.assign(state,JSON.parse(localStorage.voltlab||'{}'))}catch{}
 function save(){try{localStorage.voltlab=JSON.stringify(state)}catch{$('footer').textContent='저장이 차단되어 이번 화면에서만 기록됩니다.'}}
-function page(n,title=names[n],sub=''){
+function page(n,title=names[n],sub=''){attend();
 clearInterval(timer);scrollTo(0,0)
-$('nav').innerHTML='<button id="logo" onclick="home()"><svg width="34" height="36" viewBox="0 0 34 36"><rect y="1" width="34" height="34" rx="11" fill="#00ac94"/><path fill="white" d="M20 4 7 20h9l-2 12 13-17h-9z"/></svg>전기랩</button>'+names.map((s,i)=>'<button class="'+(i===n?'active ':'')+(i===4?'right':'')+'" onclick="go('+i+')">'+(i===4?icon(i):'')+s+'</button>').join('')
+$('nav').innerHTML='<button id="logo" onclick="home()"><svg width="34" height="36" viewBox="0 0 34 36"><rect y="1" width="34" height="34" rx="11" fill="#00ac94"/><path fill="white" d="M20 4 7 20h9l-2 12 13-17h-9z"/></svg>전기랩</button>'+names.map((s,i)=>'<button class="'+(i===n?'active ':'')+(i===4?'right':'')+'" onclick="go('+i+')">'+(i===4?icon(i):'')+ (i===4?s+' · '+stats().split('　')[0]:s)+'</button>').join('')
 main.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>'}
-function go(i){[home,()=>list(1),()=>quiz(all),()=>list(3),records][i]()}
+function go(i){[home,()=>list(1),library,()=>list(3),records][i]()}
 function card(i,t,s,action){return '<button class="card" onclick="'+action+'"><span class="icon">'+icon(i,26)+'</span><span>'+t+'<small>'+s+'</small></span><span class="right">'+icon(6,16)+'</span></button>'}
 let power=true
 function home(){
 page(0,'옴의 법칙 실험실','전압과 저항을 조절하며 전류와 전구 밝기가 어떻게 달라지는지 확인해 보세요.')
-main.innerHTML+=`<section class="lab"><div class="stage"><div class="row"><span class="badge" id="live">LIVE</span><button class="right" onclick="power=!power;calc()">전원 <span style="color:#62eed4" id="switch"></span></button></div>
+main.innerHTML+=tabs(0)+`<section class="lab"><div class="stage"><div class="row"><span class="badge" id="live">LIVE</span><button class="right" onclick="power=!power;calc()">전원 <span style="color:#62eed4" id="switch"></span></button></div>
 <svg class="circuit" viewBox="0 0 640 310" role="img" aria-label="왼쪽 직류 전원에서 오른쪽 저항 전구로 흐르는 전류">
 <defs>
 <linearGradient id="metal"><stop stop-color="#435574"/><stop offset=".28" stop-color="#eff8ff"/><stop offset=".62" stop-color="#93a3b8"/><stop offset="1" stop-color="#34425a"/></linearGradient>
@@ -78,10 +80,10 @@ subjects.forEach(s=>main.innerHTML+='<h2 class="section">'+s+'</h2><div class="c
 function btn(t,a,c='btn'){return '<button class="'+c+'" onclick="'+a+'">'+t+'</button>'}
 function learn(i){
 let [t,b,f,e]=lessons[i];page(1,t,subject(i))
-main.innerHTML+=`<article class="panel">${btn('‹  개념 목록','list(1)')}<h2>쉽게 이해하기</h2><p>${b}</p><div class="tip"><b>${f}</b></div><h2>예를 들어 볼까요?</h2><p>${e}</p><div class="row wrap">${btn(state.read[i]?'✓ 학습 완료':'학습 완료하기','state.read['+i+']=true;save();learn('+i+')','btn primary')+btn('확인 문제','quiz(['+i+'])')+btn('면접 연습','talk('+i+')')+(i<11?btn('다음 개념 →','learn('+(i+1)+')'):'')}</div></article>`}
+main.innerHTML+=`<article class="panel">${btn('‹  개념 목록','list(1)')}<h2>쉽게 이해하기</h2><p>${b}</p><div class="tip"><b>${f}</b></div><h2>예를 들어 볼까요?</h2><p>${e}</p><div class="row wrap">${btn(state.read[i]?'✓ 학습 완료':'학습 완료하기','state.read['+i+']=true;award(\'read'+i+'\',20);learn('+i+')','btn primary')+btn('확인 문제','quiz(['+i+'])')+btn('면접 연습','talk('+i+')')+(i<11?btn('다음 개념 →','learn('+(i+1)+')'):'')}</div></article>`}
 function talk(i){
 let l=lessons[i];page(3,'기술직 면접',subject(i)+'  /  '+l[0])
-main.innerHTML+=`<article class="panel">${btn('‹ 질문 목록','list(3)')}<h2>${l[7]}</h2><div class="row">${btn('60초 시작','count(this)')}<b class="green" id="clock">01:00</b></div><textarea rows="5" aria-label="내 답변" placeholder="핵심 결론, 이유, 현장 사례 순으로 정리해 보세요." oninput="state.notes[${i}]=this.value;save()"></textarea><details><summary>예시 답변과 비교하기</summary><div class="tip">${l[8]}</div><small>핵심 원리를 정확히 설명했나요? 구체적인 예나 안전상의 근거를 덧붙였나요?</small></details><div class="row wrap">${btn(state.done[i]?'✓ 연습 완료':'연습 완료하기','state.done['+i+']=true;save();talk('+i+')','btn primary')+btn('관련 개념','learn('+i+')')+btn('다음 질문 →','talk('+((i+1)%12)+')')}</div></article>`
+main.innerHTML+=`<article class="panel">${btn('‹ 질문 목록','list(3)')}<h2>${l[7]}</h2><div class="row">${btn('60초 시작','count(this)')}<b class="green" id="clock">01:00</b></div><textarea maxlength="1200" rows="5" aria-label="내 답변" placeholder="핵심 결론, 이유, 현장 사례 순으로 정리해 보세요." oninput="document.getElementById('report').textContent='';state.notes[${i}]=this.value;save()"></textarea>${btn('AI 피드백과 꼬리질문','coach('+i+')','btn primary')}<small>실행하면 답변이 전기랩 서버에서 처리됩니다. 개인정보는 제외하세요. 긴 답변은 앞 128토큰만 비교합니다.</small><div id="report" aria-live="polite"></div><details><summary>예시 답변과 비교하기</summary><div class="tip">${l[8]}</div><small>핵심 원리를 정확히 설명했나요? 구체적인 예나 안전상의 근거를 덧붙였나요?</small></details><div class="row wrap">${btn(state.done[i]?'✓ 연습 완료':'연습 완료하기','state.done['+i+']=true;award(\'done'+i+'\',20);talk('+i+')','btn primary')+btn('관련 개념','learn('+i+')')+btn('다음 질문 →','talk('+((i+1)%12)+')')}</div></article>`
 $('textarea').value=state.notes[i]||''}
 function count(b){clearInterval(timer);let end=Date.now()+60000;b.textContent='다시 시작';$('#clock').textContent='01:00';timer=setInterval(()=>{let x=Math.ceil((end-Date.now())/1000);if(x<=0){clearInterval(timer);$('#clock').textContent='시간 종료'}else if(x<60)$('#clock').textContent='00:'+String(x).padStart(2,'0')},200)}
 const extra=`저항 5 Ω에 3 A가 흐른다. 양단 전압은?|15 V,8 V,2 V,0.6 V|V = IR에 대입하면 3 × 5 = 15 V입니다.
@@ -96,27 +98,162 @@ const extra=`저항 5 Ω에 3 A가 흐른다. 양단 전압은?|15 V,8 V,2 V,0.6
 단상 2선식에서 같은 위상 기준으로 나간 전류 2 A와 돌아온 전류 1.97 A의 차이는?|30 mA,3 mA,300 mA,0.03 mA|0.03 A에 1000을 곱하면 30 mA입니다.
 같은 재질·온도·단면적의 전선 길이가 3배가 되면 저항은?|3배,1/3배,9배,일정|저항은 길이에 비례하므로 3배입니다.
 전원을 분리해도 축전기에서 주의해야 하는 것은?|잔류 전하,주파수 상승,극수 증가,회전 속도|전기장을 통해 저장된 에너지로 인해 위험 전압이 남을 수 있어 담당자가 안전 절차에 따라 확인해야 합니다.`.split('\n').map(x=>x.split('|'))
-const all=ids.concat(ids.map(x=>x+12)),wrong=()=>all.filter(x=>state.answers[x]===false)
+const bank=lessons.map(l=>l.slice(4,7)).concat(extra)
+const topic=ids.concat(ids),fmt=x=>Number(x.toFixed(3))
+for(let a=2;a<=10;a++)for(let b=2;b<=6;b++){
+ function add(i,q,u,n,eq,check){
+ if(!check(n)||n<=0)throw Error(q)
+ let options=[n,n*2,n/2,n*1.5].map(x=>fmt(x)+' '+u)
+ if(new Set(options).size!==4)throw Error(q)
+ bank.push([q,options.join(','),eq+' ≈ '+options[0]+'입니다.']);topic.push(i)
+ }
+ let v=a*b
+ add(0,v+' V에서 '+a+' Ω에 흐르는 전류는?','A',b,v+' ÷ '+a,x=>x*a===v)
+ add(0,a+' A가 흐르는 '+b+' Ω 저항의 전압은?','V',v,a+' × '+b,x=>x/b===a)
+ add(0,v+' V를 걸어 '+b+' A가 흐르면 저항은?','Ω',a,v+' ÷ '+b,x=>x*b===v)
+ add(1,a+' Ω과 '+(b+10)+' Ω의 직렬 합성 저항은?','Ω',a+b+10,a+' + '+(b+10),x=>x-a===b+10)
+ let r=b+10
+ add(1,a+' Ω과 '+r+' Ω의 병렬 합성 저항은?','Ω',a*r/(a+r),a+' × '+r+' ÷ '+(a+r),x=>Math.abs(1/x-1/a-1/r)<1e-8)
+ add(1,a+' Ω과 '+r+' Ω을 직렬로 연결해 '+(a+r)*b+' V를 가했다. '+a+' Ω의 전압은?','V',v,(a+r)*b+' × '+a+' ÷ '+(a+r),x=>x+b*r===(a+r)*b)
+ add(2,a+' kW 히터를 '+b+'시간 일정하게 사용했다. 전력량은?','kWh',v,a+' × '+b,x=>x/b===a)
+ add(2,'직류 '+a*10+' V, '+b+' A인 부하의 전력은?','W',10*v,a*10+' × '+b,x=>x/b===10*a)
+ add(2,b+' Ω에 '+a+' A가 흐른다. 저항의 발열 전력은?','W',a*v,a+'² × '+b,x=>Math.sqrt(x/b)===a)
+ let f=10*a+b
+ add(3,f+' Hz 신호의 한 주기는 몇 ms인가?','ms',1000/f,'1000 ÷ '+f,x=>Math.abs(x*f-1000)<1e-8)
+ add(3,'주기가 '+f+' ms인 교류의 주파수는?','Hz',1000/f,'1000 ÷ '+f,x=>Math.abs(x*f-1000)<1e-8)
+ add(3,'실효값 '+f+' V인 정현파의 최댓값은?','V',f*Math.SQRT2,f+' × √2',x=>Math.abs(x*x-2*f*f)<1e-7)
+ add(4,'이상 변압기 권수비가 '+a+' 대 1이고 1차가 '+v*10+' V일 때 2차 전압은?','V',b*10,v*10+' ÷ '+a,x=>x*a===v*10)
+ add(4,'이상 변압기 1차 '+a*100+'회, 2차 '+b*10+'회, 1차 전류 1 A일 때 2차 전류는?','A',10*a/b,a*100+' ÷ '+b*10,x=>Math.abs(x*b-10*a)<1e-8)
+ add(5,a*10+' Hz, '+2*b+'극 유도기의 동기 속도는?','rpm',600*a/b,'120 × '+a*10+' ÷ '+2*b,x=>Math.abs(x*2*b-1200*a)<1e-8)
+ add(5,'동기 속도 '+a*300+' rpm, 슬립 '+b+'%인 유도 전동기의 실제 속도는?','rpm',a*3*(100-b),a*300+' × (1 − '+b+'/100)',x=>a*300-x===a*3*b)
+ add(6,a*100+'회 코일의 턴당 자속이 1초 동안 '+b+' mWb 변했다. 평균 유도 기전력 크기는?','V',v/10,a*100+' × '+b+' ÷ 1000',x=>Math.round(x*1000)===100*v)
+ add(7,'입력 '+a*10+' kW, 손실 '+b+' kW일 때 효율은?','%',100-10*b/a,'('+a*10+' − '+b+') ÷ '+a*10+' × 100',x=>Math.abs(a*10*x/100+b-a*10)<1e-8)
+ add(7,'출력 '+a+' kW, 효율 '+b*10+'%인 기기의 입력은?','kW',10*a/b,a+' ÷ ('+b*10+'/100)',x=>Math.abs(x*b/10-a)<1e-8)
+ add(8,'직류 회로의 허용 전류가 '+a*10+' A이고 부하 전류가 '+(a*10+b)+' A이면 초과한 전류는?','A',b,(a*10+b)+' − '+a*10,x=>x+a*10===a*10+b)
+ add(8,'단순 직류 고장 모델에서 전압 '+v*10+' V, 전체 경로 저항 '+a+' Ω일 때 고장 전류는?','A',10*b,v*10+' ÷ '+a,x=>x*a===v*10)
+ add(9,'단상 2선식에서 나간 전류 '+a+' A, 돌아온 전류 '+fmt(a-b/100)+' A의 크기 차이는? (동일 위상 기준)','mA',10*b,'('+a+' − '+fmt(a-b/100)+') × 1000',x=>Math.abs(a-x/1000-(a-b/100))<1e-8)
+ add(10,'전선 한 가닥의 저항이 m당 '+a+' mΩ이다. '+b*10+' m의 저항은?','mΩ',v*10,a+' × '+b*10,x=>x/a===b*10)
+ add(10,'직류 배선의 왕복 저항이 '+a+' Ω, 전류가 '+b+' A이면 전압 강하는?','V',v,a+' × '+b,x=>x/a===b)
+}
+const questionIds=bank.map((_,k)=>k),wrong=()=>questionIds.filter(x=>state.answers[x]===false)
+function practice(pool=questionIds,n=10){
+ const random=arr=>{let bag=arr.slice(),result=[]
+ while(bag.length)result.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0])
+ return result}
+ quiz([...random(pool.filter(x=>!(x in state.answers))),...random(pool.filter(x=>x in state.answers))].slice(0,n))
+}
+function library(){
+ page(2,'전기기능사 필기','기본 24문제와 24가지 계산 유형의 수치 변형 1,080문제입니다. 공식 기출문제가 아닙니다.')
+ main.innerHTML+='<div class="row wrap">'+btn('10문제 시작','practice()','btn primary')+btn('60문제 도전','practice(questionIds,60)')+btn('오답 노트 '+wrong().length,'quiz(wrong())')+'</div><div class="cards">'+subjects.map((s,j)=>card(2,s,'미풀이 우선 · 10문제','practice(questionIds.filter(k=>Math.floor(topic[k]/4)==='+j+'))')).join('')+'</div><h2 class="section">단원별 연습</h2><div class="cards">'+ids.map(i=>{
+ let pool=questionIds.filter(k=>topic[k]===i)
+ return card(1,lessons[i][0],pool.filter(k=>state.answers[k]).length+' / '+pool.length+' 정답','quiz(questionIds.filter(k=>topic[k]==='+i+'))')
+ }).join('')+'</div>'
+}
 let queue,pos,score
 function quiz(arr){queue=arr.slice();pos=score=0;question()}
 function question(){
-page(2,'전기기능사 필기','직접 만든 연습문제 24개입니다. 공식 기출문제와 구분해 주세요.')
-main.innerHTML+='<div class="row wrap">'+['전체',...subjects,'오답 노트 ('+wrong().length+')'].map((t,i)=>btn(t,['quiz(all)','quiz(all.filter(x=>x%12<4))','quiz(all.filter(x=>Math.floor(x%12/4)===1))','quiz(all.filter(x=>x%12>=8))','quiz(wrong())'][i])).join('')+'</div><article class="panel"></article>'
+page(2,'전기기능사 필기','자체 제작 연습문제 · 계산값은 필요한 경우 소수 넷째 자리에서 반올림합니다.')
+main.innerHTML+=btn('‹ 문제은행','library()')+'<article class="panel"></article>'
 let box=$('.panel')
-if(pos>=queue.length){box.innerHTML='<h2>'+(pos?pos+'문제 중 '+score+'문제 정답':'현재 오답이 없어요.')+'</h2>'+btn('전체 다시 풀기','quiz(all)','btn primary');return}
-let k=queue[pos],i=k%12,[q,opts,why]=k<12?lessons[i].slice(4):extra[i],choices=opts.split(','),order=[0,1,2,3]
+if(pos>=queue.length){box.innerHTML='<h2>'+(pos?pos+'문제 중 '+score+'문제 정답':'현재 오답이 없어요.')+'</h2>'+btn('다른 10문제','practice()','btn primary')+btn('오답 다시 풀기','quiz(wrong())');return}
+let k=queue[pos],i=topic[k],[q,opts,why]=bank[k],choices=opts.split(','),order=[0,1,2,3]
 for(let j=3;j;j--){let b=Math.floor(Math.random()*(j+1));[order[b],order[j]]=[order[j],order[b]]}
 box.innerHTML='<b class="green">'+subject(i)+'　'+(pos+1)+' / '+queue.length+'</b><h2>'+q+'</h2>'+order.map((x,j)=>'<button class="option">'+('①②③④'[j])+'　'+choices[x]+'</button>').join('')+'<div id="feedback" aria-live="polite"></div>'
 let buttons=box.querySelectorAll('.option')
 buttons.forEach((b,j)=>b.onclick=()=>{
-let ok=order[j]===0;score+=+ok;state.answers[k]=ok;save()
+let ok=order[j]===0;score+=+ok;state.answers[k]=ok;if(ok)award('q'+k,5);else save()
 buttons.forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'bad');buttons[order.indexOf(0)].classList.add('ok')
 $('#feedback').innerHTML='<div class="tip"><b>'+(ok?'정답입니다!':'다시 확인해 보세요. 정답은 '+choices[0])+'</b><br>'+why+'</div><div class="row wrap">'+btn('관련 개념','learn('+i+')')+btn(pos+1===queue.length?'결과 보기':'다음 문제 →','pos++;question()','btn primary')+'</div>'
 $('#feedback').scrollIntoView({block:'nearest'})})}
 function records(){
-page(4,'학습 기록','문제별로 가장 최근에 푼 결과를 반영합니다.')
+page(4,'학습 기록',stats())
+main.innerHTML+='<div class="tip">오늘 출석 완료 +5 XP　·　100 XP마다 레벨이 올라갑니다.<br>첫 정답 +5　개념·면접 완료 +20　실험 미션 +30<br>조립 '+(state.xp.build?'✓':'미완료')+'　자기유지 '+(state.xp.seq?'✓':'미완료')+'　·　같은 활동의 보상은 한 번만 지급됩니다.</div>'
 const count=o=>Object.values(o).filter(Boolean).length
-main.innerHTML+='<div class="cards">'+card(1,'개념 '+count(state.read)+' / 12','학습 완료','list(1)')+card(2,'정답 '+count(state.answers)+' / 24','오답 '+wrong().length+'개 다시 풀기','quiz(wrong())')+card(3,'면접 '+count(state.done)+' / 12','연습 완료','list(3)')+'</div><h2 class="section">과목별 복습</h2>'
-subjects.forEach(s=>main.innerHTML+='<article class="panel"><h2>'+s+'</h2>'+ids.filter(i=>subject(i)===s).map(i=>'<div class="row wrap" style="border-top:1px solid #eee;padding:12px 0">'+btn(lessons[i][0],'learn('+i+')','green')+'<small>'+(state.read[i]?'✓':'미완료')+'</small><span class="right"></span>'+btn('정답 '+[i,i+12].filter(x=>state.answers[x]).length+'/2','quiz(['+i+','+(i+12)+'])')+btn(state.notes[i]?'내 답변':'면접','talk('+i+')')+'</div>').join('')+'</article>')}
+main.innerHTML+='<div class="cards">'+card(1,'개념 '+count(state.read)+' / 12','학습 완료','list(1)')+card(2,'정답 '+count(state.answers)+' / 1104','오답 '+wrong().length+'개 다시 풀기','quiz(wrong())')+card(3,'면접 '+count(state.done)+' / 12','연습 완료','list(3)')+'</div><h2 class="section">과목별 복습</h2>'
+subjects.forEach(s=>main.innerHTML+='<article class="panel"><h2>'+s+'</h2>'+ids.filter(i=>subject(i)===s).map(i=>'<div class="row wrap" style="border-top:1px solid #eee;padding:12px 0">'+btn(lessons[i][0],'learn('+i+')','green')+'<small>'+(state.read[i]?'✓':'미완료')+'</small><span class="right"></span>'+btn('정답 '+questionIds.filter(k=>topic[k]===i&&state.answers[k]).length+'개','quiz(questionIds.filter(k=>topic[k]==='+i+'))')+btn(state.notes[i]?'내 답변':'면접','talk('+i+')')+'</div>').join('')+'</article>')}
+const tabs=active=>'<div class="row wrap modes">'+['옴의 법칙','직렬·병렬 조립','시퀀스 실습'].map((t,i)=>btn(t,['home()','build()','sequence()'][i],active===i?'btn primary':'btn')).join('')+'</div>'
+function experiment(m,title,sub,content){
+ page(0,title,sub)
+ main.innerHTML+=tabs(m)+content
+}
+let parts=[6,6],parallel=false,source=12
+function build(){
+ let total=parallel?1/parts.reduce((s,r)=>s+1/r,0):parts.reduce((s,r)=>s+r,0)
+ let current=source/total
+ let diagram='<path d="M75 165V45H535V165M75 165V287H535V165" fill="none" stroke="#60efd4" stroke-width="4"/>'
+ if(parallel)diagram='<path d="M75 165V45H166V'+(45+65*(parts.length-1))+'M75 165V306H528V45" stroke="#60efd4" fill="none" stroke-width="4"/>'
+ let rows=''
+ parts.forEach((r,i)=>{
+ let x=parallel?347:144+365*(i+.5)/parts.length,y=parallel?45+65*i:45
+ let amp=parallel?source/r:current
+ diagram+='<g transform="translate('+x+' '+y+')">'+(parallel?'<path d="M-181 0H181" stroke="#60efd4" stroke-width="4"/>':'')+'<rect x="-40" y="-15" width="80" height="30" rx="7" fill="#ffda8d"/><text y="6" fill="#19273d">'+r+' Ω</text><text fill="white" y="39">R'+(i+1)+' · '+fmt(amp)+' A</text></g>'
+ rows+='<div class="row"><b>R'+(i+1)+'</b><select aria-label="저항 '+(i+1)+'" onchange="parts['+i+']=+this.value;build()">'+[2,3,4,6,8,12,24].map(x=>'<option value="'+x+'" '+(x===r?'selected':'')+'>'+x+' Ω</option>').join('')+'</select><small>'+fmt(amp*r)+' V</small>'+(parts.length>1?btn('제거','parts.splice('+i+',1);build()'):'')+'</div>'
+ })
+ diagram+='<rect x="44" y="117" width="62" height="96" rx="10" fill="#26d7b6"/><text x="75" y="145">+</text><text x="75" y="172">'+source+' V</text><text x="75" y="199">−</text>'
+ if(!parallel)diagram+='<text x="315" y="175" fill="white" font-size="24">전류가 지나는 길이 하나예요</text>'
+ experiment(1,'직렬·병렬 조립','저항을 추가하고 연결 방식을 바꿔 보세요. 같은 전원에서 전체 전류를 비교해 보세요.',
+ '<section class="lab"><div class="stage"><div class="badge">DC LAB</div><svg viewBox="0 0 600 340" text-anchor="middle" font-size="18" font-weight="bold">'+diagram+'</svg><div>'+(parallel?'각 가지의 전압이 같아요.':'모든 저항에 같은 전류가 흘러요.')+'</div></div><div class="controls"><div class="row">'+[0,1].map(x=>btn(x?'병렬':'직렬','parallel='+x+';build()',parallel==x?'btn primary':'btn')).join('')+'</div><label class="row">전원<select onchange="source=+this.value;build()">'+[6,12,24].map(x=>'<option value="'+x+'" '+(x===source?'selected':'')+'>'+x+' V</option>').join('')+'</select></label>'+rows+(parts.length<4?btn('＋ 저항 추가','parts.push(6);build()'):'')+'<div class="result">합성 저항　'+fmt(total)+' Ω<br>전체 전류　'+fmt(current)+' A<br>전체 전력　'+fmt(source*current)+' W</div></div></section><div class="tip">'+(parallel?'1/R = '+parts.map(r=>'1/'+r).join(' + '):'R = '+parts.join(' + '))+'　→　R ≈ '+fmt(total)+' Ω</div>'+btn('미션 · 12 V에서 6 Ω 두 개로 4 A 만들기','checkBuild()','btn primary')+'<p id="mission"></p>')
+}
+function checkBuild(){
+ let ok=source===12&&parts.length===2&&parts.every(x=>x===6)&&parallel
+ if(ok)award('build',30)
+ $('#mission').textContent=ok?'성공! 각 가지에 2 A씩 흐릅니다.':'힌트 · 합성 저항이 3 Ω이 되도록 연결해 보세요.'
+}
+let coil=false,hold=false,nc=true,steps=0,log=[]
+function sequence(){coil=false;steps=0;log=[];drawSeq()}
+function press(start){
+ let during=(nc?start:!start)&&(start||hold&&coil)
+ coil=nc&&hold&&during
+ if(steps===0&&start&&coil)steps=1
+ else if(steps===1&&!start&&!coil){steps=2;award('seq',30)}
+ log.unshift((start?'기동':'정지')+' 누름 '+(during?'ON':'OFF')+' → 놓음 '+(coil?'ON':'OFF'));drawSeq()
+}
+function drawSeq(){
+ let color=coil?'#59fada':'#9cb2c9'
+ let diagram='<svg viewBox="0 0 580 300" text-anchor="middle" font-size="18" fill="white"><g stroke="'+color+'" stroke-width="4" fill="none"><path d="M25 35V270M555 35V270M25 115H103m0-19v38m24-38v38m0-19H268m0-19v38m24-38v38m0-19H435M505 115H555"/>'+(nc?'<path d="M97 139l37-48"/>':'')+(hold?'<path d="M200 115V213H268m0-19v38m24-38v38m0-19H365V115"/>':'')+'<circle cx="470" cy="115" r="35" fill="'+(coil?'#008576':'#203450')+'"/></g><text x="115" y="72">정지 '+(nc?'NC':'NO')+'</text><text x="280" y="72">기동 NO</text><text x="470" y="122">K</text><text x="280" y="260">'+(hold?'K 보조 NO':'보조 접점 없음')+'</text></svg>'
+ experiment(2,'자기유지 회로 실습','기동 버튼을 놓아도 코일 K가 켜져 있고, 정지를 누르면 꺼지도록 구성해 보세요.',
+ '<section class="lab"><div class="stage"><div class="badge">RELAY　/　'+(coil?'K ON':'K OFF')+'</div>'+diagram+'<div>접점 기호는 무여자 상태 기준입니다.</div></div><div class="controls"><h2>회로 구성</h2><p>구성을 바꾸면 초기화됩니다.</p><div class="row">정지 접점'+btn(nc?'NC · 평상시 닫힘':'NO · 평상시 열림','nc=!nc;sequence()')+'</div><div class="row">보조 접점'+btn(hold?'병렬 연결 해제':'＋ 병렬 연결','hold=!hold;sequence()')+'</div><hr><div class="row">'+btn('기동 누르고 놓기','press(true)','btn primary')+btn('정지 누르고 놓기','press(false)')+'</div><div class="result">'+['1단계 · 기동 후 ON 유지','2단계 · 정지로 OFF 전환','✓ 자기유지 미션 성공'][steps]+'</div>'+log.slice(0,3).map(x=>'<small>'+x+'</small><br>').join('')+'</div></section><details class="panel"><summary>왜 보조 접점이 필요할까요?</summary>기동 버튼은 누를 때만 닫힙니다. 이때 코일 K가 여자되면 K의 보조 접점도 닫혀 기동 버튼을 놓은 뒤에도 다른 경로로 전류가 흐릅니다. 정지 NC 접점을 열면 코일과 보조 접점이 함께 원상태로 돌아옵니다. 이 그림은 논리 연습용이며 실제 배선도와 다릅니다.</details>')
+}
+state.xp??={}
+state.follow??={}
+function award(key,n){state.xp[key]=n;save()}
+function day(d=new Date()){return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function stats(){
+ let points=Object.values(state.xp).reduce((s,x)=>s+x,0),d=new Date(),streak=0
+ while(state.xp['day'+day(d)]){streak++;d.setDate(d.getDate()-1)}
+ return 'Lv. '+(1+Math.floor(points/100))+'　'+points+' XP　·　'+streak+'일 연속 출석'
+}
+function attend(){award('day'+day(),5)}
+const criteria=`접촉 저항 증가와 전류 제곱에 따른 발열|절연 손상 위험과 점검 요청|전류가 두 배가 되면 같은 접점의 발열은 몇 배가 되나요?|과열 흔적을 발견하면 누구에게 어떻게 보고할까요?
+병렬로 같은 전압 공급|독립 동작과 전체 전류 증가|한 기기를 꺼도 다른 기기가 켜지는 이유는요?|부하를 더 연결할 때 어떤 위험이 있나요?
+전력은 순간 부하이고 전력량은 누적 에너지|사용 시간과 전력량 계산|kW와 kWh의 차이를 설명해 보세요.|2 kW를 3시간 쓰면 전력량은 얼마인가요?
+교류 실효값과 직류의 동일 발열 효과|정현파 최대 전압은 실효값의 루트 2배|실효값이 발열과 어떤 관계인가요?|정현파의 최대 전압을 어떻게 구하나요?
+일정한 자속에서는 유도 전압이 생기지 않음|권선의 과전류와 과열 위험|자속이 일정하면 2차 전압은 어떻게 되나요?|1차 권선이 과열되는 이유는요?
+안전 확보와 경보 이력 확인|과부하 결상 냉각 불량 원인 점검|경보 직후 가장 먼저 무엇을 확인할까요?|과열의 전기적 원인과 기계적 원인을 구분해 보세요.
+기계 에너지와 전기 에너지 변환 방향|전자기 유도와 토크 발생 원리|두 기기의 입력과 출력을 비교해 보세요.|발전기에서 유도 전압은 어떻게 생기나요?
+권선 저항과 전류 제곱에 비례하는 동손|철심의 와전류와 히스테리시스 손실|부하 전류를 절반으로 줄이면 동손은요?|무부하에서도 생기는 손실은 무엇인가요?
+반복 투입 금지와 안전 확보 및 보고|동작 이력 확인과 원인 점검 후 승인|바로 다시 켜면 어떤 위험이 있나요?|재가동 전에 확인할 기록은 무엇인가요?
+접지로 접촉 전압과 고장 전류 관리|누전차단기는 잔류 전류를 감지하여 차단|접지가 접촉 전압에 어떤 영향을 주나요?|누전차단기는 무엇을 감지하나요?
+허용 전류와 전압 강하 및 단락 내량|주위 온도와 집합 포설 조건|배선이 길면 어떤 항목이 중요해지나요?|여러 케이블을 묶어 설치하면 무엇을 검토하나요?
+작업 중지와 위험 보고|잠금 표지와 잔류 에너지 및 무전압 확인|일정이 촉박해도 어떻게 위험을 전달할까요?|차단기 표시만으로 안전을 판단할 수 없는 이유는요?`.split('\n').map(x=>x.split('|'))
+async function coach(i){
+ const answer=$('textarea').value.trim(),out=$('#report'),c=criteria[i]
+ if(answer.length<8){out.textContent='답변을 한 문장 이상 작성해 주세요.';return}
+ out.textContent='답변의 의미를 비교하고 있어요…'
+ let j=0,msg='AI 서버에 연결할 수 없어 기본 연습 질문을 표시합니다.'
+ try{
+ const res=await fetch('/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([answer,lessons[i][8],c[0],c[1]]),signal:AbortSignal.timeout(12000)})
+ if(!res.ok)throw Error()
+ let [s,a,b]=await res.json()
+ j=a<b?0:1
+ msg='<b>AI 문장 비교</b>　예시와의 유사도 '+s.toFixed(2)+'<br>'+(s<.35?'질문과 관련된 핵심 원리를 먼저 설명해 보세요.':'두 기준 중 더 가까운 내용 · '+c[1-j])+'<br>추가로 확인할 내용 · '+c[j]+'<br><small>유사도 범위는 −1~1입니다. 표현의 의미를 비교하며 정답이나 안전성을 판정하지 않습니다.</small>'
+ }catch{}
+ if(!out.isConnected||$('textarea').value.trim()!==answer)return
+ out.innerHTML='<div class="tip">'+msg+'</div><b>꼬리질문 · '+c[2+j]+'</b><textarea id="second" aria-label="꼬리질문 답변" placeholder="추가 답변을 적어 보세요. 자동 저장됩니다."></textarea>'
+ let box=out.querySelector('textarea'),key=i+'-'+j
+ box.value=state.follow[key]||''
+ box.oninput=()=>{state.follow[key]=box.value;save()}
+}
+attend()
 home()
 </script></html>
