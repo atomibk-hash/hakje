@@ -27,6 +27,59 @@ dialog{width:min(510px,92vw);padding:26px;border:none;border-radius:22px;color:v
 .controls .sliderLabel{display:flex;align-items:center;justify-content:space-between;font-weight:bold;margin-top:25px}.exam{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(110deg,#15233e,#263c61);padding:27px}.exam b{margin:4px 0}.exam .btn:not(.primary){background:#ffffff14;border:1px solid #ffffff40;color:white}.exam .btn:hover{box-shadow:0 0 0 2px #ffffff8a}.connector{background:#eff2f8;border-radius:12px;padding:4px}.connector button{flex:1;justify-content:center}.component{padding-bottom:9px;border-bottom:1px solid #e1e7ee}.component select,.component button{padding:8px 12px}.component button{font-size:13px;color:#6f4350;background:#faf1f0}.assembly .result{line-height:1.9}.compare{display:flex;gap:14px;margin:16px 0 6px}.compare>div{flex:1;border:1px solid #d8e0eb;background:white;padding:13px 20px;border-radius:14px;color:#59657a}.compare .selected{border-color:#ed6821;color:#b64509;background:#fff6ed}.compare strong{font-size:24px}.compareBox .tip{margin:8px 0}.status{background:#ffffff0c;border-radius:12px;color:#dfedff;line-height:1.7;padding:12px}.panel #clock{font:700 21px monospace}.panel textarea{line-height:1.7}.panel .btn+small{margin-top:12px}
 @media(max-width:740px){.controls .sliderLabel{margin-top:14px}.exam{padding:18px}.exam b{font-size:19px}.exam .row{gap:6px}.exam .btn{font-size:13px;padding:9px 10px}.compare>div{padding:12px}.compare strong{font-size:20px}.stage .legend button{font-size:11px}.status{font-size:14px}.component select{padding:7px}.component small{font-size:13px}.stage .legend span{font-size:11px}}
 .figure{margin:18px 0 24px;background:#182842;color:#f4f8ff;padding:22px;border-radius:16px}.figure p,.figure figcaption{color:#cedbef;font-size:15px;line-height:1.7}.figure details{border-color:#40536c;margin-bottom:0}.figure b{font-size:18px}.bar{margin:15px 0;color:#d5e0f2;font-size:14px}.bar strong{color:white;font-family:Arial;font-size:16px}.bar>span{display:block;height:10px;background:#ffffff1a;overflow:hidden;border-radius:6px;margin-top:6px}.bar i{display:block;height:100%;background:#61ddf2;border-radius:inherit}.bar+.bar i{background:#ffae5b}.figure+.row{margin:16px 0}.panel .figure .btn{color:#13223d}
+.studio{--coral:#ef6023;--navy:#101d33}
+.studio button,.studio select{font-size:14px;letter-spacing:-.035em}
+.studio .btn{padding:9px 13px;justify-content:center}
+.studio .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.studio .barTop{justify-content:space-between;margin-bottom:14px}
+.studio .soft{color:#4c596e;background:white;border:1px solid #dee4ec}
+.studio .chosen,.studio .soft:hover{color:#bb410b;background:#fff1e6;border-color:#ffba96}
+.studio .rack{background:white;border-radius:18px;border:1px solid var(--line);padding:15px 17px;margin-bottom:16px}
+.rack strong{font-size:16px;margin-right:5px}.rack .line button{font-size:13px;padding:5px 11px;border-radius:20px}
+.rack .line small{margin-left:auto}
+.tray{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:12px}
+.tray button{position:relative;flex-direction:column;gap:2px;background:#f5f7fb;border:1px solid #edf0f6;border-radius:12px;padding:6px 1px 8px;font-size:13px;justify-content:center;white-space:nowrap}
+.tray button:hover{background:#fff4e9;border-color:#ffb283}.tray button:after{content:'+';position:absolute;right:7px;top:1px;color:#8995ab}
+.partArt{width:76px;height:51px;overflow:visible;flex:none}.tray svg{width:56px;height:40px}
+.bGrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:15px;align-items:start}
+.bGrid aside{border:1px solid var(--line);background:white;border-radius:18px;padding:18px;min-width:0}
+.studio aside p{font-size:14px;margin:12px 0}.studio aside label{font-size:14px;margin:11px 0}.studio select{padding:8px 12px}.studio input[type=number]{width:104px;font:600 16px Arial;margin:0;padding:9px;border:1px solid #dce2eb;border-radius:9px;cursor:text}
+.studio aside .line{justify-content:space-between}.studio aside hr{margin:14px 0}.studio aside .tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.studio button:disabled{opacity:.38;cursor:default}
+.studio .remove{color:#b53424;background:#fff0ed}.studio .titlePart{display:flex;align-items:center;gap:13px;font-size:19px}
+.titlePart svg{background:#f0f4fb;border-radius:12px;padding:4px}
+.studio .desk{border-radius:18px;overflow:hidden;background-color:var(--navy);color:white;background-image:radial-gradient(#668bb24d 1px,transparent 1px);background-size:19px 19px}
+.desk .head,.desk .foot{background:#192943;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.desk .head select,.desk .head button,.desk .foot button{background:#2b3c56;color:#f2f6ff;border:1px solid #435670;padding:7px 11px;border-radius:9px}
+.desk .head button.on{background:#114943;border-color:#207963;color:#6effd6}
+.desk .head button:hover,.desk .foot button:hover{border-color:white}
+.desk small{color:#c8d5e9}.desk .head b{color:#75ecff;font:700 18px Arial}
+.desk .foot{font-size:14px}.desk .foot span{color:#c2cfe4}
+.branch{position:relative;padding:10px 14px 14px;margin:10px;border-radius:12px;border:1px solid transparent}
+.branch.current{background:#30548640;border-color:#52739c}
+.branch .branchLabel{color:#c7d6ef;font-size:13px;background:#243953;border-radius:7px;padding:4px 10px}
+.branch.current .branchLabel{background:#ffdfcc;color:#962e00}
+.branch .line{justify-content:space-between;gap:5px}.branch .line small{font:600 14px Arial;color:#b9cee7}.branch.activeWire .line small{color:#7af3ec}
+.track{display:flex;align-items:center;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#597392 transparent;min-height:126px;gap:0;padding:3px 0}
+.run{flex:1;display:flex;align-items:center;justify-content:space-evenly;position:relative;min-width:max-content;min-height:115px;padding:0 5px;gap:8px}
+.run:before{content:'';position:absolute;top:calc(50% - 1px);left:0;right:0;height:3px;background:#526985}
+.activeWire .run:before{background:repeating-linear-gradient(90deg,#47b0c6 0 17px,#b4fcff 17px 23px);animation:stream 1.5s linear infinite;box-shadow:0 0 7px #2fcaff77}
+@keyframes stream{to{background-position:46px}}
+.terminal{z-index:1;border-radius:50%;height:26px;width:26px;flex:none;display:grid;place-items:center;font:bold 18px Arial;background:#f47745}.terminal.end{background:#4587df}
+.studio button.device{flex:none;position:relative;justify-content:center;gap:0;height:111px;width:110px;padding:0;border-radius:12px;border:1px solid transparent;color:white;cursor:grab;touch-action:manipulation}
+.studio button.device:hover{border-color:#8aafce}.studio button.device.picked{border-color:#ff955e;background:#ff792612}
+.device strong,.device small{position:absolute;white-space:nowrap;font-size:13px;line-height:1.4}.device strong{top:6px}.device small{bottom:6px;color:#c0d1e7}.device.lit small{color:#81f8d6}
+.studio .addHere{background:#20334e;color:#e1f1ff;border:1px dashed #8ca6c8;border-radius:50%;width:32px;height:32px;font:22px Arial;justify-content:center;position:relative;flex:none}
+.studio .addHere:hover{background:#f56625}.studio .danger{font-size:13px;color:#ffd19d;line-height:1.6}.studio .hint{font-size:14px;background:#edf2f9;color:#43536d;padding:13px 16px;border-radius:12px;margin:12px 0}
+.studio .reading{padding:12px;background:#e9f8f6;border-radius:11px;margin:12px 0;color:#036c63;font-size:14px}
+.studio .switcher{width:100%;margin:12px 0}.studio .actionKey{color:#fdfefe;background:#3268ab;padding:6px 14px;border-radius:9px}.studio .actionKey.stop{background:#b44240}.studio .actionKey.start{background:#08775f}.studio .actionKey:hover{filter:brightness(1.22)}
+.studio details{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 20px}.studio details p{margin:10px 0 0;font-size:14px}
+.rotor{transform-origin:40px 26px;animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:950px){.tray{grid-template-columns:repeat(5,1fr)}.bGrid{grid-template-columns:minmax(0,1fr) 265px}.studio aside{padding:14px}}
+@media(max-width:740px){.bGrid{grid-template-columns:minmax(0,1fr);gap:10px}.studio .rack{padding:11px;margin-bottom:10px}.tray{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.tray button{font-size:11px;padding:3px 0 5px}.tray svg{width:44px;height:33px}.tray button:after{font-size:12px;top:0;right:3px}.rack .line small{display:none}.rack .line{gap:3px}.rack .line button{padding:5px 7px;font-size:12px}.rack strong{font-size:14px}.studio .line.barTop{gap:7px}.studio .barTop .btn,.studio .barTop select{font-size:13px;padding:8px 10px}.desk .head,.desk .foot{padding:10px}.branch{margin:5px;padding:7px}.studio button.device{width:78px;height:97px}.device .partArt{width:60px;height:42px}.device small,.device strong{font-size:11px}.terminal{width:20px;height:20px;font-size:14px}.run{gap:4px;padding:0 3px;min-height:103px}.track{min-height:109px}.studio .addHere{width:26px;height:26px}.branch .line small{font-size:12px}.studio .actionKey{font-size:13px}.studio .desk .head select,.studio .desk .head button{font-size:13px;padding:6px 8px}.desk .head b{font-size:15px}.studio .hint{margin:8px 0}.studio .barTop .line{gap:5px}}
+@media(max-width:370px){.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.studio button.device{width:70px}.rack strong{width:100%}}
+@media(prefers-reduced-motion:reduce){.rotor,.activeWire .run:before{animation:none}}
+.studio .jumpEdit{display:none}.studio .desk .foot .jumpEdit{color:#ffd2ad}.studio .tray .rotor{animation:none}
+@media(max-width:740px){.studio .jumpEdit{display:flex}.studio #saved{display:none}.studio .desk .foot button{font-size:13px;padding:8px}.studio #inspector{scroll-margin:12px}}
 </style>
 <header><nav></nav></header><main></main><footer>학습용 시뮬레이션입니다. 실제 전기 작업은 자격을 갖춘 전문가의 지도와 현장 안전 절차가 필요합니다.<br>학습 기록은 이 브라우저에 저장됩니다.　<a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780" target="_blank" rel="noopener">Q-Net 전기기능사 안내 ↗</a></footer>
 <script>
@@ -37,7 +90,7 @@ function icon(i,w=20){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 
 let state={read:{},answers:{},notes:{},done:{}},timer
 try{Object.assign(state,JSON.parse(localStorage.voltlab||'{}'))}catch{}
 function save(){try{localStorage.voltlab=JSON.stringify(state)}catch{$('footer').textContent='저장이 차단되어 이번 화면에서만 기록됩니다.'}}
-function page(n,title=names[n],sub=''){attend();document.title=title+' · 전기랩';
+function page(n,title=names[n],sub=''){Bench.stop();attend();document.title=title+' · 전기랩';
 clearInterval(timer);scrollTo(0,0)
 $('nav').innerHTML='<button id="logo" onclick="home()"><svg width="34" height="36" viewBox="0 0 34 36"><rect y="1" width="34" height="34" rx="11" fill="#fc6624"/><path fill="white" d="M20 4 7 20h9l-2 12 13-17h-9z"/></svg>전기랩</button>'+names.map((s,i)=>'<button class="'+(i===n?'active ':'')+(i===4?'right':'')+'" onclick="go('+i+')">'+icon(i,19)+s+(i===4?'<span class=rank>'+stats().split('　')[0]+'</span>':'')+'</button>').join('')
 main.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>'}
@@ -68,7 +121,7 @@ function adjust(id,d){let e=$('#'+id);e.value=+e.value+d;calc()}
 function controls(t,id,max,x,u){
  return `<div class="sliderLabel" data-for="${id}">${t}<span class="adjust"><button type="button" aria-label="${t} 감소" onclick="adjust('${id}',-1)">−</button><output id="${id}o"></output><button type="button" aria-label="${t} 증가" onclick="adjust('${id}',1)">+</button></span></div><input type="range" aria-label="${t}" id="${id}" min="1" max="${max}" value="${x}" oninput="calc()"><small class="row"><span>1 ${u}</span>${max} ${u}</small>`
 }
-function guide(mode){
+function guide(mode){if($('.studio')){let d=$('.studio details');d.open=true;d.scrollIntoView({block:'center'});return}
  const text=[
  ['전압은 전하를 움직이는 전위차예요. 저항이 같으면 전압을 두 배로 올릴 때 전류도 두 배가 됩니다.','전류(A) = 전압(V) ÷ 저항(Ω)<br>전력(W) = 전압(V) × 전류(A)','파란 점은 전류 방향을 보여 줍니다. 점의 속도와 전구 밝기는 상대적인 변화만 표현합니다. 실제 백열전구의 저항은 온도에 따라 달라져요.'],
  ['전원과 저항 값을 선택하고 직렬과 병렬을 번갈아 눌러 보세요.','직렬은 전류가 같고, 병렬은 각 가지의 전압이 같습니다. 회로의 R1, R2는 조절판의 저항 번호예요.','같은 저항을 하나 더 연결하면 전체 전류는 직렬에서 줄고 병렬에서 늘어납니다.'],
@@ -315,7 +368,7 @@ main.innerHTML+='<div class="tip">오늘 출석 완료 +5 XP　·　100 XP마다
 const count=o=>Object.values(o).filter(Boolean).length
 main.innerHTML+='<div class="cards">'+card(1,'개념 '+count(state.read)+' / 12','학습 완료','list(1)')+card(2,'정답 '+count(state.answers)+' / 1104','오답 '+wrong().length+'개 다시 풀기','quiz(wrong())')+card(3,'면접 '+count(state.done)+' / 12','연습 완료','list(3)')+'</div><h2 class="section">과목별 복습</h2>'
 subjects.forEach(s=>main.innerHTML+='<article class="panel"><h2>'+s+'</h2>'+ids.filter(i=>subject(i)===s).map(i=>'<div class="row wrap" style="border-top:1px solid #eee;padding:12px 0">'+btn(lessons[i][0],'learn('+i+')','green')+'<small>'+(state.read[i]?'✓':'미완료')+'</small><span class="right"></span>'+btn('정답 '+questionIds.filter(k=>topic[k]===i&&state.answers[k]).length+'개','quiz(questionIds.filter(k=>topic[k]==='+i+'))')+btn(state.notes[i]?'내 답변':'면접','talk('+i+')')+'</div>').join('')+'</article>')}
-const tabs=active=>'<div class="modebar"><div class="modes row">'+['옴의 법칙','직렬·병렬 조립','시퀀스 실습'].map((t,i)=>btn(icon(i+7,19)+t,['home()','build()','sequence()'][i],active===i?'btn primary':'btn')).join('')+'</div><button class="guide" aria-label="실험 가이드" onclick="guide('+active+')">'+icon(14,19)+'<span>실험 가이드</span></button></div>'
+const tabs=active=>'<div class="modebar"><div class="modes row">'+['옴의 법칙','회로 조립','시퀀스 실습'].map((t,i)=>btn(icon(i+7,19)+t,['home()','Bench.start(1)','Bench.start(2)'][i],active===i?'btn primary':'btn')).join('')+'</div><button class="guide" aria-label="실험 가이드" onclick="guide('+active+')">'+icon(14,19)+'<span>실험 가이드</span></button></div>'
 function compareCircuit(){
  const series=parts.reduce((a,b)=>a+b),para=1/parts.reduce((a,b)=>a+1/b,0)
  const box=(p,r)=>'<div class="'+(parallel==p?'selected':'')+'"><b>'+(p?'병렬':'직렬')+'</b>　'+fmt(r)+' Ω<br><strong>'+fmt(source/r)+' A</strong></div>'
@@ -347,7 +400,7 @@ function watchClock(){
 }
 function experiment(m,title,sub,content){
  page(0,title,sub)
- main.innerHTML+=tabs(m)+content
+ main.innerHTML+=tabs(m)+btn('← 부품 편집기로 돌아가기','Bench.start('+m+')','btn primary')+content
 }
 let parts=[6,6],parallel=false,source=12
 function build(){
@@ -447,6 +500,355 @@ async function coach(i){
  box.value=state.follow[key]||''
  box.oninput=()=>{state.follow[key]=box.value;save()}
 }
+
+const Bench=(()=>{
+ const catalog={
+  led:['LED','빨강','전류가 흐르면 빛을 냅니다. 색상별 순방향 전압이 달라요. 20 mA를 넘으면 저항을 늘리세요.'],
+  r:['저항',330,'전류를 제한해요. 띠는 앞 두 유효 숫자를 표시한 근사치예요. 5 V 전원과 빨간 LED에는 330 Ω부터 시험해 보세요.'],
+  motor:['DC 모터',6,'전기 에너지를 회전으로 바꿉니다. 정격 전압에서 100 mA를 소비하는 단순 등가 모델입니다.'],
+  sw:['스위치',true,'누를 때마다 회로가 열리거나 닫힙니다.'],
+  board:['아두이노','점멸','가상 D13 신호가 절연된 드라이버를 제어합니다. 보드 전원은 별도이며 실제 모터를 핀에 직접 연결하면 안 됩니다.'],
+  lamp:['전구',6,'정격에서 1 W를 소비하는 고정 저항 모델입니다. 전력에 따라 밝기가 달라집니다.'],
+  piezo:['부저',5,'정격의 70% 이상에서 소리 표시가 켜집니다. 실제 소리는 나지 않아요.'],
+  pot:['가변저항',500,'0~2,000 Ω 범위에서 조절하는 2단자 가변저항입니다.'],
+  diode:['다이오드',true,'순방향에서 약 0.7 V가 걸리고 반대 방향은 차단합니다.'],
+  latch:['기동·정지',false,'기동 NO, 정지 NC와 자기유지 접점을 묶은 논리 블록입니다. 정지하거나 전원을 끄면 해제됩니다.'],
+  relay:['릴레이','K1','코일이 정격의 75% 이상을 받으면 같은 번호의 접점이 바뀝니다. 5 V, 100 Ω 코일 모델입니다.'],
+  no:['NO 접점','K1','연결한 릴레이가 동작하면 닫힙니다.'],
+  nc:['NC 접점','K1','연결한 릴레이가 동작하면 열립니다.'],
+  delay:['타이머',3,'같은 줄의 제어 조건이 유지되면 설정한 시간 뒤에 닫히는 지연 접점입니다.'],
+  button:['누름 버튼',false,'누르면 1초 동안만 닫혔다가 자동으로 열려요.'],
+  sensor:['조도 센서',20,'가상 조도가 기준값보다 낮으면 켜지는 자동 스위치입니다.'],
+  fuse:['퓨즈',100,'설정 전류를 초과하면 이 줄을 차단합니다. 원인을 고치면 자동 복귀하는 교육용 모델입니다.'],
+  meter:['전류계',0,'이 줄에 흐르는 전류를 측정합니다. 전류계 자체의 저항은 0으로 가정합니다.']
+ }
+ const groups=[['기본','led','r','motor','sw','board','lamp','piezo','pot','diode'],['제어','latch','relay','no','nc','delay','button','sw','fuse','meter'],['센서·보드','board','sensor','button','delay','meter','led','motor','r','piezo']]
+ const colors={'빨강':['#ff454f',2],'초록':['#54f583',2.2],'파랑':['#48beff',3.2],'노랑':['#ffe154',2.1],'흰색':['#fff9e8',3.2]}
+ const names=['LED 켜기','모터 기동·정지','아두이노 점멸','자동 야간등','순차 기동','빈 회로']
+ const item=(t,v=catalog[t][1])=>({t,v,rev:false,period:1,limit:40})
+ function sample(k){
+ const row=(...list)=>list.map(t=>typeof t==='string'?item(t):t)
+ return {volts:5,rows:[
+ [row('sw','r','led')],
+ [row('latch','relay'),row('no','motor'),row('no','r',item('led','초록'))],
+ [row('board','r',item('led','파랑'))],
+ [row('sensor','r',item('led','노랑'))],
+ [row('latch','relay'),row('no','motor'),row('no','delay','lamp')],
+ [[]]][k]}
+ }
+ function art(p,on=false,ratio=1){
+ const t=p.t,v=p.v,c=colors[v]?.[0]||'#ffc941'
+ const circle=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`
+ const rect=(x,y,w,h,f,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`
+ const text=(s,x=40,y=30,f='white',size=12)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="bold" font-family="Arial,sans-serif" text-anchor="middle" fill="${f}">${s}</text>`
+ const glow=(color)=>on?`<circle cx="40" cy="24" r="19" fill="${color}" opacity="${Math.min(1,.28+ratio)}" style="filter:blur(8px)"/>`:''
+ let body=''
+ const code=['#161f30','#804318','#dc3534','#ff8521','#ffd845','#079458','#1566bf','#8f50b4','#828692','#f6f6ef']
+ const digits=String(v).padEnd(2,'0')
+ const bands=[code[+digits[0]],code[+digits[1]],String(v).length===1?'#c39632':code[digits.length-2],'#c39632']
+ if(t==='led'||t==='lamp'){
+ body=glow(c)+rect(31,28,4,19,'#adbed3')+rect(45,28,4,19,'#adbed3')+`<path d="M22 35V23a18 18 0 0 1 36 0V35" fill="${on?c:'#63768b'}" stroke="${c}" stroke-width="2"/>`+rect(18,34,44,6,c,3)+circle(32,16,4,'#ffffffbd')+(on?circle(41,25,Math.min(10,3+ratio*6),'#fffbd5'):'')
+ }else if(t==='r'||t==='fuse'){
+ body=rect(10,15,60,22,t==='r'?'#f3cc8b':'#badce6',7)+[17,26,36,54].map((x,i)=>rect(x,15,5,22,t==='r'?bands[i]:'#7893a4',1)).join('')+rect(12,17,55,3,'#ffffff66',1)
+ }else if(t==='motor'){
+ body=circle(40,26,25,'#7790ac')+circle(40,26,21,'#273e5b')+`<g class="${on?'rotor':''}" style="animation-duration:${1/Math.max(.6,2*ratio)}s">${[0,90,180,270].map(a=>`<path transform="rotate(${a} 40 26)" d="M39 26Q25 11 41 8Q52 8 43 26Z" fill="${on?'#63f0d1':'#a7bad2'}"/>`).join('')}</g>`+circle(40,26,5,'#f7b355')
+ }else if(t==='board'){
+ body=rect(7,4,66,44,'#008d9a',6)+rect(2,14,16,16,'#bccadc',2)+rect(27,21,25,12,'#1c3445',2)+rect(21,7,46,6,'#19364d',1)+rect(21,39,46,6,'#19364d',1)+circle(61,22,4,on?'#fcff5f':'#507374')+text('D13',39,30,'white',9)
+ }else if(t==='sw'||t==='button'||t==='latch'){
+ body=rect(10,10,60,32,'#7391aa',8)+rect(13,13,54,26,'#263b51',6)+rect(on?39:15,15,26,22,on?'#2ed69d':'#fb7659')+text(on?'I':'O',on?52:28,30)
+ }else if(t==='no'||t==='nc'||t==='diode'){
+ body=rect(8,7,64,38,'#365473',6)+`<g stroke="#fff" stroke-width="3" fill="none"><path d="M12 26H29M51 26H68"/><path d="${t==='diode'?(p.rev?'M51 16V36L29 26ZM29 15V37':'M29 16V36L51 26ZM51 15V37'):'M29 16V36M51 16V36'}"/>${on?'<path stroke="#52fada" d="M29 26H51"/>':''}</g>`
+ }else if(['piezo','meter','sensor','pot','delay'].includes(t)){
+ body=circle(40,26,23,'#91a6c0')+circle(40,26,19,on?'#13796f':'#263e58')+text(({piezo:'♪',meter:'A',sensor:'☀',pot:'Ω',delay:'T'})[t],40,33,'#fff',21)
+ }else body=rect(12,6,56,40,on?'#008577':'#42618f')+text(v)+circle(59,13,3,on?'#adffba':'#ffb669')
+ return `<svg class="partArt" aria-hidden="true" viewBox="0 0 80 52">${rect(0,24,80,4,'#98acc2',2)}${body}</svg>`
+ }
+ let doc,key,group,row,col,power,undo,redo,runtime,loop,drag,tick,active,last,flash
+ const copy=d=>JSON.parse(JSON.stringify(d)),selected=()=>doc.rows[row]?.[col],trim=x=>Number(x.toFixed(2)),amps=a=>a>=1?trim(a)+' A':trim(a*1000)+' mA'
+ function storeDoc(){
+ state.circuits??={}
+ const d=copy(doc)
+ for(let p of d.rows.flat())if(['latch','button'].includes(p.t))p.v=false
+ state.circuits[key]=d;save()
+ }
+ function change(fn){
+ undo.push(copy(doc));if(undo.length>40)undo.shift()
+ redo=[];fn();sync()
+ }
+ function sync(){
+ row=Math.min(doc.rows.length-1,Math.max(0,row))
+ col=Math.min(doc.rows[row].length-1,Math.max(0,col))
+ runtime=new Map();tick=Date.now();active={};last='';storeDoc();render()
+ }
+ function history(back){
+ let src=back?undo:redo,dst=back?redo:undo
+ if(!src.length)return
+ dst.push(doc);doc=src.pop()
+ doc.rows.flat().forEach(p=>{if(['latch','button'].includes(p.t))p.v=false})
+ sync()
+ }
+
+
+ function solve(){
+ const now=Date.now()
+ function branch(list){
+ let R=0,drop=0,reverse=false,closed=power,warning='',delayLeft=0
+ const gates=[]
+ for(let p of list){
+ let {t,v}=p
+ if(t==='button'&&(!runtime.has(p)||now>=runtime.get(p)))p.v=false
+ let open=true
+ if(['sw','button','latch'].includes(t))open=v
+ if(t==='board')open=v==='켜기'||v==='점멸'&&Math.floor((now-tick)/(p.period*1000))%2===0
+ if(t==='sensor')open=v<p.limit
+ if(t==='no'||t==='nc')open=!!active[v] === (t==='no')
+ if(['sw','button','latch','board','sensor','no','nc'].includes(t)){
+ gates.push([p,open]);closed=closed&&open
+ }
+ if(t==='led'||t==='diode'){drop+=t==='led'?colors[v][1]:.7;reverse||=p.rev}
+ R+=({r:v,pot:v,motor:v*10,lamp:v*v,piezo:v*50,relay:100})[t]||0
+ }
+ for(let p of list.filter(p=>p.t==='delay')){
+ if(!closed){runtime.delete(p);continue}
+ if(!runtime.has(p))runtime.set(p,now)
+ delayLeft=Math.max(delayLeft,p.v-(now-runtime.get(p))/1000)
+ }
+ let live=closed&&delayLeft<=0&&!reverse
+ let I=live&&R>0?Math.max(0,(doc.volts-drop)/R):0
+ if(live&&list.length&&!R&&doc.volts>drop)warning='단락 위험 · 저항이나 부하를 추가하세요.'
+ else if(reverse)warning='역방향으로 연결되어 있어요. 극성을 바꿔 보세요.'
+ else if(live&&drop>=doc.volts)warning='전원 전압이 순방향 전압의 합보다 낮거나 같아요.'
+ else if(list.some(p=>p.t==='fuse'&&I*1000>p.v)){warning='퓨즈 차단 · 설정 전류를 초과했어요.';I=0}
+ else if(list.some(p=>p.t==='led')&&I>.02000001)warning='LED 과전류 · 저항을 늘리세요. 이 모델의 기준은 20 mA입니다.'
+ else if(list.some(p=>['motor','lamp','piezo','relay'].includes(p.t)&&I*({motor:p.v*10,lamp:p.v*p.v,piezo:p.v*50,relay:100})[p.t]>(p.t==='relay'?5:p.v)*1.05))warning='정격 전압 초과 · 전원 전압을 낮춰 보세요.'
+ else if(delayLeft>0)warning='타이머 대기 · '+Math.ceil(delayLeft)+'초'
+ else if(list.some(p=>p.t==='r'&&I*I*p.v>.25))warning='저항 발열 주의 · 0.25 W 초과'
+ return {I,R,warning,gates:new Map(gates),delayLeft}
+ }
+ let results,stable=false
+ for(let pass=0;pass<6;pass++){
+ results=doc.rows.map(branch)
+ const next={}
+ doc.rows.forEach((list,i)=>list.forEach(p=>{if(p.t==='relay'&&results[i].I>=.0375)next[p.v]=true}))
+ stable=['K1','K2','K3'].every(k=>!!active[k]===!!next[k])
+ active=next;if(stable)break
+ }
+ if(!stable){active={};return results.map(x=>({...x,I:0,warning:'릴레이 반복 동작 · 접점 연결을 확인하세요.'}))}
+ return results
+ }
+ function view(p,s){
+ let {t,v}=p,I=s.I,ratio=1,on=I>0,label=''
+ if(s.gates.has(p))on=power&&s.gates.get(p)
+ if(t==='led'){ratio=I/.015;label=p.rev?'역방향':on?amps(I):v}
+ if(t==='motor'||t==='lamp'||t==='piezo'){
+ ratio=I*({motor:10,lamp:v,piezo:50})[t];on=ratio>=(t==='lamp'?.01:t==='motor'?.45:.7)
+ label=on?({motor:'회전 중',lamp:'점등',piezo:'울림'})[t]:v+' V'
+ }
+ if(t==='r'||t==='pot')label=v+' Ω'
+ if(t==='board')label='D13 '+(on?'HIGH':'LOW')
+ if(t==='diode')label=p.rev?'역방향':'순방향'
+ if(t==='relay'){on=I>=.0375;label=v+(on?' ON':' OFF')}
+ if(t==='no'||t==='nc')label=v+(on?' 닫힘':' 열림')
+ if(t==='delay')label=s.delayLeft>0?Math.ceil(s.delayLeft)+'초 남음':v+'초'
+ if(t==='meter')label=amps(I)
+ if(t==='fuse')label=v+' mA'
+ if(t==='sensor')label=v+'% · '+(on?'ON':'OFF')
+ return {label:label||(on?'ON':'OFF'),on,ratio}
+ }
+ function button(label,action,cls='btn soft',disabled=false){
+ return `<button type="button" class="${cls}" data-do="${action}" ${disabled?'disabled':''}>${label}</button>`
+ }
+ function options(values,v){return values.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}
+ function palette(){
+ const [title,...items]=groups[group]
+ return `<div class="line"><strong>부품 추가</strong>${groups.map(([name],i)=>button(name,'group:'+i,i===group?'chosen':'')).join('')}<small>${row+1}번 줄에 추가됩니다</small></div>
+ <div class="tray">${items.map(t=>button(art(item(t),true)+catalog[t][0],'add:'+t,'')).join('')}</div>`
+ }
+ function control(p,i,j){
+ const t=p.t,k='run:'+i+':'+j
+ if(t==='latch')return button('기동',k+':1','actionKey start',!power)+button('정지',k+':0','actionKey stop',!power)
+ if(t==='sw'||t==='button')return button(t==='button'?'1초 누르기':p.v?'스위치 끄기':'스위치 켜기',k,'actionKey',t==='button'&&!power)
+ return ''
+ }
+ function board(){
+ const results=solve()
+ let total=results.reduce((n,s)=>n+s.I,0)
+ let stamp=JSON.stringify([results.map(s=>[s.I,s.warning,...s.gates.values()]),doc.rows.flat().map(p=>p.v)])
+ if(last===stamp)return
+ last=stamp
+ const scroll=[...document.querySelectorAll('.track')].map(el=>el.scrollLeft)
+ $('#circuits').innerHTML=doc.rows.map((list,i)=>{
+ const s=results[i]
+ return `<section class="branch ${i===row?'current':''} ${s.I?'activeWire':''}" data-row="${i}">
+ <div class="line">${button((i===row?'✓ ':'')+(i+1)+'번 줄','row:'+i,'branchLabel')}<small>${amps(s.I)}　${trim(s.I*doc.volts)} W</small></div>
+ <div class="track"><span class="terminal">+</span><div class="run">${list.map((p,j)=>{
+ const {on,label,ratio}=view(p,s)
+ return `<button draggable="true" data-do="pick:${i}:${j}" class="device ${i===row&&j===col?'picked':''} ${on?'lit':''}" aria-pressed="${i===row&&j===col}"><strong>${catalog[p.t][0]}</strong>${art(p,on,ratio)}<small>${label}</small></button>`
+ }).join('')}${button('＋','choose:'+i,'addHere')}</div><span class="terminal end">−</span></div>
+ <div class="line">${list.map((p,j)=>control(p,i,j)).join('')}${!list.length?'<small>＋를 눌러 부품을 추가하세요.</small>':''}</div>
+ ${s.warning?'<div class="danger">'+s.warning+'</div>':''}</section>`
+ }).join('')
+ $('#sumI').textContent=amps(total)
+ document.querySelectorAll('.track').forEach((el,i)=>{el.scrollLeft=scroll[i]||0;el.querySelector('.addHere').setAttribute('aria-label',(i+1)+'번 줄에 부품 추가')})
+ const p=selected(),s=results[row]
+ if($('#readout')&&p){
+ const {label}=view(p,s)
+ const r=({r:p.v,pot:p.v,motor:p.v*10,lamp:p.v*p.v,relay:100,piezo:p.v*50})[p.t]
+ const display=p.t==='led'?colors[p.v][1]+' V 기준':p.t==='meter'?'줄 전류':label
+ $('#readout').textContent=display+'　·　'+amps(s.I)+(r!=null?'　·　'+trim(s.I*r)+' V':'')
+ }
+ }
+ function inspector(){
+ const p=selected()
+ const delrow=button('이 줄 삭제','delrow','btn remove',doc.rows.length===1)
+ if(!p)return '<h2>빈 줄</h2><p>위에서 부품을 눌러 회로를 만들어 보세요. 한 줄에 놓으면 자동으로 직렬 연결됩니다.</p>'+button('부품 고르기','choose:'+row)+delrow
+ let {t,v}=p
+ const field=(title,values,k='v')=>`<label class="line">${title}<select data-prop="${k}">${options(values,p[k])}</select></label>`
+ const num=(title,min,max,k='v')=>`<label class="line">${title}<input data-prop="${k}" type="number" min="${min}" max="${max}" value="${p[k]}"></label>`
+ let settings=''
+ if(t==='led')settings=field('색상',Object.keys(colors))
+ if(t==='led'||t==='diode')settings+=button((p.rev?'역방향':'순방향')+' · 극성 바꾸기','reverse','btn switcher')
+ if(t==='sw'||t==='button'||t==='latch')settings='<div class="line">'+control(p,row,col)+'</div>'
+ if(t==='r')settings=num('저항 (Ω)',1,1000000)+'<div class="line">'+[100,220,330,1000].map(x=>button(x+'Ω','set:'+x,'btn',false)).join('')+'</div>'
+ if(t==='pot'||t==='sensor'){
+ let max=t==='pot'?2000:100
+ settings=`<label>${t==='pot'?'저항 (Ω)':'주변 밝기 (%)'} <output>${v}</output><input type="range" min="0" max="${max}" value="${v}" data-prop="v"></label>`+(t==='sensor'?num('작동 기준 (%)',1,100,'limit'):'')
+ }
+ if(t==='fuse')settings=num('차단 기준 (mA)',1,5000)
+ if(t==='delay')settings=num('지연 시간 (초)',1,30)
+ if(['motor','lamp','piezo'].includes(t))settings=field('정격 전압 (V)',[3,5,6,9,12,24])
+ if(['no','nc','relay'].includes(t))settings=field('릴레이 번호',['K1','K2','K3'])
+ if(t==='board')settings=field('D13 출력',['켜기','끄기','점멸'])+(v==='점멸'?field('전환 간격 (초)',[.5,1,2,3],'period'):'')
+ return `<div class="titlePart">${art(p,true)}<div><small>${row+1}번 줄 · ${col+1}번째</small><br><b>${catalog[t][0]}</b></div></div>
+ <div id="readout" class="reading"></div>${settings}<p>${catalog[t][2]}</p>
+ <div class="tools">${button('← 왼쪽','left','btn',col===0)}${button('오른쪽 →','right','btn',col===doc.rows[row].length-1)}${button('복제','copy','btn',doc.rows[row].length>=10)}${button('삭제','remove','btn remove')}</div>
+ ${doc.rows.length>1?field('다른 줄로 이동',doc.rows.map((_,i)=>i+1),'target').replace('data-prop="target">','data-prop="target"><option selected disabled>선택</option>'):''}
+ <hr><div class="line">${button('＋ 새 병렬 줄','branch','btn',doc.rows.length>=8)}${delrow}</div>`
+ }
+
+
+ function render(){
+ const visibleY=window.scrollY
+ $('#rack').innerHTML=palette()
+ $('#inspector').innerHTML=inspector()
+ const slider=$('#inspector input[type=range]')
+ if(slider)slider.style.setProperty('--x',100*slider.value/slider.max+'%')
+ $('#tools').innerHTML=button('↶ 실행 취소','undo','btn soft',!undo.length)+button('↷ 다시','redo','btn soft',!redo.length)+button('비우기','clear','btn soft')
+ $('#supply').innerHTML=button(power?'● 전원 ON':'○ 전원 OFF','power',power?'on':'')+`<select data-prop="volts" aria-label="전원 전압">${[3,5,6,9,12,24].map(v=>`<option value="${v}" ${doc.volts===v?'selected':''}>${v} V</option>`).join('')}</select>`
+ $('#newbranch').disabled=doc.rows.length>=8
+ last='';board()
+ window.scrollTo(0,visibleY)
+ }
+ function reveal(aside=false){
+ const el=$('.picked')||$('.current .track')
+ if(el)el.scrollIntoView({block:'nearest',inline:'center'})
+ if(aside&&innerWidth<=740)$('#inspector').scrollIntoView({block:'nearest',behavior:'smooth'})
+ }
+ function move(i,j,m,n){
+ if(!doc.rows[i]?.[j]||!doc.rows[m]||i!==m&&doc.rows[m].length>=10)return
+ change(()=>{
+ let p=doc.rows[i].splice(j,1)[0];row=m;col=Math.min(n,doc.rows[m].length);doc.rows[m].splice(col,0,p)
+ })
+ reveal()
+ }
+ function act(cmd){
+ const [action,x,y,z]=cmd.split(':'),a=+x,b=+y,list=doc.rows[row],p=selected()
+ if(action==='edit'){$('#inspector').scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(action==='group'){group=a;$('#rack').innerHTML=palette();return}
+ if(action==='undo'||action==='redo'){history(action==='undo');reveal();return}
+ if(action==='power'){power=!power;doc.rows.flat().forEach(p=>{if(['button','latch'].includes(p.t))p.v=false});sync();return}
+ if(action==='legacy'){key===1?build():sequence();return}
+ if(action==='choose'||action==='row'||action==='pick'){
+ row=a;col=action==='pick'?b:doc.rows[row].length-1
+ render()
+ if(action==='choose')$('#rack').scrollIntoView({block:'center',behavior:'smooth'})
+ else if(action==='pick')reveal(true)
+ return
+ }
+ if(action==='run'){
+ let part=doc.rows[a][b]
+ if(part.t==='sw')part.v=!part.v
+ if(part.t==='latch')part.v=z==='1'
+ if(part.t==='button'){part.v=true;runtime.set(part,Date.now()+1000)}
+ storeDoc();last='';board();return
+ }
+ if(action==='left'||action==='right'){move(row,col,row,col+(action==='left'?-1:1));return}
+ if(action==='add'&&list.length>=10){$('#note').textContent='각 줄에는 부품을 10개까지 놓을 수 있어요. 새 병렬 줄을 추가하세요.';return}
+ if(action==='clear'&&!confirm('이 작업대를 비울까요? 실행 취소로 되돌릴 수 있습니다.'))return
+ change(()=>{
+ switch(action){
+ case 'branch':doc.rows.push([]);row=doc.rows.length-1;col=-1;break
+ case 'add':list.push(item(x));col=list.length-1;break
+ case 'delrow':doc.rows.splice(row,1);row=Math.max(0,row-1);col=0;break
+ case 'remove':list.splice(col,1);break
+ case 'copy':list.splice(col+1,0,copy(p));col++;break
+ case 'reverse':p.rev=!p.rev;break
+ case 'set':p.v=a;break
+ case 'clear':doc=sample(5);row=col=0;break
+ }
+ })
+ $('#note').textContent='같은 줄은 직렬, 다른 줄은 병렬입니다. 부품을 눌러 수정하거나 드래그해 옮기세요.'
+ reveal()
+ }
+ function start(k){
+ key=k;page(0,k===1?'회로 조립':'시퀀스 회로')
+ doc=copy(state.circuits?.[k]||sample(k-1));row=0;col=doc.rows[0].length-1;power=true;group=k-1;undo=[];redo=[]
+ main.innerHTML+=tabs(k)+`<div class="studio">
+ <div class="barTop line"><div class="line"><select aria-label="예제 불러오기" data-prop="sample"><option disabled selected>예제 불러오기</option>${names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>${button(k===1?'직렬·병렬 기초':'자기유지 기초','legacy','btn soft')}</div><div id="tools" class="line"></div></div>
+ <div id="rack" class="rack"></div>
+ <div class="bGrid"><div><div class="desk">
+ <div class="head"><div class="line" id="supply"></div><div class="line"><small>전체 전류</small><b id="sumI"></b></div></div>
+ <div id="circuits"></div>
+ <div class="foot"><button data-do="branch" id="newbranch">＋ 병렬 줄 추가</button><button data-do="edit" class="jumpEdit">선택 부품 편집 ↓</button><span id="saved">이 기기에 자동 저장</span></div>
+ </div><div class="hint" id="note">${k===1?'부품을 누르면 값과 위치를 바꿀 수 있어요. 다른 줄을 추가하면 병렬로 연결됩니다.':'기동을 눌러 K1 릴레이가 모터와 LED를 제어하는 모습을 확인하세요. 접점과 릴레이의 번호를 맞춰 연결합니다.'}</div></div>
+ <aside id="inspector"></aside></div>
+ <details><summary>조립 방법과 시뮬레이션 범위</summary><p>① 줄 번호 또는 ＋를 누른 다음 위 부품함에서 원하는 부품을 고르세요. 각 줄은 왼쪽 +에서 오른쪽 −로 자동 연결됩니다. 최대 8줄, 줄마다 10개까지 가능합니다.</p><p>② 부품을 선택하면 값을 바꾸거나 복제·삭제할 수 있어요. 드래그 또는 이동 버튼으로 순서를 바꾸세요. 예제를 불러온 뒤 실행 취소하면 이전 회로로 돌아갑니다.</p><p>③ 전원은 모든 줄이 공유합니다. 전원과 별개로 동작하는 가상 센서·제어기·타이머는 이상적인 스위치로 계산합니다. 릴레이 번호가 같으면 어느 코일이든 동작할 때 해당 접점이 바뀝니다. 기동·정지 블록은 자기유지 논리로 동작합니다.</p><p>전류는 (전압 − 순방향 전압 합) ÷ 합성 저항으로 근사합니다. 전원 내부 저항, 모터 기동 전류·역기전력, 과도 현상과 실제 보드 코드는 모델링하지 않습니다. LED 기준 20 mA는 학습용 가정입니다. 과전류 경고는 실제 보호 기능이 아니며 단락은 계산을 중단합니다. 실제 배선 설계에 사용하지 마세요.</p></details></div>`
+ const root=$('.studio')
+ root.onclick=e=>{const el=e.target.closest('[data-do]');if(el&&!el.disabled)act(el.dataset.do)}
+ root.onkeydown=e=>{
+ if(e.target.matches('input,select'))return
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();history(!e.shiftKey)}
+ if(e.key==='Delete'&&selected()&&e.target.matches('.picked'))act('remove')
+ }
+ root.oninput=e=>{if(e.target.type==='range'){e.target.previousElementSibling.textContent=e.target.value;e.target.style.setProperty('--x',100*e.target.value/e.target.max+'%')}}
+ root.onchange=e=>{
+ const el=e.target,k=el.dataset.prop
+ if(!k)return
+ let v=el.value
+ if(k==='target'){let m=+v-1;if(doc.rows[m].length>=10){el.selectedIndex=0;$('#note').textContent='선택한 줄이 가득 찼어요.';return}move(row,col,m,doc.rows[m].length);return}
+ if(k==='sample'){el.selectedIndex=0;change(()=>{doc=sample(+v);row=col=0;power=true});return}
+ if(k==='volts'){change(()=>doc.volts=+v);return}
+ const p=selected()
+ if(el.type==='number'){
+ if(v===''||!Number.isFinite(+v)){el.value=p[k];return}
+ v=Math.min(+el.max,Math.max(+el.min,Math.round(+v)))
+ }
+ change(()=>p[k]=typeof p[k]==='number'?+v:v)
+ }
+ root.ondragstart=e=>{
+ let el=e.target.closest('.device')
+ if(!el)return
+ drag=el.dataset.do.split(':').slice(1).map(Number);e.dataTransfer.setData('text/plain',el.dataset.do)
+ }
+ root.ondragover=e=>{if(drag&&e.target.closest('.branch'))e.preventDefault()}
+ root.ondrop=e=>{
+ e.preventDefault()
+ const section=e.target.closest('.branch')
+ if(drag&&section){
+ let m=+section.dataset.row,n=e.target.closest('.device')?.dataset.do.split(':')[2]
+ move(...drag,m,n==null?doc.rows[m].length:+n)
+ }
+ drag=null
+ }
+ root.ondragend=()=>drag=null
+ sync()
+ loop=setInterval(()=>{if(!drag&&root.isConnected)board()},160)
+ }
+ function stop(){clearInterval(loop);drag=null}
+ return {start,stop}
+})()
+
+
 attend()
 home()
 </script></html>
