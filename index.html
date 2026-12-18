@@ -214,8 +214,10 @@ const paths=['M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8','M12 6Q7 3 2
 paths.push('M2 12h5l3-9 4 18 3-9h5','M3 7h5v10H3zM16 7h5v10h-5zM8 12h8M1 12h2m18 0h2','M3 3v18m18-18v18M3 8h6m6 0h6M9 5v6m6-6v6M3 16h6m6 0h6M9 13v6m6-6v6','M7 3h10v6a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 5 6m9-6h4a6 6 0 0 1-5 6m-4 3v6m-5 1h10','M4 12l5 5L20 6','M8 5v14m8-14v14','M6 4v16l13-8z','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v.2')
 function icon(i,w=20){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
 let state={read:{},answers:{},notes:{},done:{}},timer
-try{Object.assign(state,JSON.parse(localStorage.voltlab||'{}'))}catch{}
-function save(){try{localStorage.voltlab=JSON.stringify(state)}catch{$('footer').textContent='저장이 차단되어 이번 화면에서만 기록됩니다.'}}
+const swLab=new URLSearchParams(location.search).get('lab')==='sw-motor'
+const labKey=swLab?'voltlabSWMotor':'voltlab'
+try{Object.assign(state,JSON.parse(localStorage[labKey]||'{}'))}catch{}
+function save(){try{localStorage[labKey]=JSON.stringify(state)}catch{$('footer').textContent='저장이 차단되어 이번 화면에서만 기록됩니다.'}}
 function page(n,title=names[n],sub=''){Bench.stop();attend();document.title=title+' · 전기랩';
 clearInterval(timer);scrollTo(0,0)
 $('nav').innerHTML='<button id="logo" onclick="home()"><svg width="34" height="36" viewBox="0 0 34 36"><rect y="1" width="34" height="34" rx="11" fill="#fc6624"/><path fill="white" d="M20 4 7 20h9l-2 12 13-17h-9z"/></svg>전기랩</button>'+names.map((s,i)=>'<button class="'+(i===n?'active ':'')+(i===4?'right':'')+'" onclick="go('+i+')">'+icon(i,19)+s+(i===4?'<span class=rank>'+stats().split('　')[0]+'</span>':'')+'</button>').join('')
@@ -867,6 +869,57 @@ void loop() {
     delayMicroseconds(5000); // delay(5)와 비교
   }
 }`
+ codes[13]=`// D2~D5 → ULN2003A 1B~4B, D7·D8 → SW1·SW2 (10 kΩ 풀다운)
+const int steps[4] = {2, 3, 4, 5};
+const int totalStepsCW = 128;
+const int totalStepsCCW = 256;
+const int circle = 512;
+const int sw1 = 7, sw2 = 8;
+
+void setup() {
+  for (int i = 0; i < 4; i++) pinMode(steps[i], OUTPUT);
+  pinMode(sw1, INPUT);
+  pinMode(sw2, INPUT);
+}
+
+void stopMotor() {
+  for (int k = 0; k < 4; k++) digitalWrite(steps[k], LOW);
+}
+
+// 한 주기마다 네 코일을 차례로 여자합니다.
+void rotateMotor(int cycles, bool clockwise) {
+  for (int i = 0; i < cycles; i++) {
+    for (int n = 0; n < 4; n++) {
+      int j = clockwise ? n : 3 - n;
+      for (int k = 0; k < 4; k++)
+        digitalWrite(steps[k], (j == k) ? HIGH : LOW);
+      delay(10);
+    }
+  }
+  stopMotor();
+}
+
+void moveMotorClockwise() { rotateMotor(totalStepsCW, true); }
+void moveMotorCounterClockwise() { rotateMotor(totalStepsCCW, false); }
+void Clockwisef() { rotateMotor(circle, true); }
+void Clockwiser() { rotateMotor(circle, false); }
+
+void loop() {
+  int pressed1 = digitalRead(sw1);
+  int pressed2 = digitalRead(sw2);
+  if (pressed1 == HIGH) {
+    moveMotorClockwise();
+    delay(1000);
+    moveMotorCounterClockwise();
+    delay(1000);
+  } else if (pressed2 == HIGH) {
+    Clockwisef();
+    delay(1000);
+    Clockwiser();
+    delay(1000);
+  }
+}
+`
  function preset(which){
  if(which>=5)return Bench.multiSample(which===12?11:which,true)
  const load=(t,x,y,rot,v)=>({t,x,y,rot,v,rev:false,limit:40,period:1})
@@ -1022,13 +1075,13 @@ void loop() {
  redraw=redrawFn
  const pane=$('#unoPane')
  pane.innerHTML=`<div class="unoTools"><b>sketch.ino</b><span id="simClock">0.00 s</span><button class="btn primary" id="compile">▶ 실행</button><button class="btn" id="halt">■ 정지</button></div>
- <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치','ULN2003A + 가변저항','와이퍼 → A0',null,'RGB 순환',null,null,'4상 스텝 + ULN2003A','배열 · bitRead · 반 스텝'].map((s,i)=>!s?'':`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
+ <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치','ULN2003A + 가변저항','와이퍼 → A0',null,'RGB 순환',null,null,'4상 스텝 + ULN2003A','배열 · bitRead · 반 스텝','SW1·SW2 정역회전'].map((s,i)=>!s?'':`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
  <textarea id="sketch" aria-label="Arduino C++ 코드" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
  <div id="unoStatus" role="status">실행을 누르면 이 기기에서 컴파일합니다. 처음에는 인터넷 연결이 필요합니다.</div>
  <div class="unoTools"><b>시리얼 모니터</b><button id="wipe">지우기</button></div>
  <pre id="serialOut"></pre>
  <form id="sendSerial"><input id="rxData" maxlength="128" placeholder="입력 후 Enter" aria-label="시리얼 입력"><button class="btn">전송</button></form>`
- const ed=$('#sketch');ed.value=state.sketch??codes[0]
+ const ed=$('#sketch');ed.value=state.sketch??codes[swLab?13:0]
  ed.oninput=()=>{state.sketch=ed.value;save();dirty=true;$('#hexFile').disabled=true;status(running?'이전 코드 실행 중 · 수정 사항은 다시 실행하면 적용됩니다.':'수정됨 · 실행을 눌러 주세요.')}
  ed.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end');ed.oninput()}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#compile').click()}}
  $('#compile').onclick=()=>{setPower();run();redraw()}
@@ -1085,7 +1138,7 @@ void loop() {
  halt();inputs.fill(null);ed.value=codes[i];ed.oninput()
  if(i===2)inputs[14]=2.5
  vinMode=false;$('#powerMode').selectedIndex=0;loadSample(i);choose(14)
- status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.','실행하고 가변저항을 선택하세요. A0 값이 512 이상이면 D8이 모터를 켭니다.','와이퍼를 움직여 시리얼 값의 변화를 확인하세요.','', 'D9, D10, D11이 차례로 켜집니다.','','','실행하면 D2~D5로 8스텝씩 정회전과 역회전을 반복합니다.','mode와 direction, 지연 시간을 바꾼 뒤 실행하세요.'][i])
+ status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.','실행하고 가변저항을 선택하세요. A0 값이 512 이상이면 D8이 모터를 켭니다.','와이퍼를 움직여 시리얼 값의 변화를 확인하세요.','', 'D9, D10, D11이 차례로 켜집니다.','','','실행하면 D2~D5로 8스텝씩 정회전과 역회전을 반복합니다.','mode와 direction, 지연 시간을 바꾼 뒤 실행하세요.','실행 후 SW1 또는 SW2를 한 번 누르세요.'][i])
  }
  choose(14)
  }
@@ -1243,7 +1296,19 @@ const Bench=(()=>{
  function multiSample(which,unoMode=false){
  const at=(t,x,y,rot=0,v)=>({...item(t,v),x,y,rot})
  let list,w
- if(which>=9){
+ if(which===13){
+ const mtr={...at('uni4',486,110),degrees:360/2048}
+ list=[mtr,at('uln',540,300),{...at('button',260,130,1),swTag:'SW1 · D7'},{...at('button',135,130,1),swTag:'SW2 · D8'},at('r',260,310,1,10000),at('r',135,310,1,10000)]
+ const [m,u,a,b,r,s]=terminals(list)
+ const red='#ff926c',g='#6bddbd'
+ w=[[0,u[8],-139,1,red],[m[4],u[8],54,1,red],[1,u[7],38,1,g],
+ [0,a[0],-32,1,red],[0,b[0],-32,1,red],[a[1],r[0]],[b[1],s[0]],
+ [r[1],1,0,0,g],[s[1],1,0,0,g],[a[1],57,-33,1,'#ffcb65'],[b[1],58,-81,1,'#bc9eff']]
+ for(let j=0;j<4;j++){
+ const c=['#64dffa','#ffc453','#bf9aff','#6ce6a8'][j]
+ w.push([m[j],u[15-j],0,0,c],[52+j,u[j],8-j*10,0,c])
+ }
+ }else if(which>=9){
  const four=which===11,ac=which===9
  const motor=at(four?'uni4':ac?'ac1':'bi2',four?456:365,four?110:120)
  const drive=at('drive4',four?210:365,four?300:340,four?1:0,ac?1:four?4:2)
@@ -1513,7 +1578,7 @@ const Bench=(()=>{
  function control(p,i,j){
  const t=p.t,k='run:'+i+':'+j
  if(t==='latch')return button('기동',k+':1','actionKey start',!power)+button('정지',k+':0','actionKey stop',!power)
- if(t==='sw'||t==='button')return button(t==='button'?'1초 누르기':p.v?'스위치 끄기':'스위치 켜기',k,'actionKey',t==='button'&&!power)
+ if(t==='sw'||t==='button')return button(t==='button'?(p.swTag?p.swTag+' 누르기':'1초 누르기'):p.v?'스위치 끄기':'스위치 켜기',k,'actionKey',t==='button'&&!power)
  return ''
  }
  function board(){
@@ -2035,7 +2100,7 @@ const Bench=(()=>{
  const key=JSON.stringify(list.map(p=>[p.t,p.v,p.ms,p.excite,p.rev,p.load,p.degrees]))
  if(key!==stepLayout){
  stepLayout=key
- panel.innerHTML='<h3>스테핑 모터 실습</h3>'+list.map((p,i)=>p.t==='drive4'?stepControls(p,i):'').join('')+list.map((p,i)=>isStep(p)?stepControls(p,i):'').join('')+'<details><summary>여자 순서와 RPM 계산법</summary><p><b>1상</b>　A → B → C → D<br><b>2상</b>　AB → BC → CD → DA<br><b>1-2상</b>　A → AB → B → BC → C → CD → D → DA</p><p>바이폴라에서는 위 A·B·C·D를 A+·B+·A−·B−로 읽으세요. 역회전은 순서를 거꾸로 적용합니다. ULN2003A는 전류를 한 방향으로 흘리므로 5선 유니폴라에 사용하고, 4선 바이폴라는 H 브리지로 구동하세요.</p><p>RPM = 스텝당 이동각 × 60,000 ÷ (360 × 전환 간격 ms). 기본 1.8° 모터를 5 ms마다 구동하면 이론상 풀 스텝 60 RPM, 반 스텝 30 RPM입니다. 실제 코드에서는 반복문과 핀 쓰기 시간도 더해집니다.</p><p>토크 근사 = 정규화한 전류 벡터 크기 ÷ √(1 + (2 ms ÷ 전환 간격)²). 빠른 전환과 큰 부하가 탈조에 미치는 영향을 비교하는 교육용 식입니다. 1-2상 여자에서는 단일 코일과 두 코일 구간의 토크가 서로 다릅니다.</p></details><p>노란 화살표는 전류 합성 자계의 전기각, 민트색 눈금은 축의 기계각입니다. 첫 여자 위치를 기준으로 이동 횟수와 부호 있는 각도를 누적합니다. 바이폴라는 A·B 두 권선의 양·음 방향을 표시합니다. 차트는 최근 16개 상태입니다.</p><p>학습용 근사 · 2상 정지 토크를 100%로 두고 전류 벡터 크기와 2 ms 응답 시간으로 가용 토크를 추정합니다. 부하가 가용 토크 이상이면 한 번의 탈조로 처리합니다. 관성·공진·감속기·복귀 동역학은 제외하며 5 mA 초과 시 여자 상태로 봅니다. 토크 비율은 실측값이 아닙니다. RPM은 마지막 성공 스텝의 시간 간격 기준이며 정지 시 0입니다.</p><p>'+(uno?'아두이노는 코드에서 여자 순서와 속도를 바꾸세요. AVR 시간 기준 약 64 µs 미만의 전환은 묶이며, 프레임당 512개 변화 또는 32개 고유 상태를 넘으면 추적이 제한됩니다. 하드웨어 PWM은 회로에서 평균값으로, 모터에서 순간값으로 계산합니다. 일반 디지털 출력은 마지막 안정 상태로 표시합니다.':'가상 구동기 간격은 200~3000 ms입니다. 더 빠른 실습은 아두이노의 배열 예제를 사용하세요.')+'</p>'
+ panel.innerHTML='<h3>스테핑 모터 실습</h3>'+(list.some(p=>p.swTag)?'<p>실행 후 회로 아래 버튼을 한 번 누르세요. SW1은 정방향 512회 → 1초 휴식 → 역방향 1,024회, SW2는 양방향 각 2,048회 여자합니다. 동작 중에는 버튼을 읽지 않습니다. 1회전 2,048스텝을 가정하며 최초 여자와 정지 후 첫 여자는 기준 위치로만 잡습니다.</p>':'')+list.map((p,i)=>p.t==='drive4'?stepControls(p,i):'').join('')+list.map((p,i)=>isStep(p)?stepControls(p,i):'').join('')+'<details><summary>여자 순서와 RPM 계산법</summary><p><b>1상</b>　A → B → C → D<br><b>2상</b>　AB → BC → CD → DA<br><b>1-2상</b>　A → AB → B → BC → C → CD → D → DA</p><p>바이폴라에서는 위 A·B·C·D를 A+·B+·A−·B−로 읽으세요. 역회전은 순서를 거꾸로 적용합니다. ULN2003A는 전류를 한 방향으로 흘리므로 5선 유니폴라에 사용하고, 4선 바이폴라는 H 브리지로 구동하세요.</p><p>RPM = 스텝당 이동각 × 60,000 ÷ (360 × 전환 간격 ms). 기본 1.8° 모터를 5 ms마다 구동하면 이론상 풀 스텝 60 RPM, 반 스텝 30 RPM입니다. 실제 코드에서는 반복문과 핀 쓰기 시간도 더해집니다.</p><p>토크 근사 = 정규화한 전류 벡터 크기 ÷ √(1 + (2 ms ÷ 전환 간격)²). 빠른 전환과 큰 부하가 탈조에 미치는 영향을 비교하는 교육용 식입니다. 1-2상 여자에서는 단일 코일과 두 코일 구간의 토크가 서로 다릅니다.</p></details><p>노란 화살표는 전류 합성 자계의 전기각, 민트색 눈금은 축의 기계각입니다. 첫 여자 위치를 기준으로 이동 횟수와 부호 있는 각도를 누적합니다. 바이폴라는 A·B 두 권선의 양·음 방향을 표시합니다. 차트는 최근 16개 상태입니다.</p><p>학습용 근사 · 2상 정지 토크를 100%로 두고 전류 벡터 크기와 2 ms 응답 시간으로 가용 토크를 추정합니다. 부하가 가용 토크 이상이면 한 번의 탈조로 처리합니다. 관성·공진·감속기·복귀 동역학은 제외하며 5 mA 초과 시 여자 상태로 봅니다. 토크 비율은 실측값이 아닙니다. RPM은 마지막 성공 스텝의 시간 간격 기준이며 정지 시 0입니다.</p><p>'+(uno?'아두이노는 코드에서 여자 순서와 속도를 바꾸세요. AVR 시간 기준 약 64 µs 미만의 전환은 묶이며, 프레임당 512개 변화 또는 32개 고유 상태를 넘으면 추적이 제한됩니다. 하드웨어 PWM은 회로에서 평균값으로, 모터에서 순간값으로 계산합니다. 일반 디지털 출력은 마지막 안정 상태로 표시합니다.':'가상 구동기 간격은 200~3000 ms입니다. 더 빠른 실습은 아두이노의 배열 예제를 사용하세요.')+'</p>'
  }
  if(live){
  const saved=relays,modes=Array.from(lastKey,Number)
@@ -2160,7 +2225,7 @@ const Bench=(()=>{
  if(t==='led'&&e.u<-.1)warning||='LED 역방향 · 단자 극성을 확인하세요.'
  if(['motor','lamp','piezo','relay'].includes(t)&&Math.abs(e.u)>(t==='relay'?5:p.v)*1.05)warning||='부품 정격 전압 초과'
  const vertical=p.rot%2
- const desc=t==='r'||t==='pot'?p.v+' Ω':t==='led'?amps(a):model.label
+ const desc=p.swTag||(t==='r'||t==='pot'?p.v+' Ω':t==='led'?amps(a):model.label)
  html+=`<div data-part="${i}" class="unit ${vertical?'vertical':''} ${i===col?'selectedUnit':''}" style="left:${p.x}px;top:${p.y}px"><button class="block" aria-label="${catalog[t][0]} ${i+1}" style="transform:rotate(${p.rot*90}deg)">${art(p,model.on,model.ratio)}</button><span>${catalog[t][0]}<strong>${desc}</strong></span></div>`
  })
  $('#plane').innerHTML=html+[0,1,...terminals(parts()).flat()].map(pin).join('')+(uno?Array.from({length:Uno.count},(_,i)=>pin(i+50)).join(''):'')
@@ -2430,5 +2495,5 @@ const Bench=(()=>{
 
 
 attend()
-home()
+if(swLab){state.unoExample??=13;Bench.free(3)}else home()
 </script></html>
