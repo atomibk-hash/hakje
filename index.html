@@ -803,6 +803,19 @@ void loop() {
     digitalWrite(i, LOW);
   }
 }`
+ codes[11]=`// D2~D5 → ULN2003A 1B~4B
+void setup() {
+  for(int i=2;i<=5;i++) pinMode(i,OUTPUT);
+}
+void loop() {
+  static int phase=0;
+  for(int i=0;i<16;i++){
+    digitalWrite(2+phase,LOW);
+    phase=(phase+(i<8?1:3))%4;
+    digitalWrite(2+phase,HIGH);
+    delay(500);
+  }
+}`
  function preset(which){
  if(which>=5)return Bench.multiSample(which,true)
  const load=(t,x,y,rot,v)=>({t,x,y,rot,v,rev:false,limit:40,period:1})
@@ -951,7 +964,7 @@ void loop() {
  redraw=redrawFn
  const pane=$('#unoPane')
  pane.innerHTML=`<div class="unoTools"><b>sketch.ino</b><span id="simClock">0.00 s</span><button class="btn primary" id="compile">▶ 실행</button><button class="btn" id="halt">■ 정지</button></div>
- <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치','ULN2003A + 가변저항','와이퍼 → A0',null,'RGB 순환'].map((s,i)=>!s?'':`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
+ <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치','ULN2003A + 가변저항','와이퍼 → A0',null,'RGB 순환',null,null,'4상 스텝 + ULN2003A'].map((s,i)=>!s?'':`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
  <textarea id="sketch" aria-label="Arduino C++ 코드" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
  <div id="unoStatus" role="status">실행을 누르면 이 기기에서 컴파일합니다. 처음에는 인터넷 연결이 필요합니다.</div>
  <div class="unoTools"><b>시리얼 모니터</b><button id="wipe">지우기</button></div>
@@ -1014,7 +1027,7 @@ void loop() {
  halt();inputs.fill(null);ed.value=codes[i];ed.oninput()
  if(i===2)inputs[14]=2.5
  vinMode=false;$('#powerMode').selectedIndex=0;loadSample(i);choose(14)
- status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.','실행하고 가변저항을 선택하세요. A0 값이 512 이상이면 D8이 모터를 켭니다.','와이퍼를 움직여 시리얼 값의 변화를 확인하세요.','', 'D9, D10, D11이 차례로 켜집니다.'][i])
+ status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.','실행하고 가변저항을 선택하세요. A0 값이 512 이상이면 D8이 모터를 켭니다.','와이퍼를 움직여 시리얼 값의 변화를 확인하세요.','', 'D9, D10, D11이 차례로 켜집니다.','','','실행하면 D2~D5로 8스텝씩 정회전과 역회전을 반복합니다.'][i])
  }
  choose(14)
  }
@@ -1047,12 +1060,20 @@ const Bench=(()=>{
 
  // The first pair of terminals keeps the original IDs. Additional contacts follow the Uno header.
  const packages={
+ ac1:{title:'1상 모터',w:200,h:124,names:['U1','U2','Z1','Z2'],xy:j=>[44*j-66,84]},
+ bi2:{title:'2상 스텝',w:200,h:124,names:['A+','A−','B+','B−'],xy:j=>[44*j-66,84]},
+ uni4:{title:'4상 스텝',w:224,h:124,names:['A','B','C','D','COM'],xy:j=>[36*j-72,84]},
+ drive4:{title:'가상 구동기',w:224,h:98,names:['V+','GND','P1','P2','P3','P4'],xy:j=>j<2?[j*144-72,70]:[(j-2)*36-54,-70]},
  uln:{title:'ULN2003A',w:292,h:112,names:['1B','2B','3B','4B','5B','6B','7B','E','COM','7C','6C','5C','4C','3C','2C','1C'],xy:j=>[(j<8?j:15-j)*36-126,j<8?80:-80]},
  divider:{title:'가변저항',w:140,h:98,names:['1','2 W','3'],xy:j=>[(j-1)*52,66]},
  relay5:{title:'5핀 릴레이',w:164,h:108,names:['A1','A2','COM','NC','NO'],xy:j=>j<2?[j*96-48,72]:[(j-3)*56,-72]},
  rgb:{title:'RGB LED',w:164,h:100,names:['R','공통','G','B'],xy:j=>[j*44-66,70]}
  }
  Object.assign(catalog,{
+ ac1:['1상 모터',5,'단상 콘덴서 내장형 학습 모델입니다. 구동기 AC 모드에서 P1·P2에 주권선 U1·U2와 보조권선 Z1·Z2를 병렬 연결하세요. Z1과 Z2를 바꾸면 방향이 바뀝니다. 실제 상용 전원 연결용이 아닙니다.'],
+ bi2:['2상 스텝',5,'바이폴라 4선식입니다. 가상 구동기의 P1~P4를 왼쪽부터 연결하세요. A+ → B+ → A− → B− 순으로 권선 전류의 방향이 바뀝니다. 실제로는 듀얼 H 브리지가 필요합니다.'],
+ uni4:['4상 스텝',5,'유니폴라 5선식입니다. COM은 +5 V, A~D는 ULN2003A의 1C~4C로 연결하세요. A → B → C → D 순으로 여자하면 정방향입니다. 실제 모터의 핀 배열은 제품마다 달라요.'],
+ drive4:['가상 구동기',4,'V+와 GND에 5 V 전원을 연결하세요. P1~P4는 4상에서는 ULN 입력용, 2상에서는 H 브리지 출력입니다. 단상은 P1·P2 사이의 극성이 교대로 바뀝니다. 시간은 관찰용으로 느리게 표시합니다.'],
  uln:['ULN2003A',0,'입력 B가 켜지면 대응하는 C 출력이 E 쪽으로 전류를 흘립니다. 8번 E는 공통 접지, 9번 COM은 보호 다이오드의 공통 캐소드입니다. 모터를 연결할 때 COM은 부하 전원 +에 연결하세요.'],
  divider:['가변저항',50,'1번과 3번 사이의 전체 저항은 일정합니다. 2번 W는 이동 접점입니다. 1번을 GND, 3번을 5 V에 연결하면 W가 0~5 V 사이에서 변합니다.'],
  relay5:['5핀 릴레이',5,'A1과 A2는 코일입니다. 전원이 없을 때 COM과 NC가 연결되고, 코일이 동작하면 COM과 NO가 연결됩니다. 실제 제품은 핀 배열을 확인하세요.'],
@@ -1068,10 +1089,45 @@ const Bench=(()=>{
  return pins
  })
  }
+ const isMotor=t=>['ac1','bi2','uni4'].includes(t)
+ const motion=new WeakMap()
+ function rotor(p,net){
+ const m=motion.get(p)||{a:0,last:null,dir:0}
+ const [a,b,c,d]=net.map(e=>Math.abs(e.i)<.005?0:Math.sign(e.i))
+ const ac=p.t==='ac1'
+ let x=p.t==='uni4'?a-c:a,y=p.t==='uni4'?b-d:b
+ const phase=ac?(a&&b?a:null):x||y?Math.round(Math.atan2(y,x)*4/Math.PI):null
+ const now=Date.now()
+ if(phase===null){m.dir=0;if(now-(m.active||0)>120)m.last=null}
+ else if(m.last!==null&&phase!==m.last){
+ const diff=ac?a*b*2:((phase-m.last+12)%8)-4
+ m.dir=Math.abs(diff)>2?0:Math.sign(diff)
+ m.a+=m.dir?diff*22.5:0
+ m.time=now
+ }
+ if(now-(m.time||0)>950)m.dir=0
+ if(phase!==null){m.last=phase;m.active=now}
+ m.label=m.dir>0?'정회전':m.dir<0?'역회전':phase===null?'정지':ac?'교번 대기':'유지'
+ motion.set(p,m)
+ return m
+ }
  function multiSample(which,unoMode=false){
  const at=(t,x,y,rot=0,v)=>({...item(t,v),x,y,rot})
  let list,w
- if(which===5){
+ if(which>=9){
+ const four=which===11,ac=which===9
+ const motor=at(four?'uni4':ac?'ac1':'bi2',four?456:365,four?110:120)
+ const drive=at('drive4',four?210:365,four?300:340,four?1:0,ac?1:four?4:2)
+ list=four?[motor,at('uln',510,300),...unoMode?[]:[drive]]:[motor,drive]
+ const [m,u,q]=terminals(list),g=four?q:u
+ const colors=['#64dffa','#ffc453','#bf9aff','#6ce6a8']
+ w=unoMode?[]:[[0,g[0],four?14:-60,four?0:1,'#ff976f'],[1,g[1],four?14:60,0]]
+ if(four)w.push([0,u[8],-140,1,'#ff976f'],[m[4],u[8],54,1,'#ff976f'],[1,u[7],80,1])
+ for(let j=0;j<4;j++){
+ if(four)w.push([m[j],u[15-j],0,0,colors[j]])
+ w.push([unoMode?52+j:g[2+(ac?j%2:j)],four?u[j]:m[j],ac?j*10-15:0,four&&!unoMode?1:0,colors[j]])
+ }
+ }else if(which===5){
  list=[at('uln',440,220),at('motor',190,64,0,5),at('divider',160,232)]
  const [u,m,p]=terminals(list)
  w=[[0,m[0]],[m[1],u[15]],[u[7],1],[u[8],0,-98,0,'#ff9964'],[p[0],1],[p[2],0,124,1,'#ff9964']]
@@ -1093,7 +1149,7 @@ const Bench=(()=>{
  }
  return {volts:5,rows:[list],w}
  }
- function addNetworks(parts,ports,edges,relays){
+ function addNetworks(parts,ports,edges,relays,elapsed){
  const nets=[]
  parts.forEach((p,i)=>{
  if(!packages[p.t])return
@@ -1103,6 +1159,14 @@ const Bench=(()=>{
  if(!net.length)edges[i]=e
  else edges.push(e)
  net.push(e)
+ }
+ if(p.t==='ac1'||p.t==='bi2'){add(0,1,50);add(2,3,p.t==='ac1'?75:50)}
+ if(p.t==='uni4')for(let j=0;j<4;j++)add(4,j,50)
+ if(p.t==='drive4'){
+ const k=(Math.floor(elapsed*2)*(p.rev?-1:1)+4000000)%4
+ add(0,1,10000)
+ const high=p.v===1?k%2:p.v===2?[0,2,1,3][k]:k
+ for(let j=0;j<4;j++)add(j===high?0:1,j+2,.25,0,p.v!==1||j<2)
  }
  if(p.t==='divider'){
  const value=p.ohms??10000
@@ -1143,7 +1207,13 @@ const Bench=(()=>{
  const tx=(x,y,text,c='#ebf5ff',size=13)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-weight="bold" font-size="${size}">${text}</text>`
  const led=(x,y,c,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
  let body=''
- if(t==='uln'){
+ if(isMotor(t)){
+ const m=net?rotor(p,net):{a:0,label:'정지'}
+ body=led(-41,-8,'#8eaabd',39)+led(-41,-8,'#112338',34)+led(-41,-8,'#57778d',24)+led(-41,-8,'#d2e6ed',10)+`<path transform="rotate(${m.a} -41 -8)" d="M-41 -20V-36" stroke="#ffcd69" stroke-width="6" stroke-linecap="round"/>`+tx(41,-26,spec.title)+tx(41,-4,m.label,'#67ffd6',15)
+ for(let j=0;j<(net?.length||0);j++)body+=led(30+j*16-(net.length-2)*8,15,Math.abs(net[j].i)>.005?'#ffcd69':'#10283f')
+ }else if(t==='drive4'){
+ body=tx(0,1,p.v===1?'1Φ  AC':p.v===2?'2Φ  H-BRIDGE':'4Φ  STEP','#7bf6e1',16)+tx(0,23,p.v===1?'± 5 V':p.rev?'역방향':'정방향')
+ }else if(t==='uln'){
  body=tx(0,6,'ULN2003A','#e5effb',19)+led(-138,12,'#fff1ba',3)
  for(let j=0;j<7;j++){
  const x=j*36-126
@@ -1305,7 +1375,7 @@ const Bench=(()=>{
  function options(values,v){return values.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}
  function palette(){
  const custom=!!$('.manual')
- const library=custom?[...groups,['다핀',...multiTypes,'pot']]:groups
+ const library=custom?[...groups,['다핀',...multiTypes.filter(t=>!isMotor(t)&&t!=='drive4'),'pot'],['모터','ac1','bi2','uni4','drive4','uln','motor']]:groups
  const [title,...items]=library[group]
  if(custom&&group===0)items.splice(items.indexOf('pot'),1,'divider','uln')
  return `<div class="line"><strong>부품 추가</strong>${library.map(([name],i)=>button(name,'group:'+i,i===group?'chosen':'')).join('')}<small>${row+1}번 줄에 추가됩니다</small></div>
@@ -1512,7 +1582,7 @@ const Bench=(()=>{
  return {a:a+Number(!!p.rev&&!!drop),b:a+Number(!p.rev||!drop),closed,r:Math.max(.001,r),drop,on:!drop,limit:t==='fuse'?v/1000:Infinity}
  }).concat(wires.map(([a,b])=>({a,b,r:.001,closed:true,drop:0,on:true,limit:Infinity})))
  if(extra)edges.push(...extra)
- const nets=addNetworks(parts,ports,edges,relays)
+ const nets=addNetworks(parts,ports,edges,relays,elapsed)
  // Nodal conductance equations, with a small leakage for isolated nodes.
  let volts,failed=true
  for(let iter=0;iter<60;iter++){
@@ -1612,12 +1682,15 @@ const Bench=(()=>{
  const spec=packages[p.t],pins=terminals(parts())[col]
  let tools=''
  if(p.t==='divider')tools=`<label class="line">전체 저항 Ω<input type="number" min="10" max="1000000" data-prop="ohms" value="${p.ohms??10000}"></label><label>와이퍼 위치 <output id="pct">${p.v}%</output><input aria-label="와이퍼 위치" data-prop="v" type="range" min="0" max="100" value="${p.v}"></label><div class="line">${[0,25,50,75,100].map(x=>button(x+'%','set:'+x,'btn')).join('')}</div>`
+ if(p.t==='drive4')tools='<div class="line">'+[1,2,4].map(n=>button(n+'상','set:'+n,'btn')).join('')+(p.v!==1?button('방향 전환','reverse','btn'):'')+'</div>'
  if(p.t==='relay5')tools=`<label class="line">코일 전압 (V)<select data-prop="v">${options([5,12,24],p.v)}</select></label>`
  if(p.t==='rgb')tools=`<label class="line">공통 단자<select data-prop="v">${options(['공통 음극','공통 양극'],p.v)}</select></label>`
  const order=p.t==='uln'?[0,15,1,14,2,13,3,12,4,11,5,10,6,9,7,8]:pins.map((_,j)=>j)
  return `<div class="mpPanel"><div class="line"><b>${spec.title}</b><small>${pins.length}핀 · ${p.rot*90}°</small></div><div class="reading" id="readout"></div>${tools}<p>${catalog[p.t][2]}</p><small>단자를 눌러 배선 시작 · 전압은 공통 GND 기준</small><div class="pinMap">${order.map(j=>`<button data-do="terminal:${pins[j]}" class="${doc.w.some(w=>w[0]===pins[j]||w[1]===pins[j])?'hooked':''}"><span>${j+1} · ${spec.names[j]}</span><small data-terminal="${pins[j]}"></small></button>`).join('')}</div>${p.t==='uln'?'<a target="_blank" rel="noopener" href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf">TI 데이터시트 ↗</a>':''}</div>`
  }
  function meterText(p,net,pins,volts){
+ if(isMotor(p.t))return '<b>'+motion.get(p)?.label+' · 5 V</b><br>'+net.map((e,j)=>(p.t==='ac1'?['주권선','보조권선'][j]:'ABCD'[j])+'　'+(e.i<-.005?'−':'')+amps(Math.abs(e.i))).join('<br>')
+ if(p.t==='drive4')return p.v+'상 · '+(p.v===1?'교번':p.rev?'역방향':'정방향')+'<br>0.5초 간격'
  const val=i=>trim(volts[pins[i]])+' V'
  if(p.t==='divider'){
  const r=p.ohms??10000
@@ -1652,6 +1725,10 @@ const Bench=(()=>{
  function path([a,b,offset=0,turn=0]){
  const [x,y]=pos(a),[u,v]=pos(b)
  const vert=id=>id>=50&&id<basePin?1:id>=2&&((node(id).rot+(packages[node(id).t]?1:0))%2)
+ if(turn&&!offset&&node(a)?.t==='drive4'&&node(a).rot===1&&node(b)?.t==='uln'&&node(b).rot===0&&u>x+85&&v>y){
+ const j=lookup(a).j-2
+ return `M${x} ${y} H${x+74-16*j} V${v+24+14*j} H${u} V${v}`
+ }
  const flip=Boolean(turn)
  if(offset===0&&flip&&vert(a)&&vert(b))return y<v?`M${x} ${y} H${u} V${v}`:`M${x} ${y} V${v} H${u}`
  if(offset===0&&!flip&&vert(a)!=vert(b))return vert(a)?`M${x} ${y} V${v} H${u}`:`M${x} ${y} H${u} V${v}`
@@ -1736,7 +1813,7 @@ const Bench=(()=>{
  if((pointer||cable)&&!force)return
  const {total,edges,issue,volts,nets}=compute()
  const sig=JSON.stringify([total,volts,points.map(i=>volts[i]),edges.map(e=>[e.i,e.closed,e.trip]),issue])
- if(sig===signature&&!force)return
+ if(sig===signature&&!force&&!parts().some(p=>isMotor(p.t)))return
  signature=sig
  const flows=edges.slice(parts().length)
  let warning=issue
@@ -1749,6 +1826,7 @@ const Bench=(()=>{
  parts().forEach((p,i)=>{
  if(packages[p.t]){
  const net=nets[i],ports=terminals(parts())[i]
+ if(isMotor(p.t)&&net.some(e=>Math.abs(e.u)>5.25))warning||='모터 권선 과전압 · 5 V로 낮추세요.'
  html+=face(p,i,net)
  if(p.t==='uln'){
  if(!doc.w.some(w=>w[0]===ports[7]||w[1]===ports[7]))warning||='ULN2003A · 8번 E를 공통 접지에 연결하세요.'
@@ -1866,7 +1944,7 @@ const Bench=(()=>{
  })
  }
  main.innerHTML+=tabs(k)+`<section class="studio manual ${uno?'unoLab':''}">
- <div class="line barTop"><div class="line"><b class="modeTag">자유 배선</b>${button('자동 조립','auto')}<select data-prop="example" aria-label="예제 선택"><option disabled selected>예제 불러오기</option>${['빈 작업대','병렬 LED와 모터','릴레이 기동·정지','D13 점멸','직렬 회로','ULN2003A 모터','3핀 가변저항','5핀 릴레이','RGB LED'].map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div><div class="line" id="freeTools"></div></div>
+ <div class="line barTop"><div class="line"><b class="modeTag">자유 배선</b>${button('자동 조립','auto')}<select data-prop="example" aria-label="예제 선택"><option disabled selected>예제 불러오기</option>${['빈 작업대','병렬 LED와 모터','릴레이 기동·정지','D13 점멸','직렬 회로','ULN2003A 모터','3핀 가변저항','5핀 릴레이','RGB LED','1상 모터 · 교류','2상 스텝 · H 브리지','4상 스텝 · ULN2003A'].map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div><div class="line" id="freeTools"></div></div>
  <div class="workGrid"><div id="freePalette" class="rack"></div>
  <div class="desk"><div class="head"><div id="supply" class="line"></div><b id="wireSum"></b></div>
  <div id="canvasScroll"><div id="sheet"><div id="plane"></div></div></div>
