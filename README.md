@@ -2,20 +2,11 @@
 
 브라우저에서 전기 기초를 실험하고 전기기능사 필기와 기술직 면접을 준비하는 한국어 학습 앱입니다.
 
-## 실행 방법
+## 무료 정적 배포
 
-다운로드한 index.html을 열면 회로, 필기, 면접 기본 질문, 학습 기록을 사용할 수 있습니다. AI 문장 비교에는 아래 서버가 필요합니다.
+GitHub 저장소의 Settings → Pages에서 Deploy from a branch, main, /(root)를 선택하고 Save를 누릅니다. 배포가 끝나면 https://atomibk-hash.github.io/hakje/ 에서 실행할 수 있습니다.
 
-Python 3.12에서 다음 명령을 실행하고 http://localhost:3000 으로 접속하세요. 처음 실행할 때 모델 파일 약 135 MB를 다운로드합니다.
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python server.py
-```
-
-Windows PowerShell에서는 두 번째 줄 대신 `.venv\Scripts\Activate.ps1`을 사용하세요. 서버는 기본적으로 모든 네트워크 인터페이스에서 요청을 받습니다. 개인용으로 실행하려면 환경 변수 HOST를 127.0.0.1로 설정하세요. 공개 배포 전에는 인증, HTTPS와 요청 제한을 구성하세요.
+index.html 하나로 작동하며 Python AI 서버와 API 키가 필요 없습니다. 기존 server.py와 requirements.txt는 이전 서버 방식의 참고 파일이며 현재 앱에서는 사용하지 않습니다. 로컬 테스트에는 python -m http.server 8000 을 실행하고 http://localhost:8000 을 여세요.
 
 ## 추천 학습 순서
 
@@ -30,4 +21,5 @@ Windows PowerShell에서는 두 번째 줄 대신 `.venv\Scripts\Activate.ps1`�
 - 기본 24문제와 계산 유형 24개 × 수치 조합 45개로 총 1,104문제입니다. 생성 시 역산과 선택지 중복 검사를 합니다. 공식 기출이나 실제 시험 배점과 출제 비율을 재현한 모의고사가 아닙니다.
 - [Q-Net 전기기능사 안내](https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780)에서 최신 시험 정보를 확인하세요. 시퀀스는 자기유지 논리 연습용입니다. 실제 배선이나 안전 판단에 사용하지 마세요.
 - [다국어 MiniLM](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2)의 양자화 ONNX 모델로 문장을 임베딩하고 코사인 유사도를 구합니다. 두 평가 기준 중 유사도가 낮은 쪽의 사전 작성 질문을 선택합니다. 기술적인 오류나 부정 표현을 놓칠 수 있습니다.
-- AI 버튼을 누르면 답변이 전기랩 서버로 전송됩니다. 서버는 답변을 파일에 저장하지 않으며 추론은 서버 내에서 실행됩니다. 브라우저에 기록과 답변이 남으므로 공용 기기에서 개인정보를 작성하지 마세요. 사이트 데이터를 지우면 기록도 삭제됩니다.
+- AI 버튼을 처음 누르면 jsDelivr와 Hugging Face에서 Transformers.js, WebAssembly 및 모델 파일 약 150 MB를 받습니다. 외부 파일을 받을 수 없거나 기기 메모리가 부족하면 기본 질문으로 연습할 수 있습니다. 브라우저 캐시 상태에 따라 다시 내려받을 수 있습니다.
+- 면접 답변은 기기에서 분석합니다. 브라우저 저장소에 기록과 답변이 남으므로 공용 기기에서는 개인정보를 작성하지 마세요. 미리보기와 GitHub Pages는 서로 다른 주소여서 학습 기록을 공유하지 않습니다.
