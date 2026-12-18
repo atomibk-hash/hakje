@@ -198,6 +198,14 @@ body:has(.manual) .modebar{margin:12px 0 16px}
 #gates{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}#gates span{padding:3px 7px;background:#233e54;color:#84f4df;border-radius:5px}
 #wireList{max-height:265px;overflow:auto}#wireList button{width:100%;display:flex;justify-content:space-between;text-align:left;gap:4px;flex-wrap:wrap;margin:2px 0}#wireList b{font-variant-numeric:tabular-nums}
 .manual details li{margin:9px 0}
+#stepLab{margin:18px 0;padding:18px;border:1px solid #d7e2ed;background:white;border-radius:18px;color:#192e4c;min-width:0}
+#stepLab h3{margin:0 0 12px}#stepLab p{font-size:13px;line-height:1.65;color:#526784;margin:8px 0 0}
+.stepRow,.stepStats,.stepPlot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stepRow{margin:12px 0;font-size:14px}.stepRow input,.stepRow select{width:88px;padding:7px;border:1px solid #c2d0df;border-radius:8px;background:#f6f9ff}
+.stepView{padding:14px;background:#102039;color:#fff;border-radius:14px;font-size:14px;font-variant-numeric:tabular-nums}
+.stepPlot{justify-content:center;text-align:center}.stepPlot>div{width:min(100%,490px)}.stepPlot>div:first-child{width:min(100%,188px)}.stepPlot svg{width:100%;display:block}.stepPlot span{margin:0 4px}
+.stepStats{margin-top:12px;justify-content:center}.stepStats b{background:#213d59;color:#ceebff;padding:5px 10px;border-radius:7px}
+#stepLab .stepView p{color:#ffda96;text-align:center}
 </style>
 <header><nav></nav></header><main></main><footer>학습용 시뮬레이션입니다. 실제 전기 작업은 자격을 갖춘 전문가의 지도와 현장 안전 절차가 필요합니다.<br>학습 기록은 이 브라우저에 저장됩니다.　<a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780" target="_blank" rel="noopener">Q-Net 전기기능사 안내 ↗</a></footer>
 <script>
@@ -682,6 +690,18 @@ const Uno=(()=>{
  }
  machine=apply;apply()
  const pwm=[3,5,6,9,10,11],counts=new Array(20).fill(0)
+ // Timestamp AVR output transitions independently of the averaged PWM display.
+ let history=[],overflow=false,changed=0,dirty=true,prior=''
+ for(const port of ports)port.addListener(()=>{changed=cpu.cycles;dirty=true})
+ function capture(){
+ if(!dirty||cpu.cycles-changed<1024)return
+ dirty=false
+ const key=pins.map(([p,b])=>p.pinState(b)).join('')
+ if(key===prior)return
+ prior=key
+ if(history.length<512)history.push([changed/16000,key])
+ else overflow=true
+ }
  let samples=0
  clock=setInterval(()=>{
  try{
@@ -692,14 +712,17 @@ const Uno=(()=>{
  if(rx.length&&serial.rxEnable&&!serial.rxBusy)serial.writeByte(rx.shift())
  const end=cpu.cycles+431
  while(cpu.cycles<end){avr.avrInstruction(cpu);cpu.tick()}
+ capture()
  for(const i of pwm)if(pins[i][0].pinState(pins[i][1])===1)counts[i]++
  samples++
  }
  if(now-last>=45){
  const modes=pins.map(([p,b])=>p.pinState(b))
+ // Uno timer output compare enable bits (COMnx1:0). Software writes remain digital.
+ const pwmActive=[3,5,6,9,10,11].filter((pin,j)=>cpu.data[[0xb0,0x44,0x44,0x80,0x80,0xb0][j]]&[48,48,192,192,48,192][j])
  const duty=modes.map((v,i)=>v<2&&pwm.includes(i)&&samples?Math.round(counts[i]*255/samples):v===1?255:0)
- send('ports',{modes,duty,time:Math.floor(cpu.cycles/16000),text:decode.decode(Uint8Array.from(output),{stream:true})})
- output=[];last=now;counts.fill(0);samples=0
+ send('ports',{history,overflow,modes,duty,pwmActive,time:Math.floor(cpu.cycles/16000),text:decode.decode(Uint8Array.from(output),{stream:true})})
+ history=[];overflow=false;output=[];last=now;counts.fill(0);samples=0
  }
  }catch(err){clearInterval(clock);send('error',err.message)}
  },5)
@@ -825,8 +848,27 @@ void loop() {
     delay(500);
   }
 }`
+ codes[12]=`// D2~D5 → ULN2003A → A B C D
+// 모드 0 = 1상, 1 = 2상, 2 = 1-2상
+const byte seq[3][8] = {
+  {1,2,4,8}, {3,6,12,9}, {1,3,2,6,4,12,8,9}
+};
+const byte mode = 2;
+const int direction = 1; // -1 역회전
+void setup() {
+  for (int i=0;i<4;i++) pinMode(2+i, OUTPUT);
+}
+void loop() {
+  int n = mode==2 ? 8 : 4;
+  for (int i=0;i<n;i++) {
+    int step = direction>0 ? i : n-1-i;
+    for (int j=0;j<4;j++)
+      digitalWrite(2+j, bitRead(seq[mode][step],j));
+    delayMicroseconds(5000); // delay(5)와 비교
+  }
+}`
  function preset(which){
- if(which>=5)return Bench.multiSample(which,true)
+ if(which>=5)return Bench.multiSample(which===12?11:which,true)
  const load=(t,x,y,rot,v)=>({t,x,y,rot,v,rev:false,limit:40,period:1})
  const list=which===4?[]:[load('r',400,120,0,330),load('led',520,220,1,'빨강')]
  const w=which===4?[]:[[which===2?59:63,2,0,0,'#ffad4a'],[3,4],[5,70,60,0,'#80bfff']]
@@ -854,13 +896,13 @@ void loop() {
  <rect x="477" y="511" width="192" height="38" rx="6" fill="#073344"/><text x="573" y="536">D0 RX  ·  D1 TX  ·  ~ PWM</text>
  ${names.map((s,i)=>{let [x,y]=point(i);return `<text x="${x}" y="${y+(i<14||i>=20&&i<24?33:i<31?-19:23)}" font-size="${i>=31?11:14}">${pwm.includes(i)?'~':''}${s}</text>`}).join('')}</g>`
  }
- function sources(on){
+ function sources(on,signal=io){
  on=on&&(!vinMode||vinOK)
  const result=[]
  const link=(a,b,r,drop=0)=>result.push({a:a+50,b:b<0?1:b+50,r,drop,on:true,closed:true,source:true,limit:Infinity})
  for(let i=0;i<20;i++){
- if(on&&io.modes[i]<2)link(i,-1,1,io.duty[i]*5/255)
- else if(on&&io.modes[i]===3)link(i,-1,30000,5)
+ if(on&&signal.modes[i]<2)link(i,-1,1,signal.duty[i]*5/255)
+ else if(on&&signal.modes[i]===3)link(i,-1,30000,5)
  if(inputs[i]!=null)link(i,-1,100,on?inputs[i]:0)
  }
  for(const i of [20,28,29,36])link(i,-1,.001)
@@ -948,6 +990,13 @@ void loop() {
  }
  if(kind==='ports'){
  if(resetting)return
+ if(document.querySelector('#stepLab:not([hidden])')&&!data.overflow){
+ const stable=data.history.at(-1)?.[1]||io?.stablePins
+ data.stablePins=stable
+ if(stable)for(let i=0;i<20;i++)if(!data.pwmActive.includes(i)){
+ data.modes[i]=+stable[i];data.duty[i]=stable[i]==='1'?255:0
+ }
+ }
  io=data
  $('#simClock').textContent=(io.time/1000).toFixed(2)+' s'
  if(data.text){
@@ -955,7 +1004,7 @@ void loop() {
  const log=$('#serialOut');log.textContent=serial;log.scrollTop=log.scrollHeight
  }
  const code=io.modes.join()+':'+io.duty.join()
- if(stamp!==code){stamp=code;redraw()}
+ if(stamp!==code||document.querySelector('#stepLab:not([hidden])')){stamp=code;redraw(data)}
  }
  }
  w.postMessage({kind:'compile',data:source})
@@ -973,7 +1022,7 @@ void loop() {
  redraw=redrawFn
  const pane=$('#unoPane')
  pane.innerHTML=`<div class="unoTools"><b>sketch.ino</b><span id="simClock">0.00 s</span><button class="btn primary" id="compile">▶ 실행</button><button class="btn" id="halt">■ 정지</button></div>
- <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치','ULN2003A + 가변저항','와이퍼 → A0',null,'RGB 순환',null,null,'4상 스텝 + ULN2003A'].map((s,i)=>!s?'':`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
+ <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치','ULN2003A + 가변저항','와이퍼 → A0',null,'RGB 순환',null,null,'4상 스텝 + ULN2003A','배열 · bitRead · 반 스텝'].map((s,i)=>!s?'':`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
  <textarea id="sketch" aria-label="Arduino C++ 코드" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
  <div id="unoStatus" role="status">실행을 누르면 이 기기에서 컴파일합니다. 처음에는 인터넷 연결이 필요합니다.</div>
  <div class="unoTools"><b>시리얼 모니터</b><button id="wipe">지우기</button></div>
@@ -1036,12 +1085,12 @@ void loop() {
  halt();inputs.fill(null);ed.value=codes[i];ed.oninput()
  if(i===2)inputs[14]=2.5
  vinMode=false;$('#powerMode').selectedIndex=0;loadSample(i);choose(14)
- status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.','실행하고 가변저항을 선택하세요. A0 값이 512 이상이면 D8이 모터를 켭니다.','와이퍼를 움직여 시리얼 값의 변화를 확인하세요.','', 'D9, D10, D11이 차례로 켜집니다.','','','실행하면 D2~D5로 8스텝씩 정회전과 역회전을 반복합니다.'][i])
+ status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.','실행하고 가변저항을 선택하세요. A0 값이 512 이상이면 D8이 모터를 켭니다.','와이퍼를 움직여 시리얼 값의 변화를 확인하세요.','', 'D9, D10, D11이 차례로 켜집니다.','','','실행하면 D2~D5로 8스텝씩 정회전과 역회전을 반복합니다.','mode와 direction, 지연 시간을 바꾼 뒤 실행하세요.'][i])
  }
  choose(14)
  }
  function off(){halt();status('보드 전원 꺼짐 · 실행을 누르면 다시 켜집니다.')}
- return {prepare,point,board,sources,update,names,count,preset,mount,halt,off,level:i=>io?.duty[i]||0}
+ return {live:()=>running&&!resetting,prepare,point,board,sources,update,names,count,preset,mount,halt,off,level:i=>io?.duty[i]||0}
 })()
 
 
@@ -1099,8 +1148,79 @@ const Bench=(()=>{
  })
  }
  const isMotor=t=>['ac1','bi2','uni4'].includes(t)
+ const shifts=new WeakMap()
+ function drivePhase(p,t){
+ const seq=patterns[p.v===1?0:p.excite||0]
+ const k=Math.floor((t+1e-7)/(p.v===1?500:p.ms||500))*(p.rev?-1:1)+(shifts.get(p)||0)
+ return seq[(k%seq.length+seq.length)%seq.length]
+ }
+ function align(p,t,mask){
+ const seq=patterns[p.excite||0]
+ shifts.set(p,Math.max(0,seq.indexOf(mask))-Math.floor(t/(p.ms||500))*(p.rev?-1:1))
+ }
+ const patterns=[[1,2,4,8],[3,6,12,9],[1,3,2,6,4,12,8,9]]
+ const isStep=p=>p.t==='uni4'||p.t==='bi2'
+ const full=p=>p.degrees||1.8
+ const roundStep=x=>Number(x.toFixed(3))
+ function advanceStep(p,net,now,blocked=false){
+ let m=motion.get(p)
+ if(!m)m={now,last:null,a:0,count:0,lost:0,history:[],label:'정지',torque:0,rate:0,angle:0,mask:-1,problem:'',mode:'대기'}
+ motion.set(p,m)
+ m.origin??=now;now-=m.origin
+ now=Math.max(now,m.changed??now);m.now=now
+ const [a,b]=net.map(e=>e.i)
+ const v=p.t==='uni4'?net.map(e=>e.i):[a,b,-a,-b].map(x=>Math.max(0,x))
+ const mask=v.reduce((n,x,j)=>x>.005?n|1<<j:n,0)
+ const x=v[0]-v[2],y=v[1]-v[3]
+ m.coils=v
+ m.field=Math.atan2(y,x)*180/Math.PI
+ const bad=blocked||!!(mask&mask>>2)||v.some(t=>t<-.005)
+ const phase=!mask||bad?null:(Math.round(m.field/45)+8)%8
+ m.phase=phase
+ const strength=Math.min(1,Math.hypot(x,y)/((p.t==='uni4'?.08058:.099)*Math.SQRT2))
+ if(mask!==m.mask||blocked!==m.blocked){
+ const dt=now-m.changed
+ m.changed=now;m.blocked=blocked
+ m.history.push({mask,t:now});if(m.history.length>32)m.history.shift()
+ m.problem='';m.rate=0
+ m.torque=phase===null?0:strength
+ if(phase===null){
+ m.angle=0;m.mode='대기';m.label='정지'
+ m.problem=blocked?'계산 중단 또는 신호 처리 한도 초과로 추적을 중지했습니다.':bad?'반대 극이 동시에 켜지거나 전류가 역방향입니다. A와 C, B와 D를 동시에 켜지 마세요.':'여자 전류가 없습니다. 전원과 배선, 구동 출력을 확인하세요.'
+ }else if(m.last===null){m.label='유지';m.mode=mask&(mask-1)?'2상':'1상'}
+ else{
+ const diff=(phase-m.last+12)%8-4
+ const size=Math.abs(diff)
+ m.angle=size<=2?full(p)*size/2:0
+ m.mode=size===1?'1-2상':size===2?(mask&(mask-1)?'2상':'1상'):'순서 오류'
+ if(size>2||!size){
+ m.label='정지';m.problem='자기장이 인접 위치를 건너뛰었습니다. A → B → C → D 또는 반대 순서와 배선을 확인하세요.'
+ }else{
+ m.torque=strength/Math.hypot(1,2/Math.max(.001,dt))
+ if(m.torque*100<=(p.load??10)){
+ m.lost++;m.label='탈조';m.problem='가용 토크가 부하 이하입니다. 지연 시간을 늘리거나 부하를 낮추세요.'
+ }else{
+ m.label=diff>0?'정회전':'역회전'
+ m.count++;m.a+=full(p)*diff/2
+ m.rate=dt>0?m.angle*60000/(360*dt):0
+ if(m.dir&&Math.sign(diff)!==m.dir)m.problem='방향이 바뀌었습니다. 반복해서 왕복하면 B·D 등 코일 순서를 점검하세요.'
+ m.dir=Math.sign(diff)
+ }
+ }
+ }
+ m.last=phase;m.mask=mask
+ m.period=Number.isFinite(dt)?dt:0
+ }
+ if(phase!==null&&now-m.changed>Math.max(950,m.period*1.8)){
+ m.rate=0;m.label='유지';m.torque=strength
+ if(!m.problem)m.problem='같은 여자 상태가 유지되고 있습니다. 다음 패턴으로 전환해야 회전합니다.'
+ }
+ return m
+ }
+
  const motion=new WeakMap()
  function rotor(p,net){
+ if(isStep(p))return motion.get(p)||{a:0,label:"정지"}
  const m=motion.get(p)||{a:0,last:null,dir:0}
  const [a,b,c,d]=net.map(e=>Math.abs(e.i)<.005?0:Math.sign(e.i))
  const ac=p.t==='ac1'
@@ -1172,10 +1292,10 @@ const Bench=(()=>{
  if(p.t==='ac1'||p.t==='bi2'){add(0,1,50);add(2,3,p.t==='ac1'?75:50)}
  if(p.t==='uni4')for(let j=0;j<4;j++)add(4,j,50)
  if(p.t==='drive4'){
- const k=(Math.floor(elapsed*2)*(p.rev?-1:1)+4000000)%4
  add(0,1,10000)
- const high=p.v===1?k%2:p.v===2?[0,2,1,3][k]:k
- for(let j=0;j<4;j++)add(j===high?0:1,j+2,.25,0,p.v!==1||j<2)
+ const active=drivePhase(p,elapsed*1000)
+ const mask=p.v===1?(active&5?1:2):active
+ for(let j=0;j<4;j++)add(mask&(1<<(p.v===2?[0,2,1,3][j]:j))?0:1,j+2,.25,0,p.v!==1||j<2)
  }
  if(p.t==='divider'){
  const value=p.ohms??10000
@@ -1219,7 +1339,7 @@ const Bench=(()=>{
  if(isMotor(t)){
  const m=net?rotor(p,net):{a:0,label:'정지'}
  body=led(-41,-8,'#8eaabd',39)+led(-41,-8,'#112338',34)+led(-41,-8,'#57778d',24)+led(-41,-8,'#d2e6ed',10)+`<path transform="rotate(${m.a} -41 -8)" d="M-41 -20V-36" stroke="#ffcd69" stroke-width="6" stroke-linecap="round"/>`+tx(41,-26,spec.title)+tx(41,-4,m.label,'#67ffd6',15)
- for(let j=0;j<(net?.length||0);j++)body+=led(30+j*16-(net.length-2)*8,15,Math.abs(net[j].i)>.005?'#ffcd69':'#10283f')
+ for(let j=0;j<(net?.length||0);j++)body+=led(30+j*16-(net.length-2)*8,15,Math.abs((m.coils&&p.t==='uni4'?m.coils[j]:net[j].i))>.005?'#ffcd69':'#10283f')
  }else if(t==='drive4'){
  body=tx(0,1,p.v===1?'1Φ  AC':p.v===2?'2Φ  H-BRIDGE':'4Φ  STEP','#7bf6e1',16)+tx(0,23,p.v===1?'± 5 V':p.rev?'역방향':'정방향')
  }else if(t==='uln'){
@@ -1699,7 +1819,7 @@ const Bench=(()=>{
  }
  function meterText(p,net,pins,volts){
  if(isMotor(p.t))return '<b>'+motion.get(p)?.label+' · 5 V</b><br>'+net.map((e,j)=>(p.t==='ac1'?['주권선','보조권선'][j]:'ABCD'[j])+'　'+(e.i<-.005?'−':'')+amps(Math.abs(e.i))).join('<br>')
- if(p.t==='drive4')return p.v+'상 · '+(p.v===1?'교번':p.rev?'역방향':'정방향')+'<br>0.5초 간격'
+ if(p.t==='drive4')return p.v+'상 · '+(p.v===1?'교번':p.rev?'역방향':'정방향')+'<br>'+(p.v===1?500:p.ms||500)+' ms 간격'
  const val=i=>trim(volts[pins[i]])+' V'
  if(p.t==='divider'){
  const r=p.ohms??10000
@@ -1761,7 +1881,7 @@ const Bench=(()=>{
  snapshot();fn();parts().forEach(fitPackage);pending=null;probe=false;points=[];msg='';saveFree();paint()
  }
  function reset(){
- col=wire=-1;pending=null;probe=false;points=[];relays={};began=Date.now();held.clear();msg=''
+ lastTick=-1;lastKey='';stepClock=0;col=wire=-1;pending=null;probe=false;points=[];relays={};began=Date.now();held.clear();msg=''
  }
  function historyFree(back){
  const from=back?past:future,to=back?future:past
@@ -1798,10 +1918,10 @@ const Bench=(()=>{
  edit(()=>{doc.w.push([a,id,0,0]);wire=doc.w.length-1;col=-1})
  }
  function notice(t){msg=t;$('#wireNotice').textContent=t}
- function compute(){
+ function compute(signal,elapsed=(Date.now()-began)/1000){
  let result,stable=false
  for(let pass=0;pass<7;pass++){
- result=electrical(parts(),doc.w,power?doc.volts:0,relays,(Date.now()-began)/1000,held,uno?Uno.sources(power):null)
+ result=electrical(parts(),doc.w,power?doc.volts:0,relays,elapsed,held,uno?Uno.sources(power,signal):null)
  const next={}
  parts().forEach((p,i)=>{if(p.t==='relay'&&Math.abs(result.edges[i].i)>=.0375)next[p.v]=true})
  updateNetworks(parts(),result.nets,next)
@@ -1810,7 +1930,7 @@ const Bench=(()=>{
  if(stable)break
  }
  if(!stable){result.invalid=true;result.issue='릴레이 반복 동작 · 접점을 확인하세요';result.total=0;result.edges.forEach(e=>e.i=0)}
- if(uno){const warn=Uno.update(result,power);result.issue||=warn}
+ if(uno&&!signal){const warn=Uno.update(result,power);result.issue||=warn}
  return result
  }
  function pin(id){
@@ -1818,6 +1938,118 @@ const Bench=(()=>{
  const label=pinTitle(id),multi=p&&packages[p.t]
  return `<button class="jack ${multi?'multi':''} ${id>=50&&id<basePin&&Uno.level(id-50)>128?'level':''} ${id===pending?'hot':points.includes(id)?(id===points[0]?'redTest':'blackTest'):''} ${id<2?'rail':''}" style="left:${x}px;top:${y}px" data-pin="${id}" aria-label="${label} 단자" title="${label}">${multi?lookup(id).j+1:id<2?(id?'−':'+'):polar?(!!(id%2)===!!p.rev?'+':'−'):''}</button>`
  }
+ let lastTick=-1,lastKey='',stepLayout='',stepClock=0,overrun=false
+ function flipDrive(p){
+ const t=Date.now()-began
+ const phase=p.t==='drive4'?drivePhase(p,t):0
+ p.rev=!p.rev
+ if(p.t==='drive4')align(p,t,phase)
+ }
+ function stepSetting(el){
+ const p=parts()[+el.dataset.idx],key=el.dataset.step
+ if(!p||!['load','degrees','excite','ms'].includes(key))return
+ const val=el.type==='number'?Math.max(+el.min,Math.min(+el.max,+el.value)):+el.value
+ el.value=val
+ edit(()=>{if(key==='excite'||key==='ms'){
+ const t=Date.now()-began
+ const phase=drivePhase(p,t)
+ p[key]=val;align(p,t,phase)
+ }else p[key]=val})
+ }
+ function replay(packet){
+ const motors=parts().filter(isStep)
+ if(!motors.length||!power)return
+ if(!lastKey||packet.time<stepClock){lastKey='';motors.forEach(p=>motion.delete(p))}
+ const saved=relays,cache=new Map()
+ overrun=packet.overflow
+ function solve(key){
+ if(!cache.has(key)){
+ const modes=Array.from(key,Number)
+ cache.set(key,compute({modes,duty:modes.map(x=>x===1?255:0)}))
+ }
+ return cache.get(key)
+ }
+ try{
+ for(const [t,key] of packet.history){
+ if(overrun||cache.size>=32){overrun=true;break}
+ lastKey=key
+ const r=solve(key)
+ parts().forEach((p,i)=>{if(isStep(p))advanceStep(p,r.nets[i],t,r.invalid)})
+ }
+ if(overrun)lastKey=packet.modes.join('')
+ stepClock=Math.max(packet.time-.1,packet.history.at(-1)?.[0]||0)
+ }finally{relays=saved}
+ }
+ function stepControls(p,i){
+ const sel=(key,choices,value)=>'<select data-step="'+key+'" data-idx="'+i+'">'+choices.map((x,j)=>'<option value="'+j+'" '+(value===j?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+ const num=(key,value,min,max)=>'<input type="number" data-step="'+key+'" data-idx="'+i+'" value="'+value+'" min="'+min+'" max="'+max+'" step="any">'
+ if(p.t==='drive4'&&p.v!==1)return '<div class="stepRow"><strong>구동기 #'+(i+1)+'</strong><label>여자 방식 '+sel('excite',['1상','2상','1-2상'],p.excite||0)+'</label><label>간격 (ms) '+num('ms',p.ms||500,200,3000)+'</label>'+button(p.rev?'역회전 → 정회전':'정회전 → 역회전','stepRev:'+i,'btn soft')+'</div>'
+ if(!isStep(p))return ''
+ return '<div class="stepRow"><strong>'+(p.t==='uni4'?'유니폴라 5선':'바이폴라 4선')+' #'+(i+1)+'</strong><label>기본 스텝각 (°) '+num('degrees',full(p),.001,90)+'</label><label>부하 (%) '+num('load',p.load??10,0,120)+'</label>'+button('누적 초기화','zeroStep:'+i,'btn soft')+'</div><div id="stepView'+i+'" class="stepView"></div>'
+ }
+ function stepChart(p,m){
+ const colors=['#5ee2dc','#ffcb65','#b79aff','#8dde83']
+ const names=p.t==='uni4'?['A','B','C','D']:['A+','B+','A−','B−']
+ const hist=m.history.slice(-16),start=hist[0].t,span=Math.max(.001,m.now-start)
+ const pos=t=>42+408*(t-start)/span
+ let chart='<svg viewBox="0 0 460 152" role="img" aria-label="최근 16개 여자 상태의 시간 파형">'
+ for(let j=0;j<4;j++){
+ const y=30+j*30
+ let path=''
+ hist.forEach((h,k)=>{
+ const sy=y-((h.mask>>j)&1)*17
+ path+=(k?'V'+sy:'M42 '+sy)+'H'+pos(hist[k+1]?.t??m.now)
+ })
+ chart+='<text x="6" y="'+(y-4)+'" fill="'+colors[j]+'">'+names[j]+'</text><path stroke="#354760" d="M42 '+y+'H450"/><path fill="none" stroke-width="2.5" stroke="'+colors[j]+'" d="'+path+'"/>'
+ }
+ chart+='<text x="42" y="145" fill="#c5d9e9">'+roundStep(start)+' ms</text><text text-anchor="end" x="450" y="145" fill="#c5d9e9">'+roundStep(m.now)+' ms</text></svg>'
+ const field=m.phase===null?'':'<g transform="rotate('+m.field+' 90 90)"><path d="M90 90H147M137 81L147 90L137 99" stroke="#ffca60" stroke-width="4" fill="none"/></g>'
+ const dial='<svg viewBox="0 0 180 180" role="img" aria-label="자기장과 회전자"><circle cx="90" cy="90" r="62" fill="#203851" stroke="#65849b"/><circle cx="90" cy="90" r="40" fill="#102239" stroke="#829fb4" stroke-width="4"/>'+names.map((n,j)=>'<text text-anchor="middle" x="'+[167,90,13,90][j]+'" y="'+[95,173,95,18][j]+'" fill="'+(m.mask&1<<j?colors[j]:'#8395ad')+'">'+n+'</text>').join('')+field+'<g transform="rotate('+m.a+' 90 90)"><path d="M90 90V54" stroke="#64e8dc" stroke-width="6" stroke-linecap="round"/></g><circle cx="90" cy="90" r="7" fill="white"/></svg>'
+ const status=names.map((n,j)=>'<span style="color:'+(m.mask&1<<j?colors[j]:'#9eafc5')+'">'+n+' '+(m.mask&1<<j?'ON':'OFF')+'</span>').join(' ')
+ return '<div class="stepPlot"><div>'+dial+'<small>🟡 합성 자계　🟢 축 위치</small></div><div><b>'+status+'</b>'+chart+'</div></div><div class="stepStats">'+[m.mode+' · '+m.label,roundStep(m.angle)+'° / 스텝',m.count+' 스텝',roundStep(m.a)+'° 누적',roundStep(m.rate)+' RPM','토크 '+Math.round(m.torque*100)+'%','탈조 '+m.lost+'회'].map(s=>'<b>'+s+'</b>').join('')+'</div>'+(m.problem?'<p>'+m.problem+'</p>':'')
+ }
+ function updateSteps(result,elapsed){
+ const panel=$('#stepLab'),list=parts(),active=list.some(isStep)
+ panel.hidden=!active
+ $('#stepJump').hidden=!active
+ if(!active){stepLayout='';panel.replaceChildren();lastTick=-1;lastKey='';return}
+ if(uno&&!Uno.live()&&lastKey){lastKey='';stepClock=0;list.filter(isStep).forEach(p=>motion.delete(p))}
+ const live=uno&&Uno.live()&&power&&lastKey
+ const now=live?stepClock:began+elapsed
+ if(!uno&&power&&lastTick>=0&&elapsed>lastTick){
+ const times=new Set()
+ for(const d of list.filter(p=>p.t==='drive4'&&p.v!==1)){
+ const ms=d.ms||500
+ for(let n=Math.floor(lastTick/ms)+1;n*ms<=elapsed&&times.size<=64;n++)times.add(n*ms)
+ }
+ const saved=relays
+ if(times.size>64){
+ list.filter(isStep).forEach(p=>{const m=motion.get(p);if(m){m.last=null;m.history=[];m.mask=-1;m.gap=true}})
+ }else for(const t of [...times].sort((a,b)=>a-b)){
+ const r=compute(undefined,(t+.00001)/1000)
+ list.forEach((p,i)=>{if(isStep(p))advanceStep(p,r.nets[i],began+t,r.invalid)})
+ }
+ relays=saved
+ }
+ lastTick=elapsed
+ const key=JSON.stringify(list.map(p=>[p.t,p.v,p.ms,p.excite,p.rev,p.load,p.degrees]))
+ if(key!==stepLayout){
+ stepLayout=key
+ panel.innerHTML='<h3>스테핑 모터 실습</h3>'+list.map((p,i)=>p.t==='drive4'?stepControls(p,i):'').join('')+list.map((p,i)=>isStep(p)?stepControls(p,i):'').join('')+'<details><summary>여자 순서와 RPM 계산법</summary><p><b>1상</b>　A → B → C → D<br><b>2상</b>　AB → BC → CD → DA<br><b>1-2상</b>　A → AB → B → BC → C → CD → D → DA</p><p>바이폴라에서는 위 A·B·C·D를 A+·B+·A−·B−로 읽으세요. 역회전은 순서를 거꾸로 적용합니다. ULN2003A는 전류를 한 방향으로 흘리므로 5선 유니폴라에 사용하고, 4선 바이폴라는 H 브리지로 구동하세요.</p><p>RPM = 스텝당 이동각 × 60,000 ÷ (360 × 전환 간격 ms). 기본 1.8° 모터를 5 ms마다 구동하면 이론상 풀 스텝 60 RPM, 반 스텝 30 RPM입니다. 실제 코드에서는 반복문과 핀 쓰기 시간도 더해집니다.</p><p>토크 근사 = 정규화한 전류 벡터 크기 ÷ √(1 + (2 ms ÷ 전환 간격)²). 빠른 전환과 큰 부하가 탈조에 미치는 영향을 비교하는 교육용 식입니다. 1-2상 여자에서는 단일 코일과 두 코일 구간의 토크가 서로 다릅니다.</p></details><p>노란 화살표는 전류 합성 자계의 전기각, 민트색 눈금은 축의 기계각입니다. 첫 여자 위치를 기준으로 이동 횟수와 부호 있는 각도를 누적합니다. 바이폴라는 A·B 두 권선의 양·음 방향을 표시합니다. 차트는 최근 16개 상태입니다.</p><p>학습용 근사 · 2상 정지 토크를 100%로 두고 전류 벡터 크기와 2 ms 응답 시간으로 가용 토크를 추정합니다. 부하가 가용 토크 이상이면 한 번의 탈조로 처리합니다. 관성·공진·감속기·복귀 동역학은 제외하며 5 mA 초과 시 여자 상태로 봅니다. 토크 비율은 실측값이 아닙니다. RPM은 마지막 성공 스텝의 시간 간격 기준이며 정지 시 0입니다.</p><p>'+(uno?'아두이노는 코드에서 여자 순서와 속도를 바꾸세요. AVR 시간 기준 약 64 µs 미만의 전환은 묶이며, 프레임당 512개 변화 또는 32개 고유 상태를 넘으면 추적이 제한됩니다. 하드웨어 PWM은 회로에서 평균값으로, 모터에서 순간값으로 계산합니다. 일반 디지털 출력은 마지막 안정 상태로 표시합니다.':'가상 구동기 간격은 200~3000 ms입니다. 더 빠른 실습은 아두이노의 배열 예제를 사용하세요.')+'</p>'
+ }
+ if(live){
+ const saved=relays,modes=Array.from(lastKey,Number)
+ result=compute({modes,duty:modes.map(x=>x===1?255:0)})
+ relays=saved
+ }
+ list.forEach((p,i)=>{
+ if(!isStep(p))return
+ const m=advanceStep(p,result.nets[i],now,result.invalid||!!(live&&overrun))
+ const el=$('#stepView'+i)
+ el.innerHTML=stepChart(p,m)+(m.gap?'<p>장시간 중단 구간은 누적에서 제외했습니다.</p>':'')
+ })
+ }
+
  let electrons=false
  function observe(edges,volts,nets,issue,warning,invalid){
  const pins=terminals(parts()),notes=[],states=[],used=new Set(doc.w.flatMap(w=>w.slice(0,2)))
@@ -1890,7 +2122,10 @@ const Bench=(()=>{
  }
  function draw(force=false){
  if((pointer||cable)&&!force)return
- const {total,edges,issue,volts,nets,invalid}=compute()
+ const elapsed=Date.now()-began
+ const solution=compute(undefined,elapsed/1000)
+ const {total,edges,issue,volts,nets,invalid}=solution
+ updateSteps(solution,elapsed)
  const sig=JSON.stringify([total,volts,points.map(i=>volts[i]),edges.map(e=>[e.i,e.closed,e.trip]),issue])
  if(sig===signature&&!force&&!parts().some(p=>isMotor(p.t)))return
  signature=sig
@@ -1987,6 +2222,9 @@ const Bench=(()=>{
  }
  function action(cmd){
  const [op,x,y,z]=cmd.split(':'),p=selected()
+ if(op==='stepJump')return $('#stepLab').scrollIntoView({block:'center'})
+ if(op==='zeroStep'){motion.delete(parts()[+x]);draw(true);return}
+ if(op==='stepRev')return edit(()=>flipDrive(parts()[+x]))
  if(op==='direction'){
  electrons=x==='e'
  for(const el of document.querySelectorAll('#inspectBar [aria-pressed]'))el.setAttribute('aria-pressed',String(el.dataset.do===cmd))
@@ -2016,7 +2254,7 @@ const Bench=(()=>{
  saveFree();paint();return
  }
  if(op==='power'){
- power=!power;began=Date.now();relays={};held.clear();if(uno&&!power)Uno.off()
+ lastTick=-1;power=!power;began=Date.now();relays={};held.clear();if(uno&&!power)Uno.off()
  parts().forEach(a=>{if(a.t==='latch')a.v=false})
  paint();return
  }
@@ -2028,7 +2266,7 @@ const Bench=(()=>{
  else if(p)removePart()
  }
  if(op==='rotate'&&p)p.rot=(p.rot+1)%4
- if(op==='reverse'&&p)p.rev=!p.rev
+ if(op==='reverse'&&p)flipDrive(p)
  if(op==='unlink')doc.w=doc.w.filter(w=>!w.slice(0,2).some(id=>node(id)===p))
  if(op==='color')doc.w[wire][4]=x
  if(op==='bend')doc.w[wire][3]=doc.w[wire][3]?0:1
@@ -2039,12 +2277,13 @@ const Bench=(()=>{
  <div class="line barTop"><div class="line"><b class="modeTag">자유 배선</b>${button('자동 조립','auto')}<select data-prop="example" aria-label="예제 선택"><option disabled selected>예제 불러오기</option>${['빈 작업대','병렬 LED와 모터','릴레이 기동·정지','D13 점멸','직렬 회로','ULN2003A 모터','3핀 가변저항','5핀 릴레이','RGB LED','1상 모터 · 교류','2상 스텝 · H 브리지','4상 스텝 · ULN2003A'].map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div><div class="line" id="freeTools"></div></div>
  <div class="workGrid"><div id="freePalette" class="rack"></div>
  <div class="desk"><div class="head"><div id="supply" class="line"></div><b id="wireSum"></b></div>
- <div id="inspectBar"><button data-do="direction:i" aria-pressed="true">전류 방향</button><button data-do="direction:e" aria-pressed="false">전자 이동</button><button id="diagCount" aria-controls="observatory" aria-expanded="false" data-do="observe">회로 관찰</button></div>
+ <div id="inspectBar"><button data-do="direction:i" aria-pressed="true">전류 방향</button><button data-do="direction:e" aria-pressed="false">전자 이동</button><button hidden id="stepJump" data-do="stepJump">모터 실습 ↓</button><button id="diagCount" aria-controls="observatory" aria-expanded="false" data-do="observe">회로 관찰</button></div>
  <div id="canvasScroll"><div id="sheet"><div id="plane"></div></div></div>
  <div class="foot"><div class="line" id="direct"></div><div class="line">${button('−','zoom:-0.15','')}<small id="scale"></small>${button('+','zoom:0.15','')}${button('맞춤','fit','')}</div></div><div id="wireNotice" role="status"></div>
  <div id="observatory" hidden><div id="faults"></div><div id="gates"></div><b>배선별 측정 · 선을 눌러 선택</b><div id="wireList"></div>
  양 끝 전위는 GND 기준이며 전류는 크기입니다. 부유는 기준 전위가 정해지지 않은 상태입니다. 전자 이동은 금속선에서 전류와 반대이며 점의 속도는 설명용입니다. 접점 닫힘과 실제 전류는 다를 수 있습니다. Q는 ULN2003A 내부 트랜지스터의 근사 상태입니다. PWM은 평균값이며 미연결 검사는 배선 의도를 판단하지 않습니다.</div></div>
  <aside id="freeInspector"></aside></div>
+ <section hidden id="stepLab"></section>
  <details><summary>자유 배선 사용법과 계산 범위</summary>
  <p>부품을 드래그하고 회전 버튼이나 R 키로 방향을 바꾸세요. 연결하려는 원형 단자 두 개를 차례로 누르거나 단자에서 다른 단자까지 드래그하세요. 한 단자에 여러 선을 연결하면 분기됩니다. 선끼리 교차하는 지점은 연결되지 않습니다. 빈 곳이나 Esc를 누르면 선택이 해제됩니다.</p>
  <p>선을 누르면 색과 꺾임을 바꿀 수 있습니다. 삭제는 Delete, 실행 취소는 Ctrl 또는 ⌘와 Z입니다. 예제를 선택하면 현재 작업대가 교체되며 실행 취소로 복원할 수 있습니다. 자동 조립과 자유 배선, 조립과 시퀀스의 회로는 각각 이 브라우저에 저장됩니다.</p>
@@ -2052,7 +2291,7 @@ const Bench=(()=>{
 <p>현재 전기랩은 한 페이지에서 동작합니다. 자유 배선은 Bench가 단자를 연결하고 직류 노드 전압을 계산합니다. 자동 조립은 별도 간이 모델입니다. Uno는 브라우저에서 컴파일한 AVR 명령을 실행하며 회로에는 PWM 평균 전압을 전달합니다. 학습 기록과 회로는 이 브라우저의 localStorage에 저장합니다.</p>
 <ol>
 <li><b>회로 관찰과 진단</b> · 기존 계산값으로 배선 전위, 전류 방향, 접점과 ULN 채널을 표시합니다. 직렬 전류, 분기 전류의 합, 개방과 단락, 극성을 검사하고 기존 배선·저장·모바일 조작을 회귀 테스트합니다.</li>
-<li><b>스테핑 모터</b> · 유니폴라와 바이폴라의 권선 전류로 1상·2상·1-2상 여자, 자기장과 타이밍 차트를 연결합니다. 기준 스텝각과 시간으로 누적각·RPM을 계산하고 역순과 반 스텝을 검증합니다. 부하에 따른 탈조는 별도로 표시합니다.</li>
+<li><b>스테핑 모터</b> · 2단계 실습 제공 · 유니폴라와 바이폴라의 권선 전류로 1상·2상·1-2상 여자, 자기장과 타이밍 차트를 연결합니다. 기준 스텝각과 시간으로 누적각·RPM을 계산하고 역순과 반 스텝을 검증합니다. 부하에 따른 탈조는 별도로 표시합니다.</li>
 <li><b>계측기</b> · 공통 시뮬레이션 시계와 표본 버퍼를 먼저 구현합니다. 멀티미터, 오실로스코프, PWM 주기·주파수·듀티, 초음파 Trig·Echo를 실제 신호와 대조합니다. DC·AC·정류·RC는 시간 영역 해석 후 기준 파형과 시정수로 검증합니다.</li>
 <li><b>아두이노 디버거</b> · AVR 일시정지·재개와 GPIO·ADC·PWM 추적부터 검증합니다. 디버그 정보로 주소와 소스 줄을 매핑한 뒤 한 줄 실행, 강조, 변수, 호출·반환과 반복문을 확인합니다. 최적화로 사라진 변수는 미지원으로 표시합니다.</li>
 <li><b>PLC 래더</b> · 미쓰비시식 기본 편집기와 독립 스캔 엔진으로 입력 읽기 → 명령 실행 → 출력 갱신을 추적합니다. X·Y·M·T·C·D, A/B 접점, 코일·SET·RST·MOV를 검증하고 자기유지·인터록·정역회전·실린더를 가상 설비에 연결합니다. 동시 입력과 타이머 경계, 카운터 상승 에지를 시험합니다.</li>
@@ -2076,6 +2315,7 @@ const Bench=(()=>{
  }
  root.onchange=e=>{
  const el=e.target,name=el.dataset.prop
+ if(el.dataset.step)return stepSetting(el)
  if(!name)return
  let v=el.value
  if(name==='example'){
@@ -2178,7 +2418,7 @@ const Bench=(()=>{
  window.addEventListener('resize',onResize)
  cleanup=()=>{if(uno)Uno.halt();window.removeEventListener('resize',onResize);document.removeEventListener('keydown',keyboard)}
  paint();fit()
- if(uno)Uno.mount(()=>{if(root.isConnected){signature='';draw()}},i=>{state.unoExample=i;doc=Uno.preset(i);past=[];future=[];reset();col=i===5?2:i===6||i===8?0:-1;power=true;saveFree();paint();fit()},()=>{if(!power){power=true;paint()}},id=>{probe=false;connect(id);plane.scrollIntoView({block:'nearest'})})
+ if(uno)Uno.mount(packet=>{if(root.isConnected){if(packet&&parts().some(isStep))replay(packet);signature='';draw()}},i=>{state.unoExample=i;doc=Uno.preset(i);past=[];future=[];reset();col=i===5?2:i===6||i===8?0:-1;power=true;saveFree();paint();fit()},()=>{if(!power){power=true;paint()}},id=>{probe=false;connect(id);plane.scrollIntoView({block:'nearest'})})
  loop=setInterval(()=>{if(root.isConnected)draw()},180)
  }
  let cleanup=null
