@@ -189,6 +189,15 @@ body:has(.manual) .modebar{margin:12px 0 16px}
 .manual .tray button{font-size:12px}
 @media(max-width:1120px){.manual .rack .tray{display:flex}.manual .rack .tray button{min-width:76px;flex:1}.manual .rack{min-width:0}.unoLab .rack .tray{min-width:0}}
 @media(max-width:760px){.manual .rack .line{gap:4px}.manual .rack .line strong{width:100%}.manual .rack .tray button{min-width:73px}}
+#inspectBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:7px 12px;background:#192d49}
+#inspectBar button,#wireList button{border:0;border-radius:7px;background:#2a405d;color:#e0edff;padding:6px 10px;font-size:13px;cursor:pointer}
+#inspectBar [aria-pressed=true],#wireList .active{color:#062d35;background:#6be5d1}
+#inspectBar #diagCount{margin-left:auto}#inspectBar .attention{color:#ffcc90}
+#observatory{padding:12px 16px;color:#c4d7ee;font-size:13px;overflow-wrap:anywhere}
+#faults div{border-left:3px solid #f9b76a;padding:5px 10px;background:#392f31;color:#ffdfbd;margin-bottom:4px}
+#gates{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}#gates span{padding:3px 7px;background:#233e54;color:#84f4df;border-radius:5px}
+#wireList{max-height:265px;overflow:auto}#wireList button{width:100%;display:flex;justify-content:space-between;text-align:left;gap:4px;flex-wrap:wrap;margin:2px 0}#wireList b{font-variant-numeric:tabular-nums}
+.manual details li{margin:9px 0}
 </style>
 <header><nav></nav></header><main></main><footer>학습용 시뮬레이션입니다. 실제 전기 작업은 자격을 갖춘 전문가의 지도와 현장 안전 절차가 필요합니다.<br>학습 기록은 이 브라우저에 저장됩니다.　<a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780" target="_blank" rel="noopener">Q-Net 전기기능사 안내 ↗</a></footer>
 <script>
@@ -1624,7 +1633,7 @@ const Bench=(()=>{
  if(extra)total+=extra.reduce((a,e)=>a+(e.drop>0?Math.max(0,-e.i):0),0)
  const issue=failed||!Number.isFinite(total)?'계산 불안정 · 배선을 확인하세요':total>50?'단락 위험 · 전원 경로에 부하를 넣어 주세요':''
  if(issue){total=0;edges.forEach(e=>e.i=0)}
- return {volts,edges,nets,total:Math.max(0,total),issue}
+ return {volts,edges,nets,total:Math.max(0,total),issue,invalid:!!issue}
  }
  function free(k){
  const uno=k===3;page(0,uno?'아두이노 Uno R3':k===1?'회로 조립':'시퀀스 회로');if(uno)Uno.prepare()
@@ -1800,7 +1809,7 @@ const Bench=(()=>{
  relays=next
  if(stable)break
  }
- if(!stable){result.issue='릴레이 반복 동작 · 접점을 확인하세요';result.total=0;result.edges.forEach(e=>e.i=0)}
+ if(!stable){result.invalid=true;result.issue='릴레이 반복 동작 · 접점을 확인하세요';result.total=0;result.edges.forEach(e=>e.i=0)}
  if(uno){const warn=Uno.update(result,power);result.issue||=warn}
  return result
  }
@@ -1809,9 +1818,79 @@ const Bench=(()=>{
  const label=pinTitle(id),multi=p&&packages[p.t]
  return `<button class="jack ${multi?'multi':''} ${id>=50&&id<basePin&&Uno.level(id-50)>128?'level':''} ${id===pending?'hot':points.includes(id)?(id===points[0]?'redTest':'blackTest'):''} ${id<2?'rail':''}" style="left:${x}px;top:${y}px" data-pin="${id}" aria-label="${label} 단자" title="${label}">${multi?lookup(id).j+1:id<2?(id?'−':'+'):polar?(!!(id%2)===!!p.rev?'+':'−'):''}</button>`
  }
+ let electrons=false
+ function observe(edges,volts,nets,issue,warning,invalid){
+ const pins=terminals(parts()),notes=[],states=[],used=new Set(doc.w.flatMap(w=>w.slice(0,2)))
+
+ const reachable=(seed,links)=>{
+ const set=new Set(seed)
+ let changed=true
+ while(changed){
+ changed=false
+ for(const [a,b] of links)if(set.has(a)!==set.has(b)){set.add(a);set.add(b);changed=true}
+ }
+ return set
+ }
+ const links=edges.filter(e=>e.closed&&e.on).map(e=>[e.a,e.b])
+ const known=reachable([0,1],links)
+ const ground=reachable([1],edges.filter(e=>e.closed&&e.on&&e.r<=.00101&&!e.drop).map(e=>[e.a,e.b]))
+ const potential=id=>invalid?'—':known.has(id)?trim(volts[id])+' V':'부유'
+ const current=i=>Math.abs(i)>0&&Math.abs(i)<.000005?'< 0.005 mA':amps(Math.abs(i))
+ if(warning)notes.push(warning)
+ if(uno&&issue&&!invalid&&/입력 전압|전원 핀/.test(issue))notes.push('외부 전원과 핀 연결을 분리하고 GND 기준 전압을 확인하세요. Uno 입출력은 0~5 V 범위에서 사용하세요.')
+ if(invalid)notes.push(issue.includes('단락')?'저항이 매우 작은 경로로 전류가 몰려 계산을 중단했습니다. 전원을 끄고 +와 − 사이에서 부하를 우회한 선이나 닫힌 접점을 찾으세요. 표시된 0 A는 안전한 상태를 뜻하지 않습니다.':'안정된 동작점을 찾지 못했습니다. 피드백 접점과 전원 연결을 확인하세요.')
+ if(ground.has(0)&&!invalid)notes.push('전원 +와 −가 낮은 저항으로 연결됩니다. 전원을 켜기 전에 우회 배선을 제거하세요.')
+ const add=(name,value)=>states.push(name+' · '+value)
+ parts().forEach((p,i)=>{
+ const t=p.t,e=edges[i],ids=pins[i],net=nets[i],name=catalog[t][0]+' #'+(i+1)
+ const note=s=>notes.push(name+' · '+s)
+ const missing=ids.filter(id=>!used.has(id))
+ if(!packages[t]&&missing.length)note('단선 가능성 — '+missing.map(id=>id===ids[0]?'A':'B').join(', ')+' 단자가 비었습니다. 양쪽 모두 회로에 연결하세요.')
+ if(t==='uln'||t==='drive4'){
+ const j=t==='uln'?7:1
+ if(!ground.has(ids[j]))note((j===7?'8번 E':'GND')+'에서 공통 접지로 가는 저저항 경로가 없습니다. 전원 − 또는 Uno GND와 연결하세요.')
+ }
+ if(isMotor(t)&&missing.length)note('미연결 단자 '+missing.map(id=>packages[t].names[ids.indexOf(id)]).join(', ')+'의 권선 배선을 확인하세요.')
+ if(t==='uln'&&!invalid&&net.some((e,j)=>j%3===1&&e.i>.5))note('채널당 500 mA를 초과했습니다. 부하 전류와 드라이버 허용 전류를 확인하세요.')
+ if(t==='rgb'&&!invalid&&net.some(e=>e.i>.02001))note('20 mA를 넘는 색상에 직렬 저항을 추가하거나 저항값을 높이세요.')
+ if(t==='rgb'&&!used.has(ids[1]))note('공통 단자를 '+(p.v==='공통 음극'?'GND':'전원 +')+'에 연결하세요.')
+ if(invalid)return
+ if(['sw','button','latch','no','nc','delay','sensor','board'].includes(t))add(name,e.closed?e.i?'닫힘 · '+current(e.i):'닫힘 · 0 A':'열림')
+ if(t==='relay')add(name,relays[p.v]?'여자':'복귀')
+ if(t==='relay5')add(name,net[2].closed?'여자 · COM ↔ NO':'복귀 · COM ↔ NC')
+ if(t==='uln')for(let j=0;j<7;j++){
+ const out=net[j*3+1]
+ add('Q'+(j+1)+' (#'+(i+1)+')',out.closed?'ON · '+current(out.i):'OFF')
+ }
+ if(!power)return
+ if(['led','diode'].includes(t)&&known.has(e.a)&&known.has(e.b)&&e.u<-.1)note('역바이어스 — 양극 전위가 더 낮습니다. 순방향으로 켜려면 극성을 바꾸세요. 보호용 다이오드라면 의도한 연결일 수 있습니다.')
+ if(t==='led'&&e.i>.020001)note('20 mA를 넘었습니다. 직렬 저항을 키우세요. 단일 LED 기준 최소 저항은 (인가 전압 − 순방향 전압) ÷ 0.02 A입니다.')
+ if(['motor','lamp','piezo','relay','relay5','ac1','bi2','uni4'].includes(t)){
+ const rated=t==='relay'?5:p.v
+ if((isMotor(t)?net:[e]).some(x=>Math.abs(x.u)>rated*1.05))note('정격 '+rated+' V보다 5% 이상 높습니다. 공급 전압을 낮추거나 정격이 맞는 부품을 쓰세요.')
+ }
+ if(t==='r'&&Math.abs(e.u*e.i)>.25)note('소비 전력이 0.25 W를 넘습니다. 전류를 줄이거나 허용 전력이 큰 저항을 사용하세요.')
+ if(e.trip)note('퓨즈가 열렸습니다. 단락이나 과부하를 제거한 뒤 다시 확인하세요.')
+ })
+ if(power&&doc.w.length&&!uno&&!used.has(1)&&used.has(0))notes.push('전원 −로 돌아가는 선이 없습니다. 부하의 귀환 경로를 확인하세요.')
+ const update=(id,s)=>{const el=$(id);if(el.innerHTML!==s)el.innerHTML=s}
+ $('#diagCount').textContent=notes.length?'관찰 · 확인 '+notes.length+'건':'회로 관찰'
+ $('#diagCount').classList.toggle('attention',!!notes.length)
+ update('#faults',notes.map(n=>'<div>'+n+'</div>').join('')||'현재 검사 범위에서 감지한 문제가 없습니다.')
+ update('#gates',states.map(s=>'<span>'+s+'</span>').join(''))
+ const reading=doc.w.map(([a,b],i)=>{
+ const e=edges[parts().length+i],dir=invalid?'—':!e.i?'·':(e.i>0)!==electrons?'→':'←'
+ const label=pinTitle(a)+' '+dir+' '+pinTitle(b)
+ const value=potential(a)+' / '+potential(b)+'　'+(invalid?'—':current(e.i))
+ if(i===wire&&$('#readout'))$('#readout').innerHTML=label+'<br>'+value+'<br>전압 강하 '+(invalid||!known.has(a)?'—':trim(Math.abs(e.u)*1000)+' mV')
+ return '<button type="button" data-line="'+i+'" class="'+(wire===i?'active':'')+'"><span>'+(i+1)+'. '+label+'</span><b>'+value+'</b></button>'
+ })
+ update('#wireList',reading.join('')||'단자 두 개를 눌러 전선을 연결하세요.')
+ if(invalid){$('#wireSum').textContent='계산 중단';if($('#readout'))$('#readout').textContent='측정 불가';document.querySelectorAll('[data-terminal]').forEach(el=>el.textContent='—')}
+ }
  function draw(force=false){
  if((pointer||cable)&&!force)return
- const {total,edges,issue,volts,nets}=compute()
+ const {total,edges,issue,volts,nets,invalid}=compute()
  const sig=JSON.stringify([total,volts,points.map(i=>volts[i]),edges.map(e=>[e.i,e.closed,e.trip]),issue])
  if(sig===signature&&!force&&!parts().some(p=>isMotor(p.t)))return
  signature=sig
@@ -1821,7 +1900,7 @@ const Bench=(()=>{
  let html=`<svg viewBox="0 0 720 ${H}" class="net">${uno?Uno.board():''}<path stroke="#536984" stroke-width="3" stroke-dasharray="5 6" d="M60 100V400"/><rect x="32" y="198" width="56" height="84" rx="12" fill="#253d5f" stroke="#71849e"/><path d="M65 208L47 233H58L55 246L74 221H63Z" fill="#ff9e50"/><text x="60" y="267" fill="white" text-anchor="middle" font-size="15">${doc.volts} V</text>
  ${doc.w.map((w,i)=>{
  const d=path(w),e=flows[i]
- return `<path class="wireHit" data-line="${i}" d="${d}"/><path class="trace ${wire===i?'pickedWire':''}" d="${d}" stroke="${w[4]||(!e.i?'#66809f':'#3bc9cb')}"/>${e.i?`<path class="moving" style="animation-direction:${e.i>0?'normal':'reverse'}" d="${d}"/>`:''}`
+ return `<path class="wireHit" data-line="${i}" d="${d}"/><path class="trace ${wire===i?'pickedWire':''}" d="${d}" stroke="${w[4]||(!e.i?'#66809f':'#3bc9cb')}"/>${e.i?`<path class="moving" style="animation-direction:${(e.i>0)!==electrons?'normal':'reverse'}" d="${d}"/>`:''}`
  }).join('')}</svg>`
  parts().forEach((p,i)=>{
  if(packages[p.t]){
@@ -1859,6 +1938,7 @@ const Bench=(()=>{
  el.textContent=doc.w.some(w=>w[0]===id||w[1]===id)?trim(volts[id])+' V':'—'
  }
  }else if(edge&&$('#readout'))$('#readout').innerHTML=`<b>${amps(Math.abs(edge.i))}</b>　${trim(Math.abs(edge.u))} V<br>소비 전력　${trim(Math.abs(edge.i*edge.u)*1000)} mW`
+ observe(edges,volts,nets,issue,warning,invalid)
  const count=terminals(parts()).flatMap((a,i)=>packages[parts()[i].t]?[]:a).filter(id=>!doc.w.some(w=>w[0]===id||w[1]===id)).length
  $('#wireNotice').textContent=msg||(pending!==null?pinTitle(pending)+' → 연결할 단자를 누르세요.':warning||(!power?'전원 꺼짐':count?'연결되지 않은 단자 '+count+'개 · 동그란 단자를 두 개씩 눌러 연결하세요.':total?'전류가 흐르고 있어요. 선을 선택하면 전류를 확인할 수 있어요.':'전류가 흐르지 않아요. 스위치와 배선을 확인하세요.'))
  $('#wireNotice').classList.toggle('warn',!!warning&&pending===null)
@@ -1907,6 +1987,18 @@ const Bench=(()=>{
  }
  function action(cmd){
  const [op,x,y,z]=cmd.split(':'),p=selected()
+ if(op==='direction'){
+ electrons=x==='e'
+ for(const el of document.querySelectorAll('#inspectBar [aria-pressed]'))el.setAttribute('aria-pressed',String(el.dataset.do===cmd))
+ draw(true);return
+ }
+ if(op==='observe'){
+ const panel=$('#observatory')
+ panel.hidden=!panel.hidden
+ if(!panel.hidden)panel.scrollIntoView({block:'nearest'})
+ $('#diagCount').setAttribute('aria-expanded',String(!panel.hidden))
+ return
+ }
  if(op==='probe'){probe=!probe;points=[];pending=null;col=wire=-1;msg='';paint();return}
  if(op==='terminal')return connect(+x)
  if(op==='auto')return start(k)
@@ -1947,13 +2039,26 @@ const Bench=(()=>{
  <div class="line barTop"><div class="line"><b class="modeTag">자유 배선</b>${button('자동 조립','auto')}<select data-prop="example" aria-label="예제 선택"><option disabled selected>예제 불러오기</option>${['빈 작업대','병렬 LED와 모터','릴레이 기동·정지','D13 점멸','직렬 회로','ULN2003A 모터','3핀 가변저항','5핀 릴레이','RGB LED','1상 모터 · 교류','2상 스텝 · H 브리지','4상 스텝 · ULN2003A'].map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div><div class="line" id="freeTools"></div></div>
  <div class="workGrid"><div id="freePalette" class="rack"></div>
  <div class="desk"><div class="head"><div id="supply" class="line"></div><b id="wireSum"></b></div>
+ <div id="inspectBar"><button data-do="direction:i" aria-pressed="true">전류 방향</button><button data-do="direction:e" aria-pressed="false">전자 이동</button><button id="diagCount" aria-controls="observatory" aria-expanded="false" data-do="observe">회로 관찰</button></div>
  <div id="canvasScroll"><div id="sheet"><div id="plane"></div></div></div>
- <div class="foot"><div class="line" id="direct"></div><div class="line">${button('−','zoom:-0.15','')}<small id="scale"></small>${button('+','zoom:0.15','')}${button('맞춤','fit','')}</div></div><div id="wireNotice" role="status"></div></div>
+ <div class="foot"><div class="line" id="direct"></div><div class="line">${button('−','zoom:-0.15','')}<small id="scale"></small>${button('+','zoom:0.15','')}${button('맞춤','fit','')}</div></div><div id="wireNotice" role="status"></div>
+ <div id="observatory" hidden><div id="faults"></div><div id="gates"></div><b>배선별 측정 · 선을 눌러 선택</b><div id="wireList"></div>
+ 양 끝 전위는 GND 기준이며 전류는 크기입니다. 부유는 기준 전위가 정해지지 않은 상태입니다. 전자 이동은 금속선에서 전류와 반대이며 점의 속도는 설명용입니다. 접점 닫힘과 실제 전류는 다를 수 있습니다. Q는 ULN2003A 내부 트랜지스터의 근사 상태입니다. PWM은 평균값이며 미연결 검사는 배선 의도를 판단하지 않습니다.</div></div>
  <aside id="freeInspector"></aside></div>
  <details><summary>자유 배선 사용법과 계산 범위</summary>
  <p>부품을 드래그하고 회전 버튼이나 R 키로 방향을 바꾸세요. 연결하려는 원형 단자 두 개를 차례로 누르거나 단자에서 다른 단자까지 드래그하세요. 한 단자에 여러 선을 연결하면 분기됩니다. 선끼리 교차하는 지점은 연결되지 않습니다. 빈 곳이나 Esc를 누르면 선택이 해제됩니다.</p>
  <p>선을 누르면 색과 꺾임을 바꿀 수 있습니다. 삭제는 Delete, 실행 취소는 Ctrl 또는 ⌘와 Z입니다. 예제를 선택하면 현재 작업대가 교체되며 실행 취소로 복원할 수 있습니다. 자동 조립과 자유 배선, 조립과 시퀀스의 회로는 각각 이 브라우저에 저장됩니다.</p>
- <p>다핀 부품은 자유 배선에서 사용합니다. ULN2003A는 2.7 kΩ 입력, 2.4 V 전환, 출력 0.85 V + 1.5 Ω 및 COM 클램프를 근사합니다. 실제 스위칭 과도전압과 발열은 모의하지 않습니다. 릴레이와 RGB의 핀 번호는 이 실습용 모델 기준입니다.</p><p>저전압 직류 정상상태의 근사 계산입니다. 전선과 닫힌 접점은 각각 0.001 Ω, LED와 다이오드는 일정한 순방향 전압을 가정합니다. 총전류가 50 A를 넘으면 계산을 차단합니다. 릴레이는 같은 번호로 연동합니다. 타이머는 전원을 켠 시점부터 시간을 셉니다. D13과 센서는 가상의 절연 스위치입니다. 실제 배선이나 보호장치 설계에는 사용할 수 없습니다.</p></details></section>`
+ <p>다핀 부품은 자유 배선에서 사용합니다. ULN2003A는 2.7 kΩ 입력, 2.4 V 전환, 출력 0.85 V + 1.5 Ω 및 COM 클램프를 근사합니다. 실제 스위칭 과도전압과 발열은 모의하지 않습니다. 릴레이와 RGB의 핀 번호는 이 실습용 모델 기준입니다.</p><p>저전압 직류 정상상태의 근사 계산입니다. 전선과 닫힌 접점은 각각 0.001 Ω, LED와 다이오드는 일정한 순방향 전압을 가정합니다. 총전류가 50 A를 넘으면 계산을 차단합니다. 릴레이는 같은 번호로 연동합니다. 타이머는 전원을 켠 시점부터 시간을 셉니다. D13과 센서는 가상의 절연 스위치입니다. 실제 배선이나 보호장치 설계에는 사용할 수 없습니다.</p></details><details><summary>통합 실습 개발 계획 · 단계별 검증 기준</summary>
+<p>현재 전기랩은 한 페이지에서 동작합니다. 자유 배선은 Bench가 단자를 연결하고 직류 노드 전압을 계산합니다. 자동 조립은 별도 간이 모델입니다. Uno는 브라우저에서 컴파일한 AVR 명령을 실행하며 회로에는 PWM 평균 전압을 전달합니다. 학습 기록과 회로는 이 브라우저의 localStorage에 저장합니다.</p>
+<ol>
+<li><b>회로 관찰과 진단</b> · 기존 계산값으로 배선 전위, 전류 방향, 접점과 ULN 채널을 표시합니다. 직렬 전류, 분기 전류의 합, 개방과 단락, 극성을 검사하고 기존 배선·저장·모바일 조작을 회귀 테스트합니다.</li>
+<li><b>스테핑 모터</b> · 유니폴라와 바이폴라의 권선 전류로 1상·2상·1-2상 여자, 자기장과 타이밍 차트를 연결합니다. 기준 스텝각과 시간으로 누적각·RPM을 계산하고 역순과 반 스텝을 검증합니다. 부하에 따른 탈조는 별도로 표시합니다.</li>
+<li><b>계측기</b> · 공통 시뮬레이션 시계와 표본 버퍼를 먼저 구현합니다. 멀티미터, 오실로스코프, PWM 주기·주파수·듀티, 초음파 Trig·Echo를 실제 신호와 대조합니다. DC·AC·정류·RC는 시간 영역 해석 후 기준 파형과 시정수로 검증합니다.</li>
+<li><b>아두이노 디버거</b> · AVR 일시정지·재개와 GPIO·ADC·PWM 추적부터 검증합니다. 디버그 정보로 주소와 소스 줄을 매핑한 뒤 한 줄 실행, 강조, 변수, 호출·반환과 반복문을 확인합니다. 최적화로 사라진 변수는 미지원으로 표시합니다.</li>
+<li><b>PLC 래더</b> · 미쓰비시식 기본 편집기와 독립 스캔 엔진으로 입력 읽기 → 명령 실행 → 출력 갱신을 추적합니다. X·Y·M·T·C·D, A/B 접점, 코일·SET·RST·MOV를 검증하고 자기유지·인터록·정역회전·실린더를 가상 설비에 연결합니다. 동시 입력과 타이머 경계, 카운터 상승 에지를 시험합니다.</li>
+<li><b>학습과 프로젝트</b> · 초·중·고급 과제를 배선 형태와 코드 문자열 대신 입력별 출력과 시간 조건으로 채점합니다. 단계별 힌트, 오답 원인과 이력, 진도, 버전이 있는 전체 프로젝트 저장·불러오기를 구현하고 동일 동작 복원과 기존 기록 호환성을 확인합니다.</li>
+</ol><p>각 단계는 검증 후 순차 공개합니다. 계획에 포함된 항목 중 현재 제공하는 기능은 작업대에서 확인할 수 있습니다.</p></details>
+</section>`
  const root=$('.manual'),plane=$('#plane')
  if(uno){
  $('.manual .barTop .line').innerHTML='<b class="modeTag">Uno R3</b><small>단자 선택 → 부품 연결 → 실행</small>'
