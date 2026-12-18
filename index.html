@@ -139,6 +139,37 @@ body:has(.manual) .modebar{margin:12px 0 16px}
 .manual .desk .foot #direct .start{background:#007957}.manual .desk .foot #direct .stop{background:#a73c45}
 @media(max-width:760px){.manual #freeTools{gap:3px}.manual #freeTools .btn{padding:8px 6px;font-size:12px}.manual .desk .foot #direct:empty{display:none}.manual .desk .foot{gap:5px}}
 #plane .jack{touch-action:none}#plane .jack.candidate{background:#ff9955;box-shadow:0 0 0 9px #ff984366}#looseEnd{pointer-events:none}
+.unoLab .workGrid{grid-template-columns:minmax(0,1.45fr) minmax(350px,1fr);align-items:stretch}
+.unoLab .rack{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:9px 14px}
+.unoLab .rack .line{width:194px}.unoLab .rack strong{width:100%;margin:0}.unoLab .tray{display:flex;flex:1;margin:0;overflow:auto}.unoLab .tray button{flex:1;min-width:78px;padding:3px}
+.unoLab .tray svg{height:31px}.unoLab .desk{align-self:start}.unoLab #plane{height:650px}.unoLab #canvasScroll{height:clamp(470px,44vw,680px)}
+.unoLab .workGrid>aside{display:flex;align-items:center;flex-wrap:wrap;gap:14px;grid-column:1/-1}.unoLab aside .tools{display:flex;flex-wrap:wrap}.unoLab aside label,.unoLab aside .reading,.unoLab aside p{margin:0}.unoLab aside p{max-width:410px}.unoLab aside .switcher{width:auto}
+#unoPane,#unoControl{background:white;padding:15px;border:1px solid var(--line);border-radius:17px;min-width:0}
+#unoPane{grid-column:2;grid-row:2}
+#unoControl{grid-column:1/-1}
+.unoTools,#sendSerial{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.unoTools b{margin-right:auto}.unoTools button,.unoTools select,#sendSerial button{padding:7px 11px;font-size:14px}.unoTools span{font:14px monospace;color:#547080}
+#sketch,#serialOut{font:14px/1.6 ui-monospace,Consolas,monospace;letter-spacing:0;background:#101d33;color:#bcf5e7;tab-size:2;outline-offset:2px;border-radius:10px;margin:0;padding:14px}
+#sketch{height:315px;white-space:pre;word-break:normal;resize:vertical;overflow:auto}
+#serialOut{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;height:90px;color:#cddfff}
+#unoStatus{white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 10px;color:#066655;background:#eef8f7;font-size:13px;border-radius:7px;margin:4px 0 14px;max-height:144px;overflow:auto}
+#unoStatus.bad{color:#b53424;background:#fff1ed}
+#sendSerial{margin:10px 0 0}
+#rxData{margin:0;flex:1;width:0;min-width:70px;cursor:text;padding:8px;border-radius:8px;border:1px solid #dce2eb;font:14px monospace}
+#unoPins{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0 14px}
+#unoPins button{display:block;text-align:center;background:#eff3fa;border:2px solid transparent;border-radius:9px;padding:5px 0}
+#unoPins button.high{background:#d3f7e6;color:#035947}
+#unoPins button.pickedPin{border-color:#f46620}
+#unoPins small{display:block;font:12px monospace;color:inherit}
+#knob{max-width:290px;margin:10px 0}.unoLab #plane .jack.level{background:#f6aa46;border-color:#fff4b8}
+.unoLab #plane .jack.hot{background:#e95719}
+@media(max-width:900px){.unoLab .workGrid{grid-template-columns:minmax(0,1fr)}#unoPane{grid-column:1;grid-row:auto}.unoLab .rack{display:block}.unoLab .rack .line{width:auto}.unoLab .rack strong{width:auto}.unoLab .tray{margin-top:6px}.unoLab #canvasScroll{height:clamp(320px,84vw,570px)}#unoPins{grid-template-columns:repeat(5,1fr)}.unoLab .workGrid>aside{display:block}.unoLab aside p,.unoLab aside label{margin:12px 0}.unoLab #sketch{font-size:16px;height:275px}.unoTools{gap:6px}.unoTools button,.unoTools select{font-size:12px;padding:8px}.unoLab .barTop .line{flex-wrap:wrap}}
+@media(max-width:740px){.modes{display:grid;grid-template-columns:1fr 1fr}.modes .btn{font-size:14px;padding:8px 11px}.modebar{gap:8px}.unoLab .rack{padding:9px}.unoLab #unoPane{padding:11px}}
+.unoLab .socketStrip{background:#192943;color:white;padding:0 14px 9px;gap:6px;margin:0}
+.unoLab .socketStrip select,.unoLab .socketStrip button{background:#29415e;color:white;padding:6px 9px;font-size:13px;border-radius:7px}
+.unoLab .socketStrip button{background:#057769}.unoLab #plane .jack.rail{border-style:dashed}
+.unoLab .workGrid #freePalette .tray button{min-width:72px}
+@media(max-width:760px){.unoLab .socketStrip select,.unoLab .socketStrip button{font-size:12px;padding:6px}.unoLab .socketStrip{padding:6px 8px}.unoLab #vinRead{font-size:12px}}
 </style>
 <header><nav></nav></header><main></main><footer>학습용 시뮬레이션입니다. 실제 전기 작업은 자격을 갖춘 전문가의 지도와 현장 안전 절차가 필요합니다.<br>학습 기록은 이 브라우저에 저장됩니다.　<a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780" target="_blank" rel="noopener">Q-Net 전기기능사 안내 ↗</a></footer>
 <script>
@@ -427,7 +458,7 @@ main.innerHTML+='<div class="tip">오늘 출석 완료 +5 XP　·　100 XP마다
 const count=o=>Object.values(o).filter(Boolean).length
 main.innerHTML+='<div class="cards">'+card(1,'개념 '+count(state.read)+' / 12','학습 완료','list(1)')+card(2,'정답 '+count(state.answers)+' / 1104','오답 '+wrong().length+'개 다시 풀기','quiz(wrong())')+card(3,'면접 '+count(state.done)+' / 12','연습 완료','list(3)')+'</div><h2 class="section">과목별 복습</h2>'
 subjects.forEach(s=>main.innerHTML+='<article class="panel"><h2>'+s+'</h2>'+ids.filter(i=>subject(i)===s).map(i=>'<div class="row wrap" style="border-top:1px solid #eee;padding:12px 0">'+btn(lessons[i][0],'learn('+i+')','green')+'<small>'+(state.read[i]?'✓':'미완료')+'</small><span class="right"></span>'+btn('정답 '+questionIds.filter(k=>topic[k]===i&&state.answers[k]).length+'개','quiz(questionIds.filter(k=>topic[k]==='+i+'))')+btn(state.notes[i]?'내 답변':'면접','talk('+i+')')+'</div>').join('')+'</article>')}
-const tabs=active=>'<div class="modebar"><div class="modes row">'+['옴의 법칙','회로 조립','시퀀스 실습'].map((t,i)=>btn(icon(i+7,19)+t,['home()','Bench.free(1)','Bench.free(2)'][i],active===i?'btn primary':'btn')).join('')+'</div><button class="guide" aria-label="실험 가이드" onclick="guide('+active+')">'+icon(14,19)+'<span>실험 가이드</span></button></div>'
+const tabs=active=>'<div class="modebar"><div class="modes row">'+['옴의 법칙','회로 조립','시퀀스 실습','아두이노'].map((t,i)=>btn(icon(i===3?7:i+7,19)+t,['home()','Bench.free(1)','Bench.free(2)','Bench.free(3)'][i],active===i?'btn primary':'btn')).join('')+'</div><button class="guide" aria-label="실험 가이드" onclick="guide('+active+')">'+icon(14,19)+'<span>실험 가이드</span></button></div>'
 function compareCircuit(){
  const series=parts.reduce((a,b)=>a+b),para=1/parts.reduce((a,b)=>a+1/b,0)
  const box=(p,r)=>'<div class="'+(parallel==p?'selected':'')+'"><b>'+(p?'병렬':'직렬')+'</b>　'+fmt(r)+' Ω<br><strong>'+fmt(source/r)+' A</strong></div>'
@@ -559,6 +590,389 @@ async function coach(i){
  box.value=state.follow[key]||''
  box.oninput=()=>{state.follow[key]=box.value;save()}
 }
+
+
+const Uno=(()=>{
+ function engine(){
+ const send=(kind,data)=>postMessage({kind,data})
+ let compiler,avr,clock,rx=[],input=[],machine,hex
+ async function tools(){
+ if(compiler)return compiler
+ send('status','AVR 컴파일러를 준비하고 있어요. 첫 실행은 다운로드가 필요합니다.')
+ const url='https://registry.npmjs.org/@horang-corp/avr-gcc-wasm/-/avr-gcc-wasm-0.2.0.tgz'
+ const hash='N7evT4c8E/9sIKVk0VbC8V+i9UTubHgY5Frxh6LB+OR8BytXmU1cE20poIY0ndj7FwqUPzy1SQfBOAWUDNyU4A=='
+ const net=self.fetch.bind(self)
+ const files=new Map(),decoder=new TextDecoder()
+ let cache
+ try{cache=await caches.open('lab-gcc-02')}catch{}
+ let response=await cache?.match(url)
+ if(!response){response=await net(url);if(!response.ok)throw Error('컴파일러 다운로드 실패')}
+ const raw=await response.arrayBuffer()
+ if(btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-512',raw))))!==hash){await cache?.delete(url);throw Error('컴파일러 파일을 검증하지 못했습니다. 다시 시도하세요.')}
+ try{await cache?.put(url,new Response(raw))}catch{}
+ const archive=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+ for(let p=0;p+512<=archive.length&&archive[p];){
+ const read=(a,b)=>decoder.decode(archive.subarray(p+a,p+b)).split('\0')[0]
+ const path=read(0,100).replace(/^package\//,''),len=parseInt(read(124,136),8)||0
+ files.set(path,archive.subarray(p+512,p+512+len))
+ p+=512+Math.ceil(len/512)*512
+ }
+ const base='https://local.invalid/'
+ self.fetch=(resource,options)=>{
+ const name=String(resource)
+ if(!name.startsWith(base))return net(resource,options)
+ const path=decodeURIComponent(name.slice(base.length)),data=files.get(path)
+ if(!data)throw Error('리소스 누락 '+path)
+ return Promise.resolve(new Response(data,{headers:{'Content-Type':path.endsWith('wasm')?'application/wasm':'application/octet-stream'}}))
+ }
+ const moduleURL=src=>URL.createObjectURL(new Blob([src],{type:'text/javascript'}))
+ const js=decoder.decode(files.get('firmware-builder.js')).replace(/"\.\/(tools\/[^"]+\.mjs)"/g,(_,path)=>JSON.stringify(moduleURL(decoder.decode(files.get(path))))).replace('new URL("./", import.meta.url)','new URL("https://local.invalid/")')
+ compiler=await import(moduleURL(js))
+ return compiler
+ }
+ function start(code){
+ const flash=new Uint16Array(16384),bytes=new Uint8Array(flash.buffer)
+ for(const line of code.trim().split(/\s+/)){
+ if(line.slice(7,9)!=='00')continue
+ const addr=parseInt(line.slice(3,7),16),n=parseInt(line.slice(1,3),16)
+ for(let i=0;i<n;i++)bytes[addr+i]=parseInt(line.slice(9+2*i,11+2*i),16)
+ }
+ const cpu=new avr.CPU(flash)
+ const ports=[avr.portDConfig,avr.portBConfig,avr.portCConfig].map(c=>new avr.AVRIOPort(cpu,c))
+ const pins=Array.from({length:20},(_,i)=>[ports[i<8?0:i<14?1:2],i<8?i:i<14?i-8:i-14])
+ const adc=new avr.AVRADC(cpu,avr.adcConfig),serial=new avr.AVRUSART(cpu,avr.usart0Config,16000000)
+ for(const config of [avr.timer0Config,avr.timer1Config,avr.timer2Config])new avr.AVRTimer(cpu,config)
+ new avr.AVRSPI(cpu,avr.spiConfig,16000000)
+ new avr.AVRTWI(cpu,avr.twiConfig,16000000)
+ new avr.AVREEPROM(cpu,new avr.EEPROMMemoryBackend(1024))
+ let output=[],last=performance.now(),start=last,until=0
+ serial.onByteTransmit=x=>{if(output.length<4096)output.push(x)}
+ const decode=new TextDecoder()
+ const apply=()=>{
+ pins.forEach(([p,b],i)=>{p.setPin(b,(input[i]||0)>=2.5);if(i>=14)adc.channelValues[i-14]=input[i]||0})
+ if(input[20]>0)adc.aref=input[20]
+ }
+ machine=apply;apply()
+ const pwm=[3,5,6,9,10,11],counts=new Array(20).fill(0)
+ let samples=0
+ clock=setInterval(()=>{
+ try{
+ const now=performance.now()
+ until=Math.min(cpu.cycles+320000,until+Math.round((now-start)*16000))
+ start=now
+ while(cpu.cycles<until){
+ if(rx.length&&serial.rxEnable&&!serial.rxBusy)serial.writeByte(rx.shift())
+ const end=cpu.cycles+431
+ while(cpu.cycles<end){avr.avrInstruction(cpu);cpu.tick()}
+ for(const i of pwm)if(pins[i][0].pinState(pins[i][1])===1)counts[i]++
+ samples++
+ }
+ if(now-last>=45){
+ const modes=pins.map(([p,b])=>p.pinState(b))
+ const duty=modes.map((v,i)=>v<2&&pwm.includes(i)&&samples?Math.round(counts[i]*255/samples):v===1?255:0)
+ send('ports',{modes,duty,time:Math.floor(cpu.cycles/16000),text:decode.decode(Uint8Array.from(output),{stream:true})})
+ output=[];last=now;counts.fill(0);samples=0
+ }
+ }catch(err){clearInterval(clock);send('error',err.message)}
+ },5)
+ }
+ onmessage=async({data:m})=>{
+ if(m.kind==='input'){input=m.data;machine?.();return}
+ if(m.kind==='rx'){rx.push(...new TextEncoder().encode(m.data+'\n'));return}
+ clearInterval(clock);machine=null;rx=[];if(m.kind==='hold')return
+ try{
+ if(m.kind==='compile'){
+ const kit=await tools()
+ send('status','Uno용 C++ 컴파일 중…')
+ const result=await kit.buildFirmware({source:'#include <Arduino.h>\n#line 1 "sketch.ino"\n'+m.data})
+ if(!result.fitsTarget)throw Error('Uno의 플래시 용량을 초과했습니다.')
+ hex=result.hex
+ avr??=await import('https://cdn.jsdelivr.net/npm/avr8js@0.21.1/+esm')
+ }
+ start(hex);send('ready',hex)
+ }catch(err){send('error',String(err.message||err).slice(-1700))}
+ }
+ }
+ function make(){return new Worker(URL.createObjectURL(new Blob(['('+engine.toString()+')()'],{type:'text/javascript'})),{type:'module'})}
+
+
+ const names=Array.from({length:20},(_,i)=>i<14?'D'+i:'A'+(i-14)).concat(['GND','AREF','SDA','SCL','IOREF','RST','3V3','5V','GND','GND','VIN','MISO','5V','SCK','MOSI','RST','GND'])
+ const pwm=[3,5,6,9,10,11]
+ const count=names.length
+ const codes=[
+ `const int led = 13;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(led, HIGH);
+  Serial.println("ON");
+  delay(700);
+  digitalWrite(led, LOW);
+  Serial.println("OFF");
+  delay(700);
+}`,
+ `void setup() {
+  pinMode(2, INPUT_PULLUP);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  int pressed = digitalRead(2) == LOW;
+  digitalWrite(13, pressed);
+  delay(10);
+}`,
+ `void setup() {
+  pinMode(9, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = analogRead(A0);
+  analogWrite(9, value / 4);
+  Serial.println(value);
+  delay(100);
+}`,
+ `void setup() {
+  Serial.begin(9600);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '1' || c == '0') {
+      digitalWrite(13, c == '1');
+      Serial.println(c);
+    }
+  }
+}`,
+ `void setup() {
+}
+
+void loop() {
+}`]
+ function preset(which){
+ const load=(t,x,y,rot,v)=>({t,x,y,rot,v,rev:false,limit:40,period:1})
+ const list=which===4?[]:[load('r',400,120,0,330),load('led',520,220,1,'빨강')]
+ const w=which===4?[]:[[which===2?59:63,2,0,0,'#ffad4a'],[3,4],[5,70,60,0,'#80bfff']]
+ if(which===1){list.push(load('button',380,300,0,false));w.push([52,7],[6,78,0,0,'#80bfff'])}
+ return {volts:5,rows:[list],w}
+ }
+ let vinMode=false,vinOK=false,io,worker,watchdog,firmware,running,compiled,dirty,lastInput,redraw,resetting,serial,stamp,inputs,stats
+ const idle=()=>({modes:Array(20).fill(2),duty:Array(20).fill(0),time:0})
+ function point(i){
+ if(i<14)return [674-37*i,452]
+ if(i<20)return [674-37*(19-i),608]
+ if(i<24)return [156-37*(i-20),452]
+ if(i<31)return [45+(i-24)*44,608]
+ return [350+(i-31)%3*39,510+Math.floor((i-31)/3)*45]
+ }
+ function board(){
+ return `<rect x="16" y="430" width="688" height="202" rx="21" fill="#096575" stroke="#57bac1" stroke-width="2"/>
+ <rect x="28" y="437" width="664" height="30" rx="8" fill="#0b2736"/>
+ <rect x="28" y="593" width="300" height="30" rx="8" fill="#0b2736"/>
+ <rect x="470" y="593" width="221" height="30" rx="8" fill="#0b2736"/>
+ <rect x="14" y="503" width="62" height="56" rx="7" fill="#c4d3df"/><rect x="14" y="514" width="45" height="34" fill="#8796ad"/>
+ <g fill="white" font-size="14" text-anchor="middle" font-weight="bold">
+ <text x="175" y="534" font-size="31">UNO R3</text><text x="175" y="555" font-size="13">ATmega328P · 16 MHz</text>
+ <circle cx="281" cy="525" r="8" fill="${io.duty[13]?'#ffd651':'#19495d'}"/><text x="281" y="551">L</text>
+ <rect x="477" y="511" width="192" height="38" rx="6" fill="#073344"/><text x="573" y="536">D0 RX  ·  D1 TX  ·  ~ PWM</text>
+ ${names.map((s,i)=>{let [x,y]=point(i);return `<text x="${x}" y="${y+(i<14||i>=20&&i<24?33:i<31?-19:23)}" font-size="${i>=31?11:14}">${pwm.includes(i)?'~':''}${s}</text>`}).join('')}</g>`
+ }
+ function sources(on){
+ on=on&&(!vinMode||vinOK)
+ const result=[]
+ const link=(a,b,r,drop=0)=>result.push({a:a+50,b:b<0?1:b+50,r,drop,on:true,closed:true,source:true,limit:Infinity})
+ for(let i=0;i<20;i++){
+ if(on&&io.modes[i]<2)link(i,-1,1,io.duty[i]*5/255)
+ else if(on&&io.modes[i]===3)link(i,-1,30000,5)
+ if(inputs[i]!=null)link(i,-1,100,on?inputs[i]:0)
+ }
+ for(const i of [20,28,29,36])link(i,-1,.001)
+ if(on){
+ for(const i of [24,27,32])link(i,-1,.05,5)
+ link(26,-1,.1,3.3);link(25,-1,10000,5)
+ }
+ for(const [a,b] of [[22,18],[23,19],[31,12],[33,13],[34,11],[35,25]])link(a,b,.001)
+ return result
+ }
+ function update(result,on){
+ if(!io)return
+ const v=result.volts.slice(50)
+ vinOK=v[30]>=6.99&&v[30]<=12.01
+ const meter=$('#vinRead')
+ if(meter)meter.textContent='VIN '+Number(v[30].toFixed(2))+' V'
+ 
+ const vals=Array.from(v.slice(0,20),value=>Math.min(5,Math.max(0,value)))
+ vals.push(v[21]>.05?Math.min(5,v[21]):5)
+ stats=vals
+ if(running&&worker&&on){
+ const low=v[25]<1||(vinMode&&!vinOK)
+ if(low!==resetting){
+ resetting=low
+ worker.postMessage({kind:low?'hold':'reset'})
+ if(low)io=idle()
+ status(low?(vinMode&&!vinOK?'VIN 대기 · 보조 전원 7~12 V를 VIN에 연결하세요.':'RESET이 LOW입니다. 연결을 해제하면 다시 시작합니다.'):'리셋 후 실행 중')
+ }
+ const tag=vals.map(x=>x.toFixed(4)).join(',')
+ if(tag!==lastInput){worker.postMessage({kind:'input',data:vals});lastInput=tag}
+ }
+ const chips=$('#unoPins')
+ if(chips){
+ for(const [i,el] of Array.from(chips.children).entries()){
+ const mode=io.modes[i],val=io.duty[i]
+ el.classList.toggle('high',vals[i]>=2.5)
+ el.lastElementChild.textContent=mode<2?(pwm.includes(i)&&val>0&&val<255?'PWM '+val:val?'HIGH':'LOW'):(mode===3?'PULL↑':i>13?Math.min(1023,Math.floor(vals[i]*1024/5))+'':vals[i]>=2.5?'IN 1':'IN 0')
+ }
+ }
+ if(on&&vinMode&&!vinOK)return "VIN 전압을 확인하세요. 보조 전원 9 V 또는 12 V가 필요합니다."
+ const holes=result.edges.filter(e=>e.source&&e.a<70&&e.r===1)
+ if(holes.some(e=>Math.abs(e.i)>.02001))return '핀 전류가 20 mA를 넘습니다. 부하와 직렬 저항을 확인하세요.'
+ if(Array.from(v.slice(0,20)).some(x=>x>5.1))return '입력 전압이 5 V를 넘습니다.'
+ if(result.edges.some(e=>e.source&&Math.abs(e.i)>1))return '전원 핀 단락 또는 과부하를 확인하세요.'
+ return ''
+ }
+ const status=(s,error=false)=>{const el=$('#unoStatus');if(el){el.textContent=s;el.classList.toggle('bad',error)}}
+ function halt(){
+ clearTimeout(watchdog);worker?.terminate();worker=null;io=idle();running=false;resetting=false;lastInput='';stamp=''
+ }
+ function run(){
+ halt()
+ firmware=null;$('#hexFile').disabled=true
+ const source=$('#sketch').value
+ if(!source.trim())return status('실행할 스케치를 작성하세요.',true)
+ compiled=source;dirty=false
+ serial='';$('#serialOut').textContent=''
+ status('컴파일을 시작합니다…')
+ worker=make()
+ const w=worker
+ function fail(message){
+ if(w!==worker)return
+ halt()
+ const match=message.match(/sketch\.ino:(\d+):(\d+): (?:fatal )?error: (.+)/)
+ if(match){
+ const [_,line,column,why]=match
+ status(line+'행 '+column+'열 · '+why+'\n코드를 수정하고 다시 실행하세요.',true)
+ if(!dirty){
+ const ed=$('#sketch'),lines=ed.value.split('\n'),start=lines.slice(0,line-1).reduce((n,x)=>n+x.length+1,0)
+ ed.setSelectionRange(start,start+(lines[line-1]?.length||0));ed.focus({preventScroll:true})
+ }
+ }else status('실행 오류 · '+message,true)
+ redraw()
+}
+ watchdog=setTimeout(()=>fail('시간이 초과됐어요. 네트워크와 기기 메모리를 확인하고 다시 실행하세요.'),90000)
+ w.onerror=e=>fail(e.message||'브라우저에서 컴파일러를 실행할 수 없습니다.')
+ w.onmessage=({data:{kind,data}})=>{
+ if(w!==worker)return
+ if(kind==='error')return fail(data)
+ if(kind==='status')return status(data)
+ if(kind==='ready'){
+ clearTimeout(watchdog);firmware=data;running=true
+ $('#hexFile').disabled=dirty
+ status(dirty?'이전 코드 실행 중 · 수정 후 다시 실행하세요.':'컴파일 성공 · 실행 중');redraw()
+ }
+ if(kind==='ports'){
+ if(resetting)return
+ io=data
+ $('#simClock').textContent=(io.time/1000).toFixed(2)+' s'
+ if(data.text){
+ serial=(serial+data.text).slice(-5000)
+ const log=$('#serialOut');log.textContent=serial;log.scrollTop=log.scrollHeight
+ }
+ const code=io.modes.join()+':'+io.duty.join()
+ if(stamp!==code){stamp=code;redraw()}
+ }
+ }
+ w.postMessage({kind:'compile',data:source})
+ }
+ function download(text,name){
+ const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}))
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+
+
+ function prepare(){
+ vinMode=false;vinOK=false;halt();firmware=null;inputs=Array(20).fill(null);serial='';stats=[]
+ }
+ function mount(redrawFn,loadSample,setPower,attach){
+ redraw=redrawFn
+ const pane=$('#unoPane')
+ pane.innerHTML=`<div class="unoTools"><b>sketch.ino</b><span id="simClock">0.00 s</span><button class="btn primary" id="compile">▶ 실행</button><button class="btn" id="halt">■ 정지</button></div>
+ <div class="unoTools"><select aria-label="스케치 예제" id="sketchExamples"><option selected disabled>코드 + 회로 예제</option>${['LED 점멸','D2 버튼','A0 → D9 밝기','시리얼 제어','빈 스케치'].map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select><button id="loadFile" class="btn">열기</button><input type="file" id="inoFile" accept=".ino,.cpp,.txt" hidden><button class="btn" id="inoSave">.ino ↓</button><button id="hexFile" disabled class="btn">.hex ↓</button></div>
+ <textarea id="sketch" aria-label="Arduino C++ 코드" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+ <div id="unoStatus" role="status">실행을 누르면 이 기기에서 컴파일합니다. 처음에는 인터넷 연결이 필요합니다.</div>
+ <div class="unoTools"><b>시리얼 모니터</b><button id="wipe">지우기</button></div>
+ <pre id="serialOut"></pre>
+ <form id="sendSerial"><input id="rxData" maxlength="128" placeholder="입력 후 Enter" aria-label="시리얼 입력"><button class="btn">전송</button></form>`
+ const ed=$('#sketch');ed.value=state.sketch??codes[0]
+ ed.oninput=()=>{state.sketch=ed.value;save();dirty=true;$('#hexFile').disabled=true;status(running?'이전 코드 실행 중 · 수정 사항은 다시 실행하면 적용됩니다.':'수정됨 · 실행을 눌러 주세요.')}
+ ed.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end');ed.oninput()}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#compile').click()}}
+ $('#compile').onclick=()=>{setPower();run();redraw()}
+ $('#halt').onclick=()=>{halt();redraw();status('실행 정지 · 출력 핀을 입력 상태로 전환했습니다.')}
+ $('#inoSave').onclick=()=>download(ed.value,'sketch.ino')
+ $('#hexFile').onclick=()=>{if(firmware&&!dirty)download(firmware,'sketch.hex')}
+ $('#loadFile').onclick=()=>$('#inoFile').click()
+ $('#inoFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ if(f.size>128000)return status('128 KB 이하의 단일 스케치를 선택해 주세요.',true)
+ if(!confirm('현재 편집기의 코드를 선택한 파일로 교체할까요?'))return
+ ed.value=await f.text();ed.oninput();e.target.value=''
+ }
+ $('#wipe').onclick=()=>{serial='';$('#serialOut').textContent=''}
+ $('#sendSerial').onsubmit=e=>{
+ e.preventDefault()
+ if(!running)return status('먼저 스케치를 실행하세요.')
+ worker.postMessage({kind:'rx',data:$('#rxData').value});$('#rxData').value=''
+ }
+ const control=$('#unoControl')
+ control.innerHTML=`<div class="unoTools"><b>핀 모니터</b><small>핀을 선택하면 가상 입력을 조절할 수 있습니다.</small></div>
+ <div id="unoPins">${names.slice(0,20).map((s,i)=>`<button type="button" data-channel="${i}">${s}<small>IN</small></button>`).join('')}</div>
+ <div class="unoTools"><b id="inputPin">A0</b><select aria-label="가상 입력" id="driver"><option value="off">배선만 사용</option><option value="high">HIGH</option><option value="low">LOW</option><option value="analog">가변 전압</option></select><input type="range" aria-label="입력 전압" id="knob" min="0" max="5" step=".01" value="2.5"><output id="voltage"></output><button id="linkPin" class="btn">이 핀에 연결</button></div>`
+ const dock=document.createElement('div')
+ dock.className='unoTools socketStrip'
+ dock.innerHTML='<select aria-label="보드 단자 선택" id="socket">'+names.map((s,i)=>'<option value="'+i+'">'+(i>=31?'ICSP · ':'')+s+(i===20?' (상단)':i===28?' (하단 1)':i===29?' (하단 2)':'')+'</option>').join('')+'</select><button id="socketBtn" class="btn">단자 선택</button><select aria-label="보드 전원 방식" id="powerMode"><option>USB 전원</option><option>VIN 전원</option></select><small id="vinRead"></small>'
+ $('#wireNotice').before(dock)
+ $('#powerMode').onchange=e=>{vinMode=!!e.target.selectedIndex;redraw()}
+ $('#socketBtn').onclick=()=>attach(50+Number($('#socket').value))
+ let channel=14
+ function choose(i){
+ channel=i
+ Array.from($('#unoPins').children).forEach((b,j)=>b.classList.toggle('pickedPin',i===j))
+ $('#socket').value=i;$('#inputPin').textContent=names[i];const v=inputs[i]
+ $('#driver').value=v==null?'off':v===5?'high':v===0?'low':'analog'
+ $('#knob').value=v??2.5;show()
+ }
+ function show(){
+ const v=inputs[channel]
+ $('#knob').disabled=$('#driver').value!=='analog'
+ $('#knob').style.setProperty('--x',20*$('#knob').value+'%')
+ $('#voltage').textContent=v==null?'자동':v.toFixed(2)+' V'
+ redraw()
+ }
+ $('#unoPins').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.channel)}
+ $('#driver').onchange=e=>{
+ inputs[channel]=({off:null,high:5,low:0,analog:+$('#knob').value})[e.target.value];show()
+ }
+ $('#knob').oninput=e=>{inputs[channel]=+e.target.value;show()}
+ $('#linkPin').onclick=()=>attach(50+channel)
+ $('#sketchExamples').onchange=e=>{
+ const i=+e.target.value;e.target.selectedIndex=0
+ if(!confirm('현재 코드와 Uno 회로를 예제로 교체할까요? 보관할 코드는 먼저 .ino 파일로 저장하세요.'))return
+ halt();inputs.fill(null);ed.value=codes[i];ed.oninput()
+ if(i===2)inputs[14]=2.5
+ vinMode=false;$('#powerMode').selectedIndex=0;loadSample(i);choose(14)
+ status(['실행하면 D13 LED가 0.7초마다 바뀝니다.','실행한 뒤 회로 아래 1초 누르기로 D2를 접지하세요.','실행 후 A0 입력 전압을 움직여 D9 출력을 확인하세요.','실행 후 시리얼에 1 또는 0을 입력하세요.','부품과 배선을 추가하고 코드를 작성하세요.'][i])
+ }
+ choose(14)
+ }
+ function off(){halt();status('보드 전원 꺼짐 · 실행을 누르면 다시 켜집니다.')}
+ return {prepare,point,board,sources,update,names,count,preset,mount,halt,off,level:i=>io?.duty[i]||0}
+})()
+
 
 const Bench=(()=>{
  const catalog={
@@ -777,7 +1191,7 @@ const Bench=(()=>{
  if(t==='delay')settings=num('지연 시간 (초)',1,30)
  if(['motor','lamp','piezo'].includes(t))settings=field('정격 전압 (V)',[3,5,6,9,12,24])
  if(['no','nc','relay'].includes(t))settings=field('릴레이 번호',['K1','K2','K3'])
- if(t==='board')settings=field('D13 출력',['켜기','끄기','점멸'])+(v==='점멸'?field('전환 간격 (초)',[.5,1,2,3],'period'):'')
+ if(t==='board')settings=btn('Uno 코드 작업대 열기','Bench.free(3)','btn primary switcher')+field('D13 출력',['켜기','끄기','점멸'])+(v==='점멸'?field('전환 간격 (초)',[.5,1,2,3],'period'):'')
  return `<div class="titlePart">${art(p,true)}<div><small>${row+1}번 줄 · ${col+1}번째</small><br><b>${catalog[t][0]}</b></div></div>
  <div id="readout" class="reading"></div>${settings}<p>${catalog[t][2]}</p>
  <div class="tools">${button('← 왼쪽','left','btn',col===0)}${button('오른쪽 →','right','btn',col===doc.rows[row].length-1)}${button('복제','copy','btn',doc.rows[row].length>=10)}${button('삭제','remove','btn remove')}</div>
@@ -850,7 +1264,7 @@ const Bench=(()=>{
  reveal()
  }
  function start(k){
- key=k;page(0,k===1?'회로 조립':'시퀀스 회로')
+ key=k;const uno=k===3;page(0,uno?'아두이노 Uno R3':k===1?'회로 조립':'시퀀스 회로');if(uno)Uno.prepare()
  doc=copy(state.circuits?.[k]||sample(k-1));row=0;col=doc.rows[0].length-1;power=true;group=k-1;undo=[];redo=[]
  main.innerHTML+=tabs(k)+`<div class="studio"><div class="line" style="margin-bottom:12px"><button class="btn primary" onclick="Bench.free(${k})">자유 배선 열기 ↗</button><b>자동 조립</b></div>
  <div class="barTop line"><div class="line"><select aria-label="예제 불러오기" data-prop="sample"><option disabled selected>예제 불러오기</option>${names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>${button(k===1?'직렬·병렬 기초':'자기유지 기초','legacy','btn soft')}</div><div id="tools" class="line"></div></div>
@@ -906,8 +1320,8 @@ const Bench=(()=>{
 
 
  // Free wiring uses terminal 0 for supply, 1 for ground, and two terminals per part.
- function electrical(parts,wires,V,relays,elapsed,held){
- const n=2+parts.length*2
+ function electrical(parts,wires,V,relays,elapsed,held,extra){
+ const n=extra?50+Uno.count:2+parts.length*2
  const edges=parts.map((p,i)=>{
  const {t,v}=p
  const r=({r:v,pot:v,motor:v*10,lamp:v*v,piezo:v*50,relay:100})[t]||0
@@ -922,6 +1336,7 @@ const Bench=(()=>{
  const a=i*2+2
  return {a:a+Number(p.rev&&!!drop),b:a+Number(!p.rev||!drop),closed,r:Math.max(.001,r),drop,on:!drop,limit:t==='fuse'?v/1000:Infinity}
  }).concat(wires.map(([a,b])=>({a,b,r:.001,closed:true,drop:0,on:true,limit:Infinity})))
+ if(extra)edges.push(...extra)
  // Nodal conductance equations, with a small leakage for isolated nodes.
  let volts,failed=true
  for(let iter=0;iter<60;iter++){
@@ -953,19 +1368,20 @@ const Bench=(()=>{
  e.u=d
  e.i=e.closed&&e.on?(d-e.drop)/e.r:0
  if(Math.abs(e.i)<1e-8)e.i=0
- if(e.drop&&e.closed&&(e.on?d<e.drop-1e-8:d>e.drop+1e-8)){e.on=!e.on;change=true}
+ if(!e.source&&e.drop&&e.closed&&(e.on?d<e.drop-1e-8:d>e.drop+1e-8)){e.on=!e.on;change=true}
  }
  if(change)continue
  for(const e of edges)if(Math.abs(e.i)>e.limit){e.closed=false;e.trip=true;change=true}
  if(!change){failed=false;break}
  }
- let total=edges.slice(parts.length).reduce((s,e)=>s+(e.a===0?e.i:e.b===0?-e.i:0),0)
+ let total=edges.slice(parts.length,parts.length+wires.length).reduce((s,e)=>s+(e.a===0?e.i:e.b===0?-e.i:0),0)
+ if(extra)total+=edges.slice(parts.length+wires.length).reduce((a,e)=>a+(e.drop>0?Math.max(0,-e.i):0),0)
  const issue=failed||!Number.isFinite(total)?'계산 불안정 · 배선을 확인하세요':total>50?'단락 위험 · 전원 경로에 부하를 넣어 주세요':''
  if(issue){total=0;edges.forEach(e=>e.i=0)}
  return {volts,edges,total:Math.max(0,total),issue}
  }
  function free(k){
- page(0,k===1?'회로 조립':'시퀀스 회로')
+ const uno=k===3;page(0,uno?'아두이노 Uno R3':k===1?'회로 조립':'시퀀스 회로');if(uno)Uno.prepare()
  const blank=()=>({volts:5,rows:[[]],w:[]})
  function preset(v){
  const d=blank()
@@ -988,21 +1404,22 @@ const Bench=(()=>{
  return d
  }
  const storeKey='wire'+k
- doc=copy(state.circuits?.[storeKey]||preset(k))
- group=k-1;power=true;row=0;col=doc.rows[0].length?0:-1
+ doc=copy(state.circuits?.[storeKey]||(uno?Uno.preset(state.unoExample||0):preset(k)))
+ group=uno?0:k-1;power=true;row=0;col=doc.rows[0].length?0:-1
  let probe=false,points=[],wire=-1,pending=null,zoom=1,relays={},began=Date.now(),held=new Map(),past=[],future=[],pointer=null,signature='',msg=''
  const parts=()=>doc.rows[0]
- const node=id=>id<2?null:parts()[Math.floor(id/2)-1]
+ const node=id=>id<2||id>=50?null:parts()[Math.floor(id/2)-1]
  function pos(id){
+ if(id>=50)return Uno.point(id-50)
  if(id<2)return [60,id?400:100]
  const p=node(id),q=(p.rot+2*(1-id%2))%4
  return [p.x+[60,0,-60,0][q],p.y+[0,60,0,-60][q]]
  }
- const W=720,H=480
+ const W=720,H=uno?650:480
  const clamp=(x,n)=>Math.max(80,Math.min(n-80,Math.round(x/20)*20))
  function path([a,b,offset=0,turn=0]){
  const [x,y]=pos(a),[u,v]=pos(b)
- const vert=id=>id>=2&&node(id).rot%2
+ const vert=id=>id>=50?1:id>=2&&node(id).rot%2
  const flip=Boolean(turn)
  if(offset===0&&flip&&vert(a)&&vert(b))return y<v?`M${x} ${y} H${u} V${v}`:`M${x} ${y} V${v} H${u}`
  if(offset===0&&!flip&&vert(a)!=vert(b))return vert(a)?`M${x} ${y} V${v} H${u}`:`M${x} ${y} H${u} V${v}`
@@ -1035,7 +1452,7 @@ const Bench=(()=>{
  }
  function removePart(){
  const first=2+2*col
- doc.w=doc.w.filter(([a,b])=>![a,b].some(id=>id===first||id===first+1)).map(w=>w.map((v,i)=>i<2&&v>first?v-2:v))
+ doc.w=doc.w.filter(([a,b])=>![a,b].some(id=>id===first||id===first+1)).map(w=>w.map((v,i)=>i<2&&v<50&&v>first?v-2:v))
  parts().splice(col,1);col=-1
  }
  function addPart(p){
@@ -1063,7 +1480,7 @@ const Bench=(()=>{
  function compute(){
  let result,stable=false
  for(let pass=0;pass<7;pass++){
- result=electrical(parts(),doc.w,power?doc.volts:0,relays,(Date.now()-began)/1000,held)
+ result=electrical(parts(),doc.w,power?doc.volts:0,relays,(Date.now()-began)/1000,held,uno?Uno.sources(power):null)
  const next={}
  parts().forEach((p,i)=>{if(p.t==='relay'&&Math.abs(result.edges[i].i)>=.0375)next[p.v]=true})
  stable=['K1','K2','K3'].every(x=>!!next[x]===!!relays[x])
@@ -1071,12 +1488,13 @@ const Bench=(()=>{
  if(stable)break
  }
  if(!stable){result.issue='릴레이 반복 동작 · 접점을 확인하세요';result.total=0;result.edges.forEach(e=>e.i=0)}
+ if(uno){const warn=Uno.update(result,power);result.issue||=warn}
  return result
  }
  function pin(id){
  const [x,y]=pos(id),p=node(id),polar=p&&['led','diode'].includes(p.t)
- const label=id===0?'전원 +':id===1?'전원 −':catalog[p.t][0]+' '+Math.floor(id/2)+' '+(id%2?'B':'A')
- return `<button class="jack ${id===pending?'hot':points.includes(id)?(id===points[0]?'redTest':'blackTest'):''} ${id<2?'rail':''}" style="left:${x}px;top:${y}px" data-pin="${id}" aria-label="${label} 단자" title="${label}">${id<2?(id?'−':'+'):polar?(!!(id%2)===!!p.rev?'+':'−'):''}</button>`
+ const label=id>=50?'Uno '+Uno.names[id-50]+' '+(id-50):id===0?'전원 +':id===1?'전원 −':catalog[p.t][0]+' '+Math.floor(id/2)+' '+(id%2?'B':'A')
+ return `<button class="jack ${id>=50&&Uno.level(id-50)>128?'level':''} ${id===pending?'hot':points.includes(id)?(id===points[0]?'redTest':'blackTest'):''} ${id<2?'rail':''}" style="left:${x}px;top:${y}px" data-pin="${id}" aria-label="${label} 단자" title="${label}">${id<2?(id?'−':'+'):polar?(!!(id%2)===!!p.rev?'+':'−'):''}</button>`
  }
  function draw(force=false){
  if((pointer||cable)&&!force)return
@@ -1087,7 +1505,7 @@ const Bench=(()=>{
  const flows=edges.slice(parts().length)
  let warning=issue
  $('#wireSum').textContent=amps(total)+'  ·  '+trim(total*doc.volts)+' W'
- let html=`<svg viewBox="0 0 720 480" class="net"><path stroke="#536984" stroke-width="3" stroke-dasharray="5 6" d="M60 100V400"/><rect x="32" y="198" width="56" height="84" rx="12" fill="#253d5f" stroke="#71849e"/><path d="M65 208L47 233H58L55 246L74 221H63Z" fill="#ff9e50"/><text x="60" y="267" fill="white" text-anchor="middle" font-size="15">${doc.volts} V</text>
+ let html=`<svg viewBox="0 0 720 ${H}" class="net">${uno?Uno.board():''}<path stroke="#536984" stroke-width="3" stroke-dasharray="5 6" d="M60 100V400"/><rect x="32" y="198" width="56" height="84" rx="12" fill="#253d5f" stroke="#71849e"/><path d="M65 208L47 233H58L55 246L74 221H63Z" fill="#ff9e50"/><text x="60" y="267" fill="white" text-anchor="middle" font-size="15">${doc.volts} V</text>
  ${doc.w.map((w,i)=>{
  const d=path(w),e=flows[i]
  return `<path class="wireHit" data-line="${i}" d="${d}"/><path class="trace ${wire===i?'pickedWire':''}" d="${d}" stroke="${w[4]||(!e.i?'#66809f':'#3bc9cb')}"/>${e.i?`<path class="moving" style="animation-direction:${e.i>0?'normal':'reverse'}" d="${d}"/>`:''}`
@@ -1105,7 +1523,7 @@ const Bench=(()=>{
  const desc=t==='r'||t==='pot'?p.v+' Ω':t==='led'?amps(a):model.label
  html+=`<div data-part="${i}" class="unit ${vertical?'vertical':''} ${i===col?'selectedUnit':''}" style="left:${p.x}px;top:${p.y}px"><button class="block" aria-label="${catalog[t][0]} ${i+1}" style="transform:rotate(${p.rot*90}deg)">${art(p,model.on,model.ratio)}</button><span>${catalog[t][0]}<strong>${desc}</strong></span></div>`
  })
- $('#plane').innerHTML=html+Array.from({length:2+parts().length*2},(_,id)=>pin(id)).join('')
+ $('#plane').innerHTML=html+Array.from({length:2+parts().length*2},(_,id)=>pin(id)).join('')+(uno?Array.from({length:Uno.count},(_,i)=>pin(i+50)).join(''):'')
  const edge=col>=0?edges[col]:flows[wire]
  if(edge&&$('#readout'))$('#readout').innerHTML=`<b>${amps(Math.abs(edge.i))}</b>　${trim(Math.abs(edge.u))} V<br>소비 전력　${trim(Math.abs(edge.i*edge.u)*1000)} mW`
  const count=Array.from({length:parts().length*2},(_,i)=>i+2).filter(id=>!doc.w.some(w=>w[0]===id||w[1]===id)).length
@@ -1133,6 +1551,7 @@ const Bench=(()=>{
  $('#freeTools').innerHTML=button(probe?'측정 종료':'전압계','probe',probe?'btn primary':'btn soft')+button('↶ 취소','undo','btn soft',!past.length)+button('↷ 다시','redo','btn soft',!future.length)+button('↻ 90° 회전','rotate','btn soft',col<0)+button('삭제','delete','btn soft',col<0&&wire<0)
  $('#freePalette').innerHTML=palette().replace(/<small>[^<]*<\/small>/,'')
  $('#supply').innerHTML=button(power?'● 전원 ON':'○ 전원 OFF','power',power?'on':'')+`<select data-prop="volts" aria-label="전원 전압">${[3,5,6,9,12,24].map(v=>`<option value="${v}" ${v===doc.volts?'selected':''}>${v} V</option>`).join('')}</select>`
+ if(uno)$('#freePalette [data-do="add:board"]')?.remove()
  $('#freeInspector').innerHTML=panel()
  $('#freeInspector input[type=range]')?.style.setProperty('--x','50%')
  $('#direct').innerHTML=parts().map((p,i)=>control(p,0,i)).join('')
@@ -1170,7 +1589,7 @@ const Bench=(()=>{
  saveFree();paint();return
  }
  if(op==='power'){
- power=!power;began=Date.now();relays={};held.clear()
+ power=!power;began=Date.now();relays={};held.clear();if(uno&&!power)Uno.off()
  parts().forEach(a=>{if(a.t==='latch')a.v=false})
  paint();return
  }
@@ -1189,7 +1608,7 @@ const Bench=(()=>{
  if(op==='set')p.v=+x
  })
  }
- main.innerHTML+=tabs(k)+`<section class="studio manual">
+ main.innerHTML+=tabs(k)+`<section class="studio manual ${uno?'unoLab':''}">
  <div class="line barTop"><div class="line"><b class="modeTag">자유 배선</b>${button('자동 조립','auto')}<select data-prop="example" aria-label="예제 선택"><option disabled selected>예제 불러오기</option>${['빈 작업대','병렬 LED와 모터','릴레이 기동·정지','D13 점멸','직렬 회로'].map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div><div class="line" id="freeTools"></div></div>
  <div class="workGrid"><div id="freePalette" class="rack"></div>
  <div class="desk"><div class="head"><div id="supply" class="line"></div><b id="wireSum"></b></div>
@@ -1201,6 +1620,11 @@ const Bench=(()=>{
  <p>선을 누르면 색과 꺾임을 바꿀 수 있습니다. 삭제는 Delete, 실행 취소는 Ctrl 또는 ⌘와 Z입니다. 예제를 선택하면 현재 작업대가 교체되며 실행 취소로 복원할 수 있습니다. 자동 조립과 자유 배선, 조립과 시퀀스의 회로는 각각 이 브라우저에 저장됩니다.</p>
  <p>저전압 직류 정상상태의 근사 계산입니다. 전선과 닫힌 접점은 각각 0.001 Ω, LED와 다이오드는 일정한 순방향 전압을 가정합니다. 총전류가 50 A를 넘으면 계산을 차단합니다. 릴레이는 같은 번호로 연동합니다. 타이머는 전원을 켠 시점부터 시간을 셉니다. D13과 센서는 가상의 절연 스위치입니다. 실제 배선이나 보호장치 설계에는 사용할 수 없습니다.</p></details></section>`
  const root=$('.manual'),plane=$('#plane')
+ if(uno){
+ $('.manual .barTop .line').innerHTML='<b class="modeTag">Uno R3</b><small>단자 선택 → 부품 연결 → 실행</small>'
+ $('#freeInspector').insertAdjacentHTML('beforebegin','<div id="unoPane"></div><div id="unoControl"></div>')
+ $('.manual details').insertAdjacentHTML('beforebegin','<details><summary>Uno 단자와 코드 사용법 · 지원 범위</summary><p>PC에서는 Ctrl + Enter로 실행합니다. 스케치는 단일 C++ 파일로 컴파일합니다. Arduino.h는 자동 포함되며 함수 원형은 필요한 경우 직접 선언하세요. 외부 라이브러리 설치와 실제 기기 업로드는 지원하지 않습니다.</p><p>D0~D13, A0~A5는 입출력으로 사용합니다. ~ 표시는 PWM입니다. 아날로그 입력은 배선하거나 핀 모니터에서 가상 전압을 선택하세요. 가상 입력은 100 Ω을 거쳐 연결되므로 실제 배선과 혼용하지 마세요. PWM은 짧은 구간의 평균 전압으로 근사합니다.</p><p>USB 전원 가정으로 5V, 3V3, IOREF, GND가 제공됩니다. 왼쪽 보조 전원과 GND가 공통입니다. VIN 모드는 공통 접지와 7~12 V 입력 유무를 확인하는 논리 모델입니다. 레귤레이터의 소비 전류와 발열은 계산하지 않습니다. RST를 GND에 연결하면 리셋을 유지합니다. AREF는 외부 기준 전압용입니다. SDA·SCL은 A4·A5, 주 ICSP는 D11~D13 및 전원·리셋과 연결됩니다. 별도 USB 칩, 전용 프로그래밍, 외부 I²C·SPI 장치와 통신 파형은 구현하지 않았습니다. D0·D1의 시리얼 데이터는 모니터로 송수신합니다.</p><p>컴파일러는 <a href="https://www.npmjs.com/package/@horang-corp/avr-gcc-wasm">AVR GCC WASM 0.2.0</a>, 실행기는 <a href="https://www.npmjs.com/package/avr8js">AVR8js 0.21.1</a>입니다. 파일은 처음에 npm과 jsDelivr에서 가져오고 코드는 브라우저 안에서 처리합니다. 실행 속도는 기기에 따라 달라집니다.</p></details>')
+ }
  root.onclick=e=>{
  const el=e.target.closest('[data-do]')
  if(el&&!el.disabled)return action(el.dataset.do)
@@ -1228,7 +1652,7 @@ const Bench=(()=>{
  }
  root.oninput=e=>{
  const el=e.target
- if(el.type!=='range')return
+ if(el.type!=='range'||el.id==='knob')return
  el.style.setProperty('--x',100*(el.value-el.min)/(el.max-el.min)+'%')
  if(el.dataset.prop==='bend'){
  const w=doc.w[wire],prev=w[2];w[2]=+el.value;draw(true);w[2]=prev
@@ -1244,7 +1668,7 @@ const Bench=(()=>{
  plane.onpointermove=e=>{
  if(!pointer)return
  const {i,px,py,x,y}=pointer,p=parts()[i]
- const nx=clamp(x+(e.clientX-px)/zoom,W),ny=clamp(y+(e.clientY-py)/zoom,H)
+ const nx=clamp(x+(e.clientX-px)/zoom,W),ny=clamp(y+(e.clientY-py)/zoom,uno?440:H)
  if(p.x===nx&&p.y===ny)return
  if(!pointer.moved){snapshot();pointer.moved=true}
  col=i;wire=-1;pending=null;p.x=nx;p.y=ny
@@ -1266,12 +1690,13 @@ const Bench=(()=>{
  const dots=[...plane.querySelectorAll('.jack')]
  let nearest=32/Math.max(zoom,.7)
  cable.target=null
- dots.forEach((el,i)=>{
+ dots.forEach((el,j)=>{
+ const i=+el.dataset.pin
  el.classList.remove('candidate')
  const [px,py]=pos(i),distance=Math.hypot(px-x,py-y)
  if(i!==cable.id&&distance<nearest){nearest=distance;cable.target=i}
  })
- if(cable.target!==null)dots[cable.target].classList.add('candidate')
+ if(cable.target!==null)plane.querySelector('[data-pin="'+cable.target+'"]').classList.add('candidate')
  const [u,v]=cable.target===null?[x,y]:pos(cable.target)
  $('#looseEnd')?.remove()
  plane.querySelector('.net').insertAdjacentHTML('beforeend','<path id="looseEnd" fill="none" stroke="#ffb15c" stroke-width="4" stroke-dasharray="8 6" d="M'+a+' '+b+' H'+u+' V'+v+'"/>')
@@ -1309,8 +1734,9 @@ const Bench=(()=>{
  document.addEventListener('keydown',keyboard)
  const onResize=()=>fit()
  window.addEventListener('resize',onResize)
- cleanup=()=>{window.removeEventListener('resize',onResize);document.removeEventListener('keydown',keyboard)}
+ cleanup=()=>{if(uno)Uno.halt();window.removeEventListener('resize',onResize);document.removeEventListener('keydown',keyboard)}
  paint();fit()
+ if(uno)Uno.mount(()=>{if(root.isConnected){signature='';draw()}},i=>{state.unoExample=i;doc=Uno.preset(i);past=[];future=[];reset();power=true;saveFree();paint();fit()},()=>{if(!power){power=true;paint()}},id=>{probe=false;connect(id);plane.scrollIntoView({block:'nearest'})})
  loop=setInterval(()=>{if(root.isConnected)draw()},180)
  }
  let cleanup=null
