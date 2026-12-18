@@ -1,0 +1,122 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>전기랩 · 전기 학습 실험실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#152234;font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}header{background:white;border-bottom:1px solid #dde4eb}nav,main,footer{width:min(1120px,92%);margin:auto}nav,.row,button,.badge{display:flex;align-items:center;gap:10px}nav{height:76px;gap:34px}button,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;font-weight:650}nav button{height:100%;color:#5a677a;border-bottom:3px solid transparent;padding-top:3px}nav button.active{color:#007d71;border-color:#00ad97}button:hover{color:#008876}svg{display:block}#logo{font-size:24px;letter-spacing:-.07em;margin-right:24px;color:#102339;font-weight:900;gap:7px}.right{margin-left:auto}main{padding:38px 0}h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-.055em}h2{font-size:22px}p,small,footer{color:#607085}p{margin:5px 0 24px}small,footer{font-size:14px}footer{padding:0 0 36px}a,.green{color:#007c70}.lab,.card,.panel{border-radius:21px;background:white;box-shadow:0 4px 18px #16284306;border:1px solid #e1e6ec}.lab{overflow:hidden;display:grid;grid-template-columns:1.84fr 1fr}.stage{position:relative;background-color:#101e32;background-image:radial-gradient(#42516a88 1px,transparent 1.2px);background-size:19px 19px;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px}.badge{font:600 12px monospace;letter-spacing:1px;color:#62eed4}.badge:before{content:'';width:7px;height:7px;background:currentColor;box-shadow:0 0 10px currentColor;border-radius:50%}.stage button{color:white;font-size:14px}.stage button:hover{color:#61efda}.circuit{width:100%;height:auto}.stage .row:last-child{color:#bbc9db;font-size:13px}.controls,.panel{padding:28px}.controls .row{justify-content:space-between}label{display:block;margin-top:22px;font-weight:bold}output{font:700 18px monospace;color:#007f73;background:#e6f8f4;padding:4px 10px;border-radius:7px}input{width:100%;margin:16px 0 3px;accent-color:#009d8a;cursor:pointer}input[type=range]{appearance:none;height:6px;border-radius:8px;background:linear-gradient(to right,#00aa94 var(--x),#e5eaf0 var(--x))}input::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:white;border:5px solid #00a890;box-shadow:0 2px 5px #0002}.result{margin-top:22px;background:#eef8f7;padding:15px 19px;border-radius:13px;color:#12665f}.result strong{font-size:28px}.result div+div{border-top:1px solid #cfe6e4;padding-top:9px;margin-top:8px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}.card{padding:23px;text-align:left;gap:16px}.card:hover{border-color:#00ad97;transform:translateY(-2px)}.card small{display:block;font-weight:400;margin-top:4px}.icon{background:#dff8f2;color:#008f7c;border-radius:14px;padding:13px}.card:nth-child(3n+2) .icon{background:#e9eeff;color:#4969db}.card:nth-child(3n) .icon{background:#fff0de;color:#d27812}.section{margin-top:31px}.btn,select{background:#edf1f6;padding:10px 16px;border-radius:10px;font-size:15px}.primary{background:#007f72;color:white}.primary:hover{background:#00665b;color:white}.wrap{flex-wrap:wrap}.panel{max-width:820px;margin:20px auto}.panel h2{margin:18px 0}.panel p{line-height:1.9;color:#384959}.option,textarea{width:100%;padding:15px;border-radius:12px;border:1px solid #dbe2ec;margin:10px 0;text-align:left}.ok,.tip{background:#e6f9f4;color:#056a60}.bad{background:#ffebe8;color:#ac3522}.tip{padding:18px;border-radius:12px;margin:16px 0}textarea{cursor:text;font-weight:400;resize:vertical}summary{cursor:pointer;font-weight:700}details{margin:18px 0}button:disabled{cursor:default;color:inherit}.flow{animation:move 1s linear infinite}@keyframes move{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+@media(max-width:900px){nav{gap:16px;font-size:14px}#logo{margin:0}.lab{grid-template-columns:1.45fr 1fr}.card{padding:15px;gap:9px}.icon{padding:8px}.controls,.stage{padding:20px}}
+@media(max-width:740px){nav{height:auto;flex-wrap:wrap;justify-content:space-between;gap:0}nav button{height:46px}#logo{height:58px;width:60%;font-size:21px}nav .right{order:-1}#logo{order:-2}.lab,.cards{grid-template-columns:1fr}.stage{padding:16px 12px}.cards{gap:10px}h1{font-size:27px}main{padding:22px 0}p{font-size:15px;margin-bottom:16px}.stage .row:last-child{font-size:11px}.panel{padding:18px}.controls{padding:18px 21px}label{margin-top:12px}.result{margin-top:12px}.section{margin-top:23px}.stage button{font-size:13px}.btn{padding:9px 11px}.circuit{margin:12px 0}}
+</style>
+<header><nav></nav></header><main></main><footer>학습용 시뮬레이션입니다. 실제 전기 작업은 자격을 갖춘 전문가의 지도와 현장 안전 절차가 필요합니다.<br>학습 기록은 이 브라우저에 저장됩니다.　<a href="https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=7780" target="_blank" rel="noopener">Q-Net 전기기능사 안내 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),names=['회로 실험실','개념 학습','전기기능사','기술직 면접','학습 기록'],subjects=['전기이론','전기기기','전기설비']
+const paths=['M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15','M8 5H4v17h16V5h-4M8 3h8v5H8zM8 14l3 3 5-6','M21 12a9 9 0 1 0-16 6l-1 4 5-2a9 9 0 0 0 12-8M8 10h8m-8 4h5','M4 20v-6m7 6V4m7 16V9','M3 10a9 9 0 1 1 2 8M3 4v6h6','M9 5l7 7-7 7']
+function icon(i,w=20){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+let state={read:{},answers:{},notes:{},done:{}},timer
+try{Object.assign(state,JSON.parse(localStorage.voltlab||'{}'))}catch{}
+function save(){try{localStorage.voltlab=JSON.stringify(state)}catch{$('footer').textContent='저장이 차단되어 이번 화면에서만 기록됩니다.'}}
+function page(n,title=names[n],sub=''){
+clearInterval(timer);scrollTo(0,0)
+$('nav').innerHTML='<button id="logo" onclick="home()"><svg width="34" height="36" viewBox="0 0 34 36"><rect y="1" width="34" height="34" rx="11" fill="#00ac94"/><path fill="white" d="M20 4 7 20h9l-2 12 13-17h-9z"/></svg>전기랩</button>'+names.map((s,i)=>'<button class="'+(i===n?'active ':'')+(i===4?'right':'')+'" onclick="go('+i+')">'+(i===4?icon(i):'')+s+'</button>').join('')
+main.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>'}
+function go(i){[home,()=>list(1),()=>quiz(all),()=>list(3),records][i]()}
+function card(i,t,s,action){return '<button class="card" onclick="'+action+'"><span class="icon">'+icon(i,26)+'</span><span>'+t+'<small>'+s+'</small></span><span class="right">'+icon(6,16)+'</span></button>'}
+let power=true
+function home(){
+page(0,'옴의 법칙 실험실','전압과 저항을 조절하며 전류와 전구 밝기가 어떻게 달라지는지 확인해 보세요.')
+main.innerHTML+=`<section class="lab"><div class="stage"><div class="row"><span class="badge" id="live">LIVE</span><button class="right" onclick="power=!power;calc()">전원 <span style="color:#62eed4" id="switch"></span></button></div>
+<svg class="circuit" viewBox="0 0 640 310" role="img" aria-label="왼쪽 직류 전원에서 오른쪽 저항 전구로 흐르는 전류">
+<defs>
+<linearGradient id="metal"><stop stop-color="#435574"/><stop offset=".28" stop-color="#eff8ff"/><stop offset=".62" stop-color="#93a3b8"/><stop offset="1" stop-color="#34425a"/></linearGradient>
+<linearGradient id="body"><stop stop-color="#17263e"/><stop offset=".3" stop-color="#455875"/><stop offset=".8" stop-color="#1a2c45"/><stop offset="1" stop-color="#0b1425"/></linearGradient>
+<linearGradient id="cap"><stop stop-color="#008678"/><stop offset=".3" stop-color="#72ffe1"/><stop offset="1" stop-color="#009681"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fffac0"/><stop offset=".32" stop-color="#ffc53e" stop-opacity=".72"/><stop offset="1" stop-color="#ff9d00" stop-opacity="0"/></radialGradient>
+<path id="wire" d="M124 93V57Q124 35 146 35H456Q478 35 478 57V266Q478 280 460 280H144Q124 280 124 260V222"/>
+</defs>
+<use href="#wire" stroke="#38536a" stroke-width="7" fill="none"/><use href="#wire" class="flow" stroke="#51ffdd" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 31" fill="none"/>
+<path d="M288 27l12 8-12 8M300 272l-12 8 12 8" stroke="#72ffe0" stroke-width="3" fill="none" id="arrows"/>
+<g transform="translate(87 84)"><rect x="24" width="26" height="17" rx="5" fill="url(#metal)"/><rect y="10" width="74" height="138" rx="11" fill="url(#body)" stroke="#879fbb"/><path d="M0 48V21q0-11 11-11h52q11 0 11 11v27" fill="url(#cap)"/><path d="M30 29h14m-7-7v14" stroke="#133348" stroke-width="4"/><path d="M40 58 21 92h14l-4 23 23-37H39z" fill="#63ffe1"/><path d="M30 130h14" stroke="white" stroke-width="4"/></g>
+<rect x="470" y="67" width="16" height="160" fill="#122035"/>
+<circle id="halo" cx="478" cy="126" r="126" fill="url(#light)"/>
+<path id="glass" d="M452 191C452 172 422 160 422 123a56 56 0 1 1 112 0C534 160 504 172 504 191Z" fill="#ffdf77" stroke="#fff4bf" stroke-width="3"/>
+<path d="M437 117q2-22 24-32" stroke="white" opacity=".68" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M468 193l-7-59 9 10 8-11 8 11 9-10-7 59" stroke="#fff" stroke-width="4" fill="none" id="filament"/>
+<rect x="451" y="187" width="54" height="37" rx="7" fill="url(#metal)"/><path stroke="#38445b" stroke-width="4" d="M451 198l54-4m-54 14 54-4m-54 14 54-4"/><path d="M461 224h34l-8 10h-18" fill="#91a4be"/>
+<g text-anchor="middle" fill="#e6f1ff" font-size="20" font-weight="bold"><text x="45" y="167" id="volts"/><text x="586" y="167" id="ohms"/><text x="298" y="149" fill="#92b0c4" font-size="16">전류 I</text><text x="298" y="185" fill="#67ffdf" font-size="30" id="amps"/></g></svg>
+<div class="row"><span style="color:#65f4d6">●　전류 흐름</span><span class="right">직류 · 고정 저항 전구 모델</span></div></div>
+<div class="controls"><div class="row"><h2>실험 설정</h2><button onclick="home()" style="font-size:14px;color:#64748b">${icon(5,16)} 초기화</button></div>
+${[['전압 V','v',24,12,'V'],['저항 R','r',30,6,'Ω']].map(([t,id,max,x,u])=>`<label><span class="row">${t}<output id="${id}o"></output></span><input type="range" id="${id}" min="1" max="${max}" value="${x}" oninput="calc()"><small class="row"><span>1 ${u}</span>${max} ${u}</small></label>`).join('')}
+<div class="result"><div class="row">전류 <strong id="current"></strong></div><div class="row">소비 전력 <b id="watts"></b></div></div><div style="text-align:center;margin-top:14px;font-weight:bold" id="formula"></div></div></section>
+<h2 class="section">학습 바로가기</h2><div class="cards">${[1,2,3].map(i=>card(i,names[i],['','핵심 개념과 예시','필기 문제와 해설','예상 질문과 답변 연습'][i],'go('+i+')')).join('')}</div>
+<details class="panel"><summary>실험 미션 · 저항을 두 배로 늘리면 어떻게 될까요?</summary><p>초기화 후 전압은 12 V로 두고 저항만 6 Ω에서 12 Ω으로 바꿔 보세요. 전류는 2 A에서 1 A로, 전력은 24 W에서 12 W로 줄어요. 이제 저항을 그대로 두고 전압을 24 V로 올리면 전류는 2 A로 돌아오지만 전력은 48 W가 됩니다. 전력은 전압과 전류의 곱이기 때문이에요.</p><small>점의 속도와 빛은 상대적인 변화만 보여 줍니다. 실제 백열전구는 온도에 따라 저항이 달라집니다.</small></details>`
+power=true;calc()}
+function calc(){
+const v=+$('#v').value,r=+$('#r').value,i=power?v/r:0,w=v*i,f=n=>+n.toFixed(2)
+for(let id of ['v','r']){let e=$('#'+id);e.style.setProperty('--x',100*(e.value-1)/(e.max-1)+'%')}
+$('#volts').textContent=$('#vo').textContent=v+' V';$('#ohms').textContent=$('#ro').textContent=r+' Ω'
+$('#current').textContent=$('#amps').textContent=f(i)+' A';$('#watts').textContent=f(w)+' W'
+$('#formula').textContent=power?'I = V ÷ R = '+v+' ÷ '+r+' ≈ '+f(i)+' A':'전원 꺼짐 · 전류가 흐르지 않아요'
+$('.flow').style.animationDuration=1/(.25+Math.sqrt(i))+'s'
+for(let s of ['.flow','#arrows'])$(s).style.opacity=+power
+$('#halo').style.opacity=w?Math.log1p(w)/5:0;$('#glass').style.fillOpacity=w?Math.min(.85,Math.log1p(w)/6):.05
+$('#filament').style.opacity=power?1:.25;$('#switch').textContent=power?'● ON':'○ OFF';$('#live').textContent=power?'LIVE':'OFF'}
+</script>
+<script>
+const lessons=`옴의 법칙|전압은 전하를 움직이게 하는 전위차, 전류는 초당 지나가는 전하량입니다. 저항은 전류의 흐름을 방해하는 정도예요. 같은 수압이라도 관이 좁으면 물이 덜 흐르는 것과 비슷합니다.|I = V ÷ R|전압 12 V를 4 Ω에 걸면 전류는 3 A입니다. 같은 저항에 6 V를 걸면 1.5 A로 줄어요.|24 V 전원에 8 Ω 저항을 연결했다. 전류는?|3 A,16 A,192 A,0.33 A|24 ÷ 8 = 3 A입니다. 곱하면 전류가 나오지 않습니다.|접촉 저항이 커지면 왜 단자가 뜨거워지나요?|부하 전류가 비슷하게 유지되면 접점의 손실은 I²R에 따라 커집니다. 열이 좁은 곳에 집중돼 절연이 손상될 수 있어 이상 발열을 보고하고 안전한 점검을 요청하겠습니다.
+직렬과 병렬|직렬은 전류가 지나는 길이 하나라 전류가 같아요. 병렬은 두 끝을 각각 같은 지점에 연결해 전압이 같습니다. 병렬 경로가 늘면 전류가 더 쉽게 흐릅니다.|직렬 R₁ + R₂ · 병렬 R₁R₂ ÷ (R₁ + R₂)|6 Ω 두 개는 직렬이면 12 Ω, 병렬이면 3 Ω입니다.|6 Ω과 3 Ω의 병렬 합성 저항은?|2 Ω,9 Ω,3 Ω,18 Ω|6 × 3 ÷ (6 + 3) = 2 Ω입니다. 병렬 합성 저항은 가장 작은 양의 저항보다 작아요.|가정용 콘센트는 왜 병렬로 연결하나요?|각 기기에 같은 공급 전압을 걸고 독립적으로 켜고 끌 수 있습니다. 다만 여러 기기를 함께 쓰면 전체 전류가 증가해 회로 허용 전류를 넘을 수 있습니다.
+전력과 전력량|전력은 에너지를 쓰는 빠르기이고 전력량은 일정 시간 동안 쓴 에너지입니다. 수도꼭지의 분당 유량과 물통에 모인 물의 양처럼 구분하세요.|직류 P = VI · E = Pt|500 W 히터를 2시간 사용하면 0.5 kW × 2 h = 1 kWh입니다.|2 kW 기기를 일정 출력으로 30분 사용한 전력량은?|1 kWh,60 kWh,4 kWh,0.5 kWh|30분은 0.5시간입니다. 2 × 0.5 = 1 kWh입니다.|전력과 전력량을 현장 사례로 설명해 주세요.|전력은 순간적인 설비 부하를 나타내고 전력량은 누적 사용량입니다. 1 kW 조명을 3시간 켜면 3 kWh를 사용하므로 점등 시간도 에너지 관리에 중요합니다.
+교류와 주파수|직류는 방향이 일정하고 교류는 방향이 주기적으로 바뀝니다. 주파수는 1초 동안 반복하는 횟수이고 주기는 한 번 반복하는 데 걸리는 시간이에요.|T = 1 ÷ f|60 Hz는 초당 60번의 주기를 뜻해요. 한 주기는 약 16.7 ms입니다.|50 Hz 교류의 주기는?|20 ms,50 ms,5 ms,2 ms|1 ÷ 50 = 0.02초입니다. 1초는 1,000 ms입니다.|220 V 정현파 교류의 순간 전압은 항상 220 V인가요?|220 V는 실효값입니다. 같은 저항에서 같은 평균 발열 효과를 내는 직류 전압에 해당합니다. 정현파라면 최댓값은 실효값의 √2배인 약 311 V입니다.
+변압기|1차 코일에 흐르는 교류가 철심에 변하는 자기장을 만듭니다. 그 변화가 2차 코일에 전압을 유도해요. 더 많이 감은 쪽에 더 큰 전압이 생깁니다.|이상 변압기 V₁/V₂ = N₁/N₂|1차 1,000회, 2차 100회라면 220 V가 22 V로 낮아져요.|이상 변압기 권수비가 1차 대 2차 5 대 1일 때 1차 200 V에 대한 2차 전압은?|40 V,1000 V,195 V,5 V|2차 권수가 1차의 1/5이므로 200 ÷ 5 = 40 V입니다.|일반 교류 변압기에 일정한 직류를 쓰면 왜 위험한가요?|정상 상태에서 자속 변화가 없어 2차에 지속적인 유도 전압이 생기지 않습니다. 1차에는 권선 저항에 의해 주로 제한되는 큰 전류가 흘러 과열될 수 있습니다.
+유도 전동기|고정자가 만드는 회전 자기장이 회전자에 전류를 유도해 토크를 만듭니다. 전동 운전에서는 회전자가 자기장보다 조금 느려야 유도 작용이 유지돼요.|동기 속도 Nₛ = 120f ÷ 극수|60 Hz, 4극이면 1,800 rpm입니다. 실제 속도가 1,746 rpm이면 슬립은 (1800−1746)/1800 = 3%입니다.|60 Hz, 6극 전동기의 동기 속도는?|1200 rpm,1800 rpm,3600 rpm,600 rpm|120 × 60 ÷ 6 = 1,200 rpm입니다. 실제 회전자 속도와 구분하세요.|전동기 과열 경보가 반복되면 어떻게 하겠습니까?|현장 절차에 따라 안전을 확보하고 운전 기록과 경보를 확인하겠습니다. 과부하, 결상, 냉각 불량, 베어링 이상을 후보로 두고 담당자와 원인을 확인한 뒤 재가동 승인을 받겠습니다.
+발전기와 전자기 유도|코일을 지나는 자속이 변하면 전압이 생깁니다. 자석을 코일 앞에 가만히 두는 것보다 움직일 때 전압이 유도되는 이유예요.|평균 유도 기전력의 크기 = N × 절댓값(ΔΦ) ÷ Δt|100회 감은 코일에서 각 턴을 지나는 자속이 0.1초 동안 0.02 Wb 변하면 평균 20 V입니다.|50회 코일의 각 턴을 지나는 자속이 0.5초에 0.1 Wb 증가했다. 평균 유도 기전력 크기는?|10 V,5 V,25 V,100 V|50 × 0.1 ÷ 0.5 = 10 V입니다.|발전기와 전동기의 차이를 설명해 주세요.|발전기는 기계 에너지를 전기 에너지로, 전동기는 전기 에너지를 기계 에너지로 바꿉니다. 발전기는 자속 변화에 의한 유도 전압, 전동기는 전류와 자기장의 상호작용으로 생기는 토크가 핵심입니다.
+효율과 손실|기기에 들어간 에너지 중 일부는 열과 마찰 등으로 빠집니다. 같은 시간 동안 유용한 출력과 입력을 비교한 비율이 효율이에요.|효율 = 출력 ÷ 입력 × 100%|입력 10 kW 중 손실이 1 kW면 출력은 9 kW, 효율은 90%입니다.|입력 5 kW, 출력 4 kW인 전동기의 효율은?|80%,125%,20%,90%|4 ÷ 5 × 100 = 80%입니다. 20%는 손실 비율이에요.|변압기의 동손과 철손은 어떻게 다른가요?|동손은 권선 저항에서 생겨 전류의 제곱에 비례합니다. 철손은 철심의 히스테리시스와 와전류에 의한 손실로, 전압과 주파수가 일정하면 무부하에서도 발생합니다.
+차단기와 과전류|과부하는 정상 경로에 허용치보다 큰 전류가 흐르는 상태입니다. 단락은 전위가 다른 두 점이 낮은 임피던스로 연결돼 큰 전류가 흐를 수 있는 고장이에요.|과전류 보호 · 과부하와 단락|한 회로에서 난방 기구 여러 대를 동시에 사용해 전류가 과도해지는 것은 과부하의 예입니다.|정상 경로에서 부하 증가로 허용 전류를 초과한 상태는?|과부하,단선,정전,역률 개선|부하 증가로 생긴 과전류입니다. 단락은 의도하지 않은 낮은 임피던스 경로가 생긴 경우입니다.|차단기가 반복해서 동작하면 어떻게 하겠습니까?|반복 투입하지 않고 위험 구역을 통제한 뒤 담당자에게 보고하겠습니다. 보호장치 종류와 동작 기록, 최근 부하 변화를 확인하고 정전 안전 절차에 따른 원인 점검과 승인 후 복구하겠습니다.
+누전과 접지|누전은 의도한 회로 밖으로 전류가 새는 현상입니다. 보호 접지는 노출 금속 부분의 위험한 접촉 전압을 줄이고 고장 시 보호장치의 동작을 돕습니다.|잔류 전류 · 들어온 전류와 돌아간 전류의 불균형|단상 2선식에서 같은 위상의 전류 크기가 5 A와 4.98 A라면 차이는 20 mA입니다.|단상 2선식 누전차단기가 누전을 판단하는 핵심 신호는?|두 선 전류의 불균형,전원 주파수,기기 온도,조명 밝기|정상 상태에서는 두 선을 통과하는 전류의 벡터 합이 0에 가깝습니다. 다른 경로로 새면 차이가 생깁니다.|접지가 되어 있으면 누전차단기가 필요 없나요?|두 보호 수단은 역할이 다릅니다. 접지는 고장 전류 경로와 접촉 전압 관리에 기여하고 누전차단기는 잔류 전류를 감지해 차단합니다. 설비에 적용되는 기준에 맞춰 함께 검토해야 합니다.
+전선과 발열|같은 재질과 온도에서 전선이 길면 저항이 커지고 굵으면 작아집니다. 전류가 같을 때 저항이 크면 발열과 전압 강하도 커져요.|R = ρL ÷ A|길이를 두 배로 하고 단면적도 두 배로 하면 저항은 그대로입니다.|같은 재질·온도·길이에서 단면적만 2배가 되면 저항은?|절반,2배,4배,동일|저항은 단면적에 반비례합니다. 지름과 단면적을 혼동하지 마세요.|케이블 굵기를 선정할 때 무엇을 고려하나요?|설계 전류와 허용 전류, 전압 강하, 단락 시 열적 내량을 검토합니다. 주위 온도와 집합 포설 조건, 보호장치와의 협조도 적용 기준에 따라 확인합니다.
+정전 작업과 안전|스위치 표시만으로 무전압을 보장할 수 없습니다. 다른 전원에서 역송되거나 축전기에 에너지가 남을 수 있어요. 작업은 승인된 절차와 자격을 갖춘 담당자가 수행해야 합니다.|전원 격리 · 재투입 방지 · 무전압 확인|설비 정비 중 다른 사람이 전원을 넣지 못하도록 잠금과 표지를 사용합니다. 표지만으로 무전압이 확인되지는 않습니다.|정전 작업 시 잠금과 표지의 주된 목적은?|의도치 않은 재투입 방지,역률 개선,전압 상승,전력량 측정|다른 사람이 정비 중인 설비에 에너지를 다시 공급하지 못하도록 관리합니다.|선임이 급하니 안전 확인을 생략하자고 하면요?|작업을 멈추고 감전과 재투입 위험을 설명하겠습니다. 책임자와 작업 허가, 모든 에너지원 격리, 잠금·표지, 잔류 에너지 처리와 무전압 확인 등 현장 절차의 이행을 확인한 뒤 진행하겠습니다.`.split('\n').map(x=>x.split('|'))
+const ids=lessons.map((_,i)=>i),subject=i=>subjects[Math.floor(i/4)]
+function list(n){
+page(n,names[n],n===1?'생활 속 예시로 이해하고 문제와 면접으로 이어 가세요.':'질문을 선택하고 60초 동안 내 말로 답해 보세요.')
+subjects.forEach(s=>main.innerHTML+='<h2 class="section">'+s+'</h2><div class="cards">'+ids.filter(i=>subject(i)===s).map(i=>card(n,n===1?lessons[i][0]:lessons[i][7],(n===1?state.read:state.done)[i]?'✓ 완료':n===1?'개념 익히기':lessons[i][0],(n===1?'learn':'talk')+'('+i+')')).join('')+'</div>')}
+function btn(t,a,c='btn'){return '<button class="'+c+'" onclick="'+a+'">'+t+'</button>'}
+function learn(i){
+let [t,b,f,e]=lessons[i];page(1,t,subject(i))
+main.innerHTML+=`<article class="panel">${btn('‹  개념 목록','list(1)')}<h2>쉽게 이해하기</h2><p>${b}</p><div class="tip"><b>${f}</b></div><h2>예를 들어 볼까요?</h2><p>${e}</p><div class="row wrap">${btn(state.read[i]?'✓ 학습 완료':'학습 완료하기','state.read['+i+']=true;save();learn('+i+')','btn primary')+btn('확인 문제','quiz(['+i+'])')+btn('면접 연습','talk('+i+')')+(i<11?btn('다음 개념 →','learn('+(i+1)+')'):'')}</div></article>`}
+function talk(i){
+let l=lessons[i];page(3,'기술직 면접',subject(i)+'  /  '+l[0])
+main.innerHTML+=`<article class="panel">${btn('‹ 질문 목록','list(3)')}<h2>${l[7]}</h2><div class="row">${btn('60초 시작','count(this)')}<b class="green" id="clock">01:00</b></div><textarea rows="5" aria-label="내 답변" placeholder="핵심 결론, 이유, 현장 사례 순으로 정리해 보세요." oninput="state.notes[${i}]=this.value;save()"></textarea><details><summary>예시 답변과 비교하기</summary><div class="tip">${l[8]}</div><small>핵심 원리를 정확히 설명했나요? 구체적인 예나 안전상의 근거를 덧붙였나요?</small></details><div class="row wrap">${btn(state.done[i]?'✓ 연습 완료':'연습 완료하기','state.done['+i+']=true;save();talk('+i+')','btn primary')+btn('관련 개념','learn('+i+')')+btn('다음 질문 →','talk('+((i+1)%12)+')')}</div></article>`
+$('textarea').value=state.notes[i]||''}
+function count(b){clearInterval(timer);let end=Date.now()+60000;b.textContent='다시 시작';$('#clock').textContent='01:00';timer=setInterval(()=>{let x=Math.ceil((end-Date.now())/1000);if(x<=0){clearInterval(timer);$('#clock').textContent='시간 종료'}else if(x<60)$('#clock').textContent='00:'+String(x).padStart(2,'0')},200)}
+const extra=`저항 5 Ω에 3 A가 흐른다. 양단 전압은?|15 V,8 V,2 V,0.6 V|V = IR에 대입하면 3 × 5 = 15 V입니다.
+4 Ω과 8 Ω을 직렬로 연결해 24 V를 걸었다. 8 Ω 양단의 전압은?|16 V,8 V,12 V,24 V|전체 전류는 24 ÷ 12 = 2 A이고 8 Ω에는 2 × 8 = 16 V가 걸립니다.
+10 Ω 저항에 2 A가 흐를 때 소비 전력은?|40 W,20 W,5 W,100 W|P = I²R이므로 2² × 10 = 40 W입니다.
+최댓값이 100√2 V인 정현파의 실효값은?|100 V,50 V,200 V,141 V|정현파 실효값은 최댓값을 √2로 나눈 값입니다.
+이상 변압기에서 2차 전압이 1차의 2배일 때 부하 운전 중 2차 전류는 1차의 몇 배인가?|0.5배,2배,4배,1배|손실이 없는 모델에서는 전압과 전류 크기의 곱이 양쪽에서 같으므로 전류비는 전압비의 역수입니다.
+동기 속도 1800 rpm, 회전자 속도 1710 rpm일 때 슬립은?|5%,10%,95%,90%|(1800 − 1710) ÷ 1800 × 100 = 5%입니다.
+동일한 자속 변화량에서 변화 시간만 절반이 되면 평균 유도 기전력의 크기는?|2배,절반,4배,일정|같은 변화를 절반의 시간에 만들면 변화율은 2배가 됩니다.
+권선 저항이 일정할 때 전류가 3배가 되면 동손은?|9배,3배,6배,1배|동손은 I²R이므로 3의 제곱인 9배입니다.
+절연 손상으로 두 전원선이 낮은 저항으로 직접 연결된 고장은?|단락,단선,정상 부하,전압 조정|의도하지 않은 낮은 저항 경로에 큰 전류가 흐를 수 있습니다.
+단상 2선식에서 같은 위상 기준으로 나간 전류 2 A와 돌아온 전류 1.97 A의 차이는?|30 mA,3 mA,300 mA,0.03 mA|0.03 A에 1000을 곱하면 30 mA입니다.
+같은 재질·온도·단면적의 전선 길이가 3배가 되면 저항은?|3배,1/3배,9배,일정|저항은 길이에 비례하므로 3배입니다.
+전원을 분리해도 축전기에서 주의해야 하는 것은?|잔류 전하,주파수 상승,극수 증가,회전 속도|전기장을 통해 저장된 에너지로 인해 위험 전압이 남을 수 있어 담당자가 안전 절차에 따라 확인해야 합니다.`.split('\n').map(x=>x.split('|'))
+const all=ids.concat(ids.map(x=>x+12)),wrong=()=>all.filter(x=>state.answers[x]===false)
+let queue,pos,score
+function quiz(arr){queue=arr.slice();pos=score=0;question()}
+function question(){
+page(2,'전기기능사 필기','직접 만든 연습문제 24개입니다. 공식 기출문제와 구분해 주세요.')
+main.innerHTML+='<div class="row wrap">'+['전체',...subjects,'오답 노트 ('+wrong().length+')'].map((t,i)=>btn(t,['quiz(all)','quiz(all.filter(x=>x%12<4))','quiz(all.filter(x=>Math.floor(x%12/4)===1))','quiz(all.filter(x=>x%12>=8))','quiz(wrong())'][i])).join('')+'</div><article class="panel"></article>'
+let box=$('.panel')
+if(pos>=queue.length){box.innerHTML='<h2>'+(pos?pos+'문제 중 '+score+'문제 정답':'현재 오답이 없어요.')+'</h2>'+btn('전체 다시 풀기','quiz(all)','btn primary');return}
+let k=queue[pos],i=k%12,[q,opts,why]=k<12?lessons[i].slice(4):extra[i],choices=opts.split(','),order=[0,1,2,3]
+for(let j=3;j;j--){let b=Math.floor(Math.random()*(j+1));[order[b],order[j]]=[order[j],order[b]]}
+box.innerHTML='<b class="green">'+subject(i)+'　'+(pos+1)+' / '+queue.length+'</b><h2>'+q+'</h2>'+order.map((x,j)=>'<button class="option">'+('①②③④'[j])+'　'+choices[x]+'</button>').join('')+'<div id="feedback" aria-live="polite"></div>'
+let buttons=box.querySelectorAll('.option')
+buttons.forEach((b,j)=>b.onclick=()=>{
+let ok=order[j]===0;score+=+ok;state.answers[k]=ok;save()
+buttons.forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'bad');buttons[order.indexOf(0)].classList.add('ok')
+$('#feedback').innerHTML='<div class="tip"><b>'+(ok?'정답입니다!':'다시 확인해 보세요. 정답은 '+choices[0])+'</b><br>'+why+'</div><div class="row wrap">'+btn('관련 개념','learn('+i+')')+btn(pos+1===queue.length?'결과 보기':'다음 문제 →','pos++;question()','btn primary')+'</div>'
+$('#feedback').scrollIntoView({block:'nearest'})})}
+function records(){
+page(4,'학습 기록','문제별로 가장 최근에 푼 결과를 반영합니다.')
+const count=o=>Object.values(o).filter(Boolean).length
+main.innerHTML+='<div class="cards">'+card(1,'개념 '+count(state.read)+' / 12','학습 완료','list(1)')+card(2,'정답 '+count(state.answers)+' / 24','오답 '+wrong().length+'개 다시 풀기','quiz(wrong())')+card(3,'면접 '+count(state.done)+' / 12','연습 완료','list(3)')+'</div><h2 class="section">과목별 복습</h2>'
+subjects.forEach(s=>main.innerHTML+='<article class="panel"><h2>'+s+'</h2>'+ids.filter(i=>subject(i)===s).map(i=>'<div class="row wrap" style="border-top:1px solid #eee;padding:12px 0">'+btn(lessons[i][0],'learn('+i+')','green')+'<small>'+(state.read[i]?'✓':'미완료')+'</small><span class="right"></span>'+btn('정답 '+[i,i+12].filter(x=>state.answers[x]).length+'/2','quiz(['+i+','+(i+12)+'])')+btn(state.notes[i]?'내 답변':'면접','talk('+i+')')+'</div>').join('')+'</article>')}
+home()
+</script></html>
