@@ -180,7 +180,7 @@ let [t,b,f,e]=lessons[i];page(1,t,subject(i))
 main.innerHTML+=`<article class="panel">${btn('‹  개념 목록','list(1)')}<h2>쉽게 이해하기</h2><p>${b}</p><div class="tip"><b>${f}</b></div><h2>예를 들어 볼까요?</h2><p>${e}</p>${example(i)}<div class="row wrap">${i<2?btn('직접 실험하기',i?'build()':'home(true)'):''}${btn(state.read[i]?'✓ 학습 완료':'학습 완료하기','state.read['+i+']=true;award(\'read'+i+'\',20);learn('+i+')','btn primary')+btn('확인 문제','quiz(['+i+'])')+btn('면접 연습','talk('+i+')')+(i<11?btn('다음 개념 →','learn('+(i+1)+')'):'')}</div></article>`}
 function talk(i){
 let l=lessons[i];page(3,'기술직 면접',subject(i)+'  /  '+l[0])
-main.innerHTML+=`<article class="panel">${btn('‹ 질문 목록','list(3)')}<h2>${l[7]}</h2><div class="row">${btn('60초 시작','count(this)')}<b class="green" id="clock">01:00</b><small class="right" id="length"></small></div><textarea maxlength="1200" rows="5" aria-label="내 답변" placeholder="핵심 결론, 이유, 현장 사례 순으로 정리해 보세요." oninput="talkCount(this);document.getElementById('report').textContent='';state.notes[${i}]=this.value;save()"></textarea>${btn('AI 피드백과 꼬리질문','coach('+i+')','btn primary')}<small>실행하면 답변이 전기랩 서버에서 처리됩니다. 개인정보는 제외하세요. 긴 답변은 앞 128토큰만 비교합니다.</small><div id="report" aria-live="polite"></div><details><summary>예시 답변과 비교하기</summary><div class="tip">${l[8]}</div><small>핵심 원리를 정확히 설명했나요? 구체적인 예나 안전상의 근거를 덧붙였나요?</small></details><div class="row wrap">${btn(state.done[i]?'✓ 연습 완료':'연습 완료하기','state.done['+i+']=true;award(\'done'+i+'\',20);talk('+i+')','btn primary')+btn('관련 개념','learn('+i+')')+btn('다음 질문 →','talk('+((i+1)%12)+')')}</div></article>`
+main.innerHTML+=`<article class="panel">${btn('‹ 질문 목록','list(3)')}<h2>${l[7]}</h2><div class="row">${btn('60초 시작','count(this)')}<b class="green" id="clock">01:00</b><small class="right" id="length"></small></div><textarea maxlength="1200" rows="5" aria-label="내 답변" placeholder="핵심 결론, 이유, 현장 사례 순으로 정리해 보세요." oninput="talkCount(this);document.getElementById('report').textContent='';state.notes[${i}]=this.value;save()"></textarea>${btn('AI 피드백과 꼬리질문','coach('+i+')','btn primary')}<small>답변은 이 기기에서만 분석합니다. 첫 실행 시 외부에서 약 150 MB를 내려받으므로 Wi-Fi를 권장합니다. 브라우저가 캐시를 지우면 다시 다운로드합니다.</small><div id="report" aria-live="polite"></div><details><summary>예시 답변과 비교하기</summary><div class="tip">${l[8]}</div><small>핵심 원리를 정확히 설명했나요? 구체적인 예나 안전상의 근거를 덧붙였나요?</small></details><div class="row wrap">${btn(state.done[i]?'✓ 연습 완료':'연습 완료하기','state.done['+i+']=true;award(\'done'+i+'\',20);talk('+i+')','btn primary')+btn('관련 개념','learn('+i+')')+btn('다음 질문 →','talk('+((i+1)%12)+')')}</div></article>`
 $('textarea').value=state.notes[i]||'';talkCount($('textarea'));$('#clock').previousElementSibling.id='countButton'}
 function count(b){clearInterval(timer);let end=Date.now()+60000;b.textContent='다시 시작';$('#clock').textContent='01:00';timer=setInterval(()=>{let x=Math.ceil((end-Date.now())/1000);if(x<=0){clearInterval(timer);$('#clock').textContent='시간 종료'}else if(x<60)$('#clock').textContent='00:'+String(x).padStart(2,'0')},200)}
 const extra=`저항 5 Ω에 3 A가 흐른다. 양단 전압은?|15 V,8 V,2 V,0.6 V|V = IR에 대입하면 3 × 5 = 15 V입니다.
@@ -409,18 +409,38 @@ const criteria=`접촉 저항 증가와 전류 제곱에 따른 발열|절연 �
 접지로 접촉 전압과 고장 전류 관리|누전차단기는 잔류 전류를 감지하여 차단|접지가 접촉 전압에 어떤 영향을 주나요?|누전차단기는 무엇을 감지하나요?
 허용 전류와 전압 강하 및 단락 내량|주위 온도와 집합 포설 조건|배선이 길면 어떤 항목이 중요해지나요?|여러 케이블을 묶어 설치하면 무엇을 검토하나요?
 작업 중지와 위험 보고|잠금 표지와 잔류 에너지 및 무전압 확인|일정이 촉박해도 어떻게 위험을 전달할까요?|차단기 표시만으로 안전을 판단할 수 없는 이유는요?`.split('\n').map(x=>x.split('|'))
+let encoder,loading
+async function compareLocal(texts,out){
+ if(!encoder){
+ out.textContent='기기에서 AI를 준비하고 있어요. 처음에는 약 150 MB를 내려받습니다.'
+ if(!loading)loading=(async()=>{
+ const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2')
+ env.allowLocalModels=false
+ env.backends.onnx.wasm.numThreads=1
+ return pipeline('feature-extraction','Xenova/paraphrase-multilingual-MiniLM-L12-v2',{
+ quantized:true,progress_callback:p=>{
+ if(p.status==='progress'&&p.file.endsWith('.onnx')&&p.total&&out.isConnected&&out.textContent)
+ out.textContent='AI 모델 다운로드 중 · '+Math.min(100,Math.round(p.loaded/p.total*100))+'%'
+ }})
+ })()
+ try{encoder=await loading}finally{loading=null}
+ }
+ if(!out.isConnected||!out.textContent)throw Error('cancelled')
+ out.textContent='이 기기에서 답변을 비교하고 있어요…'
+ const vectors=await encoder(texts,{pooling:'mean',normalize:true})
+ const [q,...rows]=vectors.tolist()
+ return rows.map(row=>row.reduce((sum,x,k)=>sum+x*q[k],0))
+}
 async function coach(i){
  const answer=$('textarea').value.trim(),out=$('#report'),c=criteria[i]
  if(answer.length<8){out.textContent='답변을 한 문장 이상 작성해 주세요.';return}
  watchClock();out.textContent='답변의 의미를 비교하고 있어요…'
- let j=0,msg='AI 서버에 연결할 수 없어 기본 연습 질문을 표시합니다.'
+ let j=0,msg='기기에서 AI를 실행하지 못했습니다. 기본 질문으로 연습하거나 인터넷 연결과 메모리를 확인한 뒤 다시 시도하세요.'
  try{
- const res=await fetch('/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify([answer,lessons[i][8],c[0],c[1]]),signal:AbortSignal.timeout(12000)})
- if(!res.ok)throw Error()
- let [s,a,b]=await res.json()
+ let [s,a,b]=await compareLocal([answer,lessons[i][8],c[0],c[1]],out)
  j=a<b?0:1
  msg='<b>AI 문장 비교</b>　예시와의 유사도 '+s.toFixed(2)+'<br>'+(s<.35?'질문과 관련된 핵심 원리를 먼저 설명해 보세요.':'두 기준 중 더 가까운 내용 · '+c[1-j])+'<br>추가로 확인할 내용 · '+c[j]+'<br><small>유사도 범위는 −1~1입니다. 표현의 의미를 비교하며 정답이나 안전성을 판정하지 않습니다.</small>'
- }catch{}
+ }catch(error){console.warn(error.name)}
  if(!out.isConnected||$('textarea').value.trim()!==answer)return
  out.innerHTML='<div class="tip">'+msg+'</div><b>꼬리질문 · '+c[2+j]+'</b><textarea id="second" aria-label="꼬리질문 답변" placeholder="추가 답변을 적어 보세요. 자동 저장됩니다."></textarea>'
  out.scrollIntoView({block:'nearest'});let box=out.querySelector('textarea'),key=i+'-'+j
